@@ -6,6 +6,15 @@ You need three things on your machine — that's it:
 - **kubectl** — the command-line remote control for Kubernetes.
 - **kind** — creates a real Kubernetes cluster inside Docker containers on your laptop.
 
+### Tested with
+
+| Tool | Version |
+| --- | --- |
+| Kubernetes (via kind) | v1.33 |
+| kind | v0.33.0 |
+| kubectl | v1.33.x |
+| Docker Engine / Desktop | 24+ |
+
 Pick the tab for your OS. The Linux commands are for Ubuntu; other distros can follow the official links at the bottom.
 
 ## Ubuntu Linux

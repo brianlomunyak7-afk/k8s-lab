@@ -18,7 +18,8 @@ Two port settings: **`port`** is what callers dial (Service port), **`targetPort
 - **NodePort** — opens a port on every node. Useful for dev, clunky for production.
 - **LoadBalancer** — provisions a real external load balancer (cloud environments). The standard way to expose apps publicly.
 
-**Heads up:** kind has no cloud provider, so LoadBalancer won't work locally. Use port-forward for testing.
+> [!NOTE]
+> kind has no cloud provider, so LoadBalancer won't work locally. Use port-forward for testing.
 
 **Port-forward** is a temporary patch cable from your laptop to a Pod or Service — great for debugging, not for production.
 

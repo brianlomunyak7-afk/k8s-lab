@@ -17,13 +17,15 @@ The **scheduler** is like a hotel front desk — when a guest (pod) arrives with
 - **Memory over limit** → killed (OOMKilled). Memory can't be shared.
 - **CPU over limit** → throttled (slowed down, not killed).
 
-**Heads up:** No requests set? The scheduler thinks you need zero — it'll place you on overloaded nodes. No limits? Your container can starve its neighbors. Always set at least requests.
+> [!WARNING]
+> No requests set? The scheduler thinks you need zero — it'll place you on overloaded nodes. No limits? Your container can starve its neighbors. Always set at least requests.
 
 ### HPA (autoscaling)
 
 A **Horizontal Pod Autoscaler** watches metrics and adjusts replica count — like a restaurant manager opening registers when the queue grows. It reads from **metrics-server** (a cluster add-on). No metrics-server = nothing to watch.
 
-**Heads up:** HPA scales pod count, not node count. It can't add machines.
+> [!NOTE]
+> HPA scales pod count, not node count. It can't add machines.
 
 ### Taints, tolerations, and affinity
 

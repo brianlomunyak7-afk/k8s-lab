@@ -12,7 +12,8 @@ Changing tires on a race car that never stops — that's a **rolling update**. W
 
 **`kubectl set image`** tells a Deployment to switch images. **`kubectl rollout status`** watches progress. Made a mistake? **`kubectl rollout undo`** reverts to the previous revision, rolling back the same graceful way.
 
-Note: `rollout undo` only reverts the Kubernetes resource. It does NOT undo database migrations, API changes, or anything outside the cluster.
+> [!WARNING]
+> `rollout undo` only reverts the Kubernetes resource. It does NOT undo database migrations, API changes, or anything outside the cluster.
 
 ### The wider ecosystem
 

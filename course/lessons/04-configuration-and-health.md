@@ -10,9 +10,13 @@ Hard-coding a database hostname into your container image means rebuilding the w
 
 A **ConfigMap** is a recipe card pinned to the fridge — your app reads it at runtime, and you swap it without rebuilding the image. It holds non-sensitive key-value pairs or whole files. Two ways to hand config to your app: as an environment variable (passing a note) or as a mounted file (sliding a document under the door).
 
-A **Secret** is the same idea, kept in a locked drawer for passwords and API keys. **Heads up:** base64 is encoding, NOT encryption — anyone can decode it. Never commit real credentials to a repo. Use a secrets manager in production.
+A **Secret** is the same idea, kept in a locked drawer for passwords and API keys.
 
-**Heads up:** If you mount a ConfigMap with `subPath`, it won't auto-update — you need to restart the Pod.
+> [!WARNING]
+> base64 is encoding, NOT encryption — anyone can decode it. Never commit real credentials to a repo. Use a secrets manager in production.
+
+> [!NOTE]
+> If you mount a ConfigMap with `subPath`, it won't auto-update — you need to restart the Pod.
 
 ### Health probes
 

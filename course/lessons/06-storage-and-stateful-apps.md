@@ -14,7 +14,8 @@ A **StorageClass** is the catalog of available drive types (fast SSD, cheap HDD,
 
 A **StatefulSet** gives each pod its own PVC. Imagine 3 Postgres replicas — pod postgres-0 needs its own data, postgres-1 needs its own. If postgres-1 crashes and returns, it reconnects to THE SAME storage, not a random new one. That's what StatefulSet guarantees.
 
-**Heads up:** Persistent storage is NOT a backup. If the building floods, the filing cabinet drowns too. Back up separately.
+> [!WARNING]
+> Persistent storage is NOT a backup. If the building floods, the filing cabinet drowns too. Back up separately.
 
 ![PVC, PV, provisioner, and mounted storage interaction](../images/06-storage.svg)
 
