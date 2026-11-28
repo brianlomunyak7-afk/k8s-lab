@@ -60,7 +60,7 @@
 
   <!-- Right panel: technical -->
   <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
-  <text x="582" y="82" class="label" font-weight="bold" fill="#166534">In Kubernetes</text>
+  <text x="582" y="82" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
 
   <!-- Control Plane label -->
   <text x="820" y="108" text-anchor="middle" class="label" font-weight="bold">Control Plane</text>

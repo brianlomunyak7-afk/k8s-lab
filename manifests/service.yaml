@@ -11,6 +11,3 @@ spec:
       port: 80 # The port clients use when connecting to the Service.
       targetPort: http # Forward to the container port named "http" on each Pod.
   type: ClusterIP # Make it reachable inside the cluster, not directly from outside.
-
-
-

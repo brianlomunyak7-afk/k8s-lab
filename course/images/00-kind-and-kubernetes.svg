@@ -62,7 +62,7 @@
 
   <!-- Right panel: technical -->
   <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
-  <text x="582" y="82" class="label" font-weight="bold" fill="#166534">On your laptop with kind</text>
+  <text x="582" y="82" class="label" font-weight="bold" fill="#1e40af">On your laptop with kind</text>
 
   <!-- Chain: Your laptop -> Docker -> kind -> Kubernetes cluster -->
   <rect x="580" y="105" width="120" height="50" rx="10" class="box-k8s"/>

@@ -5,6 +5,8 @@ metadata:
   namespace: k8s-lab
   labels:
     app: hello
+    app.kubernetes.io/name: hello-pod
+    app.kubernetes.io/part-of: k8s-lab
 spec:
   containers:
     - name: nginx

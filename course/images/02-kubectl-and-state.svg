@@ -65,7 +65,7 @@
 
   <!-- Right panel: technical -->
   <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
-  <text x="582" y="82" class="label" font-weight="bold" fill="#166534">In Kubernetes</text>
+  <text x="582" y="82" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
 
   <!-- YAML Manifest -> kubectl apply -> API Server -> Controllers reconcile -->
   <rect x="578" y="100" width="130" height="50" rx="10" class="box-data"/>

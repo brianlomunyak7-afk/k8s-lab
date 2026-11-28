@@ -4,81 +4,86 @@
 
 ## Why does this exist?
 
-Containers are designed to be disposable — that's their superpower. But it's also a problem. When a container restarts, its entire filesystem is wiped clean. For a web server serving static pages, that's fine. For a database? That's a catastrophe — all your data vanishes. Persistent storage exists to give containers a place to write data that survives restarts, rescheduling, and even node failures.
+Containers are disposable — when one restarts, its filesystem is wiped clean. Fine for a web server, catastrophic for a database. Persistent storage gives containers a place to write data that survives restarts and rescheduling.
 
 ## How it works
 
-Think of it this way: a container's filesystem is like a whiteboard in a meeting room. You can scribble notes all over it, but the moment the meeting ends (the container restarts), someone wipes it clean. That's fine for stateless apps, but terrible for a database. In Kubernetes, **persistent storage** solves this. It gives your app a place to keep data that survives container restarts, pod rescheduling, and even node failures.
+A **PersistentVolume (PV)** is like a USB drive plugged into the cluster — it holds data independently of any pod. A **PersistentVolumeClaim (PVC)** is a sticky note request: "I need a 10GB drive, preferably SSD." Kubernetes matches the request with an available PV.
 
-A **PersistentVolume (PV)** is like a USB drive plugged into the cluster. It exists independently of any single pod or container. Even if every pod gets deleted, the PV still holds your data.
+A **StorageClass** is the catalog of available drive types (fast SSD, cheap HDD, cloud networked). When a PVC names a StorageClass, Kubernetes can auto-create a matching PV — that's **dynamic provisioning**.
 
-But how does a pod actually get one of these USB drives? It files a request. A **PersistentVolumeClaim (PVC)** is that request — think of it as a sticky note that says "I need a 10GB USB drive, preferably SSD." Kubernetes reads the sticky note and matches it with an available PV.
+A **StatefulSet** gives each pod its own PVC. Imagine 3 Postgres replicas — pod postgres-0 needs its own data, postgres-1 needs its own. If postgres-1 crashes and returns, it reconnects to THE SAME storage, not a random new one. That's what StatefulSet guarantees.
 
-**In plain English:** PV = the actual storage. PVC = "hey, I need some storage please."
-
-A **StorageClass** is the catalog of available USB drive types. Some clusters offer fast SSDs, cheap spinning disks, or cloud-networked storage. When a PVC asks for storage from a particular StorageClass, Kubernetes can automatically provision a matching PV. This is called **dynamic provisioning**.
-
-For stateful apps like databases, you usually want each replica to have its own dedicated storage. A **StatefulSet** handles this — it gives each pod its own PVC, like every employee getting their own labeled desk drawer. If the office moves (pods get rescheduled), each person still gets back their own drawer with their own stuff inside.
-
-**In plain English:** StatefulSet + PVC = each replica gets its own private, persistent storage that follows it around.
-
-**Heads up:** Persistent storage is NOT a backup. It's like having a filing cabinet — great for keeping things, but if the building floods, you still lose everything. Always back up important data separately.
+**Heads up:** Persistent storage is NOT a backup. If the building floods, the filing cabinet drowns too. Back up separately.
 
 ![PVC, PV, provisioner, and mounted storage interaction](../images/06-storage.svg)
 
 ## Hands-on lab
 
-Most `kind` clusters don't come with a full storage provisioner out of the box, so this lab is observational. That's perfectly fine — understanding the concepts matters more than clicking buttons right now.
+1. Check available StorageClasses:
 
-1. **Check what StorageClasses are available on your cluster.**
+```bash
+kubectl get storageclass
+```
 
-   ```bash
-   kubectl get storageclass
-   ```
+2. Check for existing PVs and PVCs:
 
-   **You should see:** Either a list of StorageClasses (like `standard` or `local-path`) or nothing at all. An empty result is completely normal on a fresh kind cluster. It just means no provisioner is installed yet.
+```bash
+kubectl get persistentvolumes
+kubectl get persistentvolumeclaims --all-namespaces
+```
 
-2. **See if any PersistentVolumes exist.**
+**You should see:** Probably nothing — that's normal on a fresh cluster.
 
-   ```bash
-   kubectl get persistentvolumes
-   ```
+3. Create a test PVC and watch it fail:
 
-   **You should see:** Probably nothing. PVs only exist if someone (or a provisioner) has created them. That's expected.
+```bash
+kubectl apply -n k8s-lab -f - <<'EOF'
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-claim
+  namespace: k8s-lab
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+EOF
+```
 
-3. **Check for PersistentVolumeClaims across all namespaces.**
+4. Check why it's stuck:
 
-   ```bash
-   kubectl get persistentvolumeclaims --all-namespaces
-   ```
+```bash
+kubectl get pvc -n k8s-lab
+kubectl describe pvc test-claim -n k8s-lab
+```
 
-   **Notice:** If there are no PVCs, it means no app has requested persistent storage yet. If you do see one stuck in `Pending`, it means a PVC was created but no matching PV or provisioner is available to fulfill it.
+**You should see:** `Pending` — no provisioner to create the storage. The sticky note has no filing cabinet.
 
-4. **Explore what a PVC spec looks like.**
+5. Clean up:
 
-   ```bash
-   kubectl explain persistentvolumeclaim.spec
-   ```
-
-   **Notice:** Look at the fields — `accessModes` (who can read/write), `resources` (how much storage), and `storageClassName` (which catalog entry to use). These are the building blocks of your "sticky note request."
+```bash
+kubectl delete pvc test-claim -n k8s-lab
+```
 
 ## Test yourself
 
 1. What Kubernetes object does an app use to request storage?
 2. Why is a StatefulSet better than a Deployment for a database?
 3. If a PVC is stuck in `Pending`, what might be wrong?
-4. Is persistent storage the same as a backup? Why or why not?
+4. Is persistent storage the same as a backup?
 
 <details>
 <summary>See answers</summary>
 
-1. A **PersistentVolumeClaim (PVC)**. The app describes what it needs, and Kubernetes finds or creates a matching PersistentVolume.
-2. A StatefulSet gives each replica its own PVC with a stable identity. A Deployment shares storage or creates random pod names, which makes it hard for a database to know which data belongs to which replica.
-3. There may be no matching PersistentVolume available, or no StorageClass/provisioner is installed to dynamically create one.
-4. No. Persistent storage survives pod restarts, but it doesn't protect against disk failure, accidental deletion, or cluster-wide disasters. You still need a separate backup strategy.
+1. A PersistentVolumeClaim (PVC). It describes what's needed; Kubernetes finds or creates a matching PV.
+2. StatefulSet gives each replica its own PVC with a stable identity. Deployments use random names, so a database can't track which data belongs to which replica.
+3. No matching PV exists, or no provisioner/StorageClass can dynamically create one.
+4. No. It survives restarts but not disk failure, accidental deletion, or cluster disasters. Backup separately.
 
 </details>
 
 ## What's next
 
-Now that you know how to give apps persistent memory, the next lesson covers how Kubernetes decides where to run your pods and how many of them you need.
+Your apps have persistent memory. Next: how Kubernetes decides where to run pods and how many you need.

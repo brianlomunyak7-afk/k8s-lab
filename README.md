@@ -32,7 +32,7 @@ This is a beginner-friendly, hands-on course for learning Kubernetes on your own
 
    *Each lesson builds on the last. By the end, you'll understand how Kubernetes runs, heals, scales, secures, and updates applications.*
 
-## Course pictures
+## Visual diagrams
 
 Every lesson comes with a hand-drawn SVG diagram showing the concept visually — an analogy side and a technical side. They show up in VS Code Markdown Preview and on GitHub without any extensions. In VS Code, open this file and select **Markdown: Open Preview** (Ctrl+Shift+V).
 
@@ -54,5 +54,4 @@ kubectl delete namespace k8s-lab
 kind delete cluster --name beginner-lab
 ```
 
-The `manifests/` directory contains the Pod, Deployment, Service, and ConfigMap
-used by the lessons. Each lesson tells you which manifests to apply and when.
+The `manifests/` directory contains the practice resources (Pod, Deployment, Service, ConfigMap, Secret, and Job). Each lesson tells you which manifests to apply and when.

@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hello-job
+  namespace: k8s-lab
+  labels:
+    app.kubernetes.io/part-of: k8s-lab
+spec:
+  template:
+    spec:
+      containers:
+        - name: hello
+          image: busybox:stable
+          command: ["sh", "-c", "echo 'Job completed at:' $(date) && sleep 5"]
+      restartPolicy: Never
+  backoffLimit: 2
