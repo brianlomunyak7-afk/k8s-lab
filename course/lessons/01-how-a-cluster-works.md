@@ -86,6 +86,14 @@ kubectl get pods -n kube-system
 
 **Notice:** Even the management team runs as containers! Kubernetes manages itself using the same mechanisms it uses to manage your apps. That's a pretty elegant design.
 
+3. **See where the API server lives.** This confirms the front door address.
+
+```bash
+kubectl cluster-info
+```
+
+**You should see:** The Kubernetes control plane address (something like `https://127.0.0.1:PORT`). This is the reception desk address — every kubectl command you run sends its request here.
+
 ## Test yourself
 
 1. What's the difference between the control plane and worker nodes?

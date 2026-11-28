@@ -8,9 +8,15 @@ Picture this: you've built an app that works perfectly on your laptop. You deplo
 
 ## How it works
 
-Shipping containers revolutionized global trade because they're standardized boxes. It doesn't matter what's inside — electronics, furniture, food — every port and ship handles them the same way. Software **containers** work exactly like that. Your app, its libraries, its config — all packed into one standardized box that runs the same on your laptop, your colleague's laptop, and a server in the cloud. Each container holds your code plus everything it needs to run (runtime, libraries, config files). Unlike a virtual machine, a container shares the host's operating system kernel, making it fast and lightweight.
+Shipping containers revolutionized global trade because they're standardized boxes. It doesn't matter what's inside — electronics, furniture, food — every port and ship handles them the same way. Software **containers** work exactly like that. Your app, its libraries, its config — all packed into one standardized box that runs the same on your laptop, your colleague's laptop, and a server in the cloud.
 
-But once you have dozens (or hundreds) of these containers, somebody needs to coordinate them. That's where **Kubernetes** comes in. Kubernetes is like an air traffic controller for your containers. It doesn't fly the planes — it decides which runway each plane uses, reroutes traffic when something goes wrong, and keeps the whole airport running smoothly even when things get chaotic. Kubernetes (often shortened to "K8s" — the 8 stands for the eight letters between "K" and "s") is an open-source system that manages containers across multiple machines. It handles starting containers, restarting them if they crash, spreading the load across machines, and scaling up when traffic spikes.
+A **container image** is the blueprint — a snapshot of your app and its dependencies. A running **container** is a live instance of that blueprint.
+
+Each container holds your code plus everything it needs to run (runtime, libraries, config files). Unlike a virtual machine, a container shares the host's operating system kernel, making it fast and lightweight.
+
+But once you have dozens (or hundreds) of these containers, somebody needs to coordinate them. That's where **Kubernetes** comes in. Kubernetes is like an air traffic controller for your containers. It doesn't fly the planes — it decides which runway each plane uses, reroutes traffic when something goes wrong, and keeps the whole airport running smoothly even when things get chaotic. Kubernetes is an open-source system that manages containers across multiple machines. It handles starting containers, restarting them if they crash, spreading the load across machines, and scaling up when traffic spikes.
+
+> Kubernetes is often shortened to "K8s" — the 8 stands for the eight letters between "K" and "s."
 
 One critical thing to understand early: **Kubernetes doesn't build your app — it runs it.** You use something like Docker to build your container image. Then you hand that image to Kubernetes and say "run this." Different jobs, different tools.
 
@@ -54,7 +60,7 @@ kubectl get nodes
 
 ## Test yourself
 
-1. What does a container actually contain?
+1. Why is it valuable that containers run the same everywhere — what problem does that solve?
 2. Does Kubernetes build your application image? Why or why not?
 3. If kind runs Kubernetes inside Docker containers, is it "real" Kubernetes or a simulation?
 4. What's the relationship between kubectl and the Kubernetes cluster?
@@ -62,7 +68,7 @@ kubectl get nodes
 <details>
 <summary>See answers</summary>
 
-1. A container holds your application code plus everything it needs to run — the runtime, libraries, dependencies, and configuration. It's a self-contained package.
+1. It eliminates "works on my machine" problems. The same container runs identically on a developer's laptop, a test server, and production — no surprises from different OS versions, missing libraries, or config differences.
 2. No. Kubernetes only runs and manages containers. You build your container image separately (using Docker or another build tool), then hand it to Kubernetes. Different tools, different jobs.
 3. It's real Kubernetes! kind runs the actual Kubernetes software — the same code that runs in production clusters. The only difference is that the "machines" are Docker containers instead of physical servers or cloud VMs. That's what makes it great for learning.
 4. kubectl is the command-line client that sends requests to the Kubernetes API. It's your way of communicating with the cluster — like a remote control or a radio to the control tower.

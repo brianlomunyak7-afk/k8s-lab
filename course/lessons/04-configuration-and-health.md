@@ -8,9 +8,9 @@ Imagine you hard-code your database hostname into your app's container image. No
 
 ## How it works
 
-Think of it this way: a **ConfigMap** is a recipe card pinned to the fridge. Your app reads it at runtime, and you can swap it out without rewriting the entire cookbook (rebuilding the container image). A **Secret** is the same idea, but kept in a locked drawer for sensitive stuff like passwords and API keys. In Kubernetes, these two objects let you separate your configuration from your code — so the same container image can behave differently depending on what config you hand it.
+Think of a **ConfigMap** as a recipe card pinned to the fridge. Your app reads it at runtime, and you can swap it out without rewriting the entire cookbook (rebuilding the container image). A **Secret** is the same idea, but kept in a locked drawer — it holds sensitive stuff like passwords and API keys.
 
-A **ConfigMap** holds non-sensitive key-value pairs or entire files. You can inject them into a Pod as environment variables or mount them as files. This is perfect for things like feature flags, page content, or database hostnames.
+A **ConfigMap** holds non-sensitive key-value pairs or entire files. Two ways to hand config to your app: set it as an environment variable (like passing a note), or mount it as a file (like sliding a document under the door). This is perfect for things like feature flags, page content, or database hostnames.
 
 A **Secret** works almost identically, but the values are base64-encoded. **Heads up:** base64 is encoding, NOT encryption. It is like writing a secret in pig latin — anyone can decode it. Never commit real credentials to a repository, even inside a Secret manifest. In production, use a secrets manager or enable encryption at rest.
 
@@ -36,7 +36,7 @@ A **startup probe** is a grace period for slow starters. It says: "Still booting
 
 You are going to change your app's configuration and watch Kubernetes pick up the change.
 
-1. Open `manifests/configmap.yaml` and change the page heading to something different (any text you like).
+1. Open `manifests/configmap.yaml` and change the text inside the `<h1>` tags to anything you like — for example, 'Hello from my Kubernetes lab!'
 
 2. Apply the updated ConfigMap:
 

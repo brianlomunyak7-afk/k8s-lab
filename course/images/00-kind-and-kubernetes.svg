@@ -15,6 +15,7 @@
       .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
       .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
       .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
+      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
       .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
     </style>
   </defs>
@@ -25,7 +26,7 @@
 
   <!-- Left panel: analogy -->
   <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <text x="42" y="82" class="title">Think of it like...</text>
+  <text x="42" y="82" class="label" font-weight="bold" fill="#166534">Think of it like...</text>
 
   <!-- Air Traffic Control tower -->
   <rect x="180" y="100" width="200" height="60" rx="10" class="box-real"/>
@@ -61,7 +62,7 @@
 
   <!-- Right panel: technical -->
   <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
-  <text x="582" y="82" class="title">On your laptop with kind</text>
+  <text x="582" y="82" class="label" font-weight="bold" fill="#166534">On your laptop with kind</text>
 
   <!-- Chain: Your laptop -> Docker -> kind -> Kubernetes cluster -->
   <rect x="580" y="105" width="120" height="50" rx="10" class="box-k8s"/>

@@ -24,6 +24,8 @@ Here are the commands you'll use most:
 
 **In plain English:** `apply` creates or updates, `get` gives a quick summary, `describe` gives the full story, `delete` removes, and `explain` shows you what's possible.
 
+Now that you know the remote control buttons, let's look at the order form you'll be sending.
+
 ### YAML manifests — your order form
 
 A **YAML manifest** is a text file where you describe a Kubernetes resource. Every manifest has four key sections:
@@ -49,6 +51,15 @@ spec:                   # What you actually want — the desired state
 **In plain English:** A YAML manifest is a filled-out order form. You specify the type of resource, give it a name, and describe exactly what you want.
 
 **Heads up:** YAML is whitespace-sensitive. Indentation matters, and it must be spaces, not tabs. If you get a weird error when applying a manifest, check your indentation first. This trips up almost everyone at some point.
+
+```yaml
+# Wrong — tab indentation:
+	name: hello
+# Right — space indentation:
+  name: hello
+```
+
+So you've written the form and sent it in with `apply`. What actually happens next?
 
 ### Desired state — ordering, not cooking
 
