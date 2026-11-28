@@ -1,8 +1,14 @@
 # Kubernetes Lab: Beginner to Certification Prep
 
-A short, hands-on course for learning Kubernetes on your own computer. Every
-lesson includes plain-language notes, a local SVG picture, a small lab, and a
-quick knowledge check.
+**Learn Kubernetes by building. Understand clusters by doing.**
+
+A beginner-friendly, hands-on course for learning Kubernetes on your own
+computer. Every lesson includes plain-language notes, a local SVG picture, a
+small lab, and a quick knowledge check.
+
+<p align="center">
+  <img src="course/images/kubernetes-intro.gif" alt="Animated Kubernetes learning prompts with an API server connected to Pods" width="850">
+</p>
 
 ## Start in three steps
 
