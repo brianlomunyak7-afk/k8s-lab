@@ -4,6 +4,14 @@ This course builds the concepts and command-line habits needed for Kubernetes
 certifications. The exams are practical or objective-based and their published
 curricula change; always check the current official objectives before studying.
 
+**Certification full names:**
+
+- **KCNA** — Kubernetes and Cloud Native Associate
+- **CKAD** — Certified Kubernetes Application Developer
+- **CKA** — Certified Kubernetes Administrator
+- **KCSA** — Kubernetes and Cloud Native Security Associate
+- **CKS** — Certified Kubernetes Security Specialist
+
 ![Kubernetes certification paths](images/certification-path.svg)
 
 ## Choose a path

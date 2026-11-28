@@ -16,7 +16,9 @@ Your first move is always **`kubectl get`** — think of it as scanning the room
 
 Next, you **`kubectl describe`** the suspicious resource — this is like interviewing the witness. The resource itself tells you its full story, including a timeline of recent **events**. Events are your security camera footage: timestamped records of what Kubernetes did and what went wrong.
 
-Finally, **`kubectl logs`** lets you read the app's personal diary. This is what the container actually printed while it was running (or trying to run). Add `--previous` to read the diary of a container that already crashed.
+Finally, **`kubectl logs`** lets you read the app's personal diary. This is what the container actually printed while it was running (or trying to run). Add `--previous` to read the diary of a container that already crashed. And logs aren't just for crashes — if your app is running but returning wrong results, the logs often reveal why (bad config loaded, connection refused to a backend, unexpected input).
+
+**Heads up:** A pod can show `Running` status but still be broken. If the READY column shows `0/1`, it means the readiness probe is failing — the app is alive but not ready to serve traffic. The status looks fine, but `describe` will reveal the probe failures.
 
 **Pod statuses are symptoms, not diagnoses.** Here's what they mean:
 
@@ -48,7 +50,15 @@ You are going to create a Pod with a broken image name on purpose, then use the 
 
    **You should see:** Scroll to the `Events` section at the bottom. You'll find messages like `Failed to pull image` and `ErrImagePull`. That's your clue — the image doesn't exist.
 
-3. **Check the security camera footage — list recent events:**
+3. **Read the diary — check the logs:**
+
+   ```bash
+   kubectl logs broken-demo -n k8s-lab
+   ```
+
+   **You should see:** Either no output or an error. Because the container never started (the image doesn't exist), there's nothing to log. This tells you the problem is *before* the app runs (image pull), not inside the app itself. When logs are empty but the pod is broken, the answer is always in the events from `describe`.
+
+4. **Check the security camera footage — list recent events:**
 
    ```bash
    kubectl get events -n k8s-lab --sort-by=.metadata.creationTimestamp
@@ -56,11 +66,13 @@ You are going to create a Pod with a broken image name on purpose, then use the 
 
    **Notice:** Events are sorted by time, so you can see the sequence: Pod created, image pull attempted, image pull failed, back-off.
 
-4. **Clean up the broken Pod:**
+5. **Clean up the broken Pod:**
 
    ```bash
    kubectl delete pod broken-demo -n k8s-lab
    ```
+
+   The detective flow you just practiced — status → events → logs — works for every Kubernetes problem. It becomes muscle memory fast.
 
 ## Test yourself
 

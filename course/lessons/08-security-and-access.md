@@ -14,9 +14,9 @@ In Kubernetes, every API request goes through this same two-step check before an
 
 ### Authentication and authorization
 
-**Authentication** answers "who are you?" It could be a user certificate, a token, or a ServiceAccount identity attached to a pod. If Kubernetes can't verify who you are, the request is rejected immediately.
+**Authentication** is showing your ID badge at the door. That badge might be a certificate, a token, or a ServiceAccount (we'll cover those in the lab below) — different forms of ID, same question: "are you who you claim to be?" If Kubernetes can't verify your identity, the request is rejected immediately — you don't even get through the door.
 
-**Authorization** answers "are you allowed to do this?" Kubernetes checks whether your identity has permission to perform the specific action you're requesting (like "create a pod in the production namespace").
+**Authorization** is swiping your keycard at a specific door. Even with a valid ID, you might not have permission to enter that room. Kubernetes checks whether your identity is allowed to do what you're asking — like "can this ServiceAccount create pods in the production namespace?" If not, you get a `Forbidden` error and the request is blocked.
 
 ### RBAC: the keycard system
 
@@ -32,7 +32,7 @@ A **RoleBinding** hands the keycard to a person. It connects a Role to a user or
 
 ### Namespaces as boundaries
 
-**Namespaces** are like departments in an office building. Marketing has their floor, engineering has theirs. By default, the marketing team can't access engineering's resources unless someone explicitly grants them a RoleBinding in that namespace.
+**Namespaces** are like departments in an office building. The `production` namespace is the executive floor. The `dev` namespace is the workshop. A developer's RoleBinding might give them full access to `dev` but read-only on `production` — they can look but not touch. Without a RoleBinding in a namespace, you can't access anything there.
 
 **Heads up:** Namespaces provide organizational separation, but they're not an airtight security wall on their own. Network traffic can still flow between namespaces unless you add NetworkPolicies.
 
@@ -97,6 +97,14 @@ These commands check permissions without changing anything — safe to run on an
    ```
 
    **Notice:** Every namespace has at least a `default` ServiceAccount. Pods that don't specify a ServiceAccount automatically use this one. In production, you'd create dedicated ServiceAccounts with specific permissions for each app.
+
+6. **See what a Forbidden error looks like.** Try checking permissions as if you were the default ServiceAccount (which has almost no permissions):
+
+   ```bash
+   kubectl auth can-i delete deployments -n k8s-lab --as=system:serviceaccount:k8s-lab:default
+   ```
+
+   **You should see:** `no` — because the default ServiceAccount doesn't have permission to delete deployments. In a real scenario, your request would be rejected with a `Forbidden` error. This is least privilege in action — the default identity can't do anything destructive.
 
 ## Test yourself
 

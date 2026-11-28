@@ -1,6 +1,6 @@
 # Course Guide
 
-Welcome to the course. Each lesson is designed to be short, practical, and jargon-free. You'll read a plain-language explanation with a real-world analogy, study a local SVG diagram, run a hands-on lab, and test yourself — all in about 15 minutes per lesson.
+Welcome to the course. Each lesson is designed to be short, practical, and jargon-free. Each lesson starts by explaining the problem the concept solves ("Why does this exist?"), then shows how it works using real-world analogies, a hands-on lab, and test-yourself questions. You'll read a plain-language explanation, study a local SVG diagram, run a hands-on lab, and test yourself — all in about 15 minutes per lesson.
 
 If you see a broken-image icon, open the matching `.svg` in `images/`. In VS
 Code, **Markdown: Open Preview** (Ctrl+Shift+V) shows the lesson images.

@@ -34,9 +34,7 @@ This is a beginner-friendly, hands-on course for learning Kubernetes on your own
 
 ## Course pictures
 
-Diagrams are stored as local SVG image files, so they show in the VS Code
-Markdown Preview and on GitHub without a Mermaid extension. In VS Code, open
-this file and select **Markdown: Open Preview** (Ctrl+Shift+V).
+Every lesson comes with a hand-drawn SVG diagram showing the concept visually — an analogy side and a technical side. They show up in VS Code Markdown Preview and on GitHub without any extensions. In VS Code, open this file and select **Markdown: Open Preview** (Ctrl+Shift+V).
 
 ![Kubernetes certification learning paths](course/images/certification-path.svg)
 
@@ -45,9 +43,7 @@ visit the [visual command guide](course/images/commands/README.md).
 
 ## Certification direction
 
-The course builds a foundation for KCNA, CKAD, CKA, KCSA, and CKS study. It is
-not a guarantee of exam readiness; use the current official exam objectives
-and additional timed practice. See the [certification study path](course/CERTIFICATIONS.md).
+This course builds a solid foundation for the KCNA, CKAD, CKA, KCSA, and CKS certifications. It won't make you exam-ready by itself — you'll need the official objectives and timed practice for that — but it gives you the mental models that make exam study click. See the [certification study path](course/CERTIFICATIONS.md).
 
 ## Clean up
 
@@ -59,4 +55,4 @@ kind delete cluster --name beginner-lab
 ```
 
 The `manifests/` directory contains the Pod, Deployment, Service, and ConfigMap
-used by the lessons. Apply them when a lesson tells you to.
+used by the lessons. Each lesson tells you which manifests to apply and when.
