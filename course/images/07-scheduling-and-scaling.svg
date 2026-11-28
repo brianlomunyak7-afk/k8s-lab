@@ -1,21 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
-  <title id="title">Kubernetes scheduling, requests, and autoscaling</title>
-  <desc id="desc">The scheduler places Pods on nodes that fit; the HPA uses metrics to adjust how many Pods are requested.</desc>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
-  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">07 | SCHEDULING AND SCALING</text>
-  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
-  <text x="42" y="82" class="title">Where can a Pod fit?</text>
-  <rect x="45" y="132" width="125" height="62" rx="9" class="box"/><text x="107" y="157" text-anchor="middle" class="label">Pod</text><text x="107" y="177" text-anchor="middle" class="small">requests CPU/RAM</text>
-  <path d="M178 163 H211" class="arrow"/><rect x="219" y="132" width="120" height="62" rx="9" class="box"/><text x="279" y="168" text-anchor="middle" class="label">Scheduler</text>
-  <path d="M347 153 L385 124" class="arrow"/><path d="M347 175 L385 204" class="arrow"/>
-  <rect x="393" y="101" width="126" height="52" rx="9" class="box"/><text x="456" y="133" text-anchor="middle" class="label">Node A fits</text>
-  <rect x="393" y="183" width="126" height="52" rx="9" class="box"/><text x="456" y="215" text-anchor="middle" class="label">Node B fits</text>
-  <text x="42" y="278" class="small">Requests help placement; limits cap containers.</text>
-  <text x="582" y="82" class="title">How HPA changes replica count</text>
-  <rect x="585" y="130" width="105" height="58" rx="9" class="box"/><text x="637" y="165" text-anchor="middle" class="label">Metrics</text>
-  <path d="M695 159 H722" class="arrow"/><rect x="730" y="130" width="105" height="58" rx="9" class="box"/><text x="782" y="165" text-anchor="middle" class="label">HPA</text>
-  <path d="M840 159 H867" class="arrow"/><rect x="875" y="130" width="105" height="58" rx="9" class="box"/><text x="927" y="153" text-anchor="middle" class="label">Replica</text><text x="927" y="173" text-anchor="middle" class="small">target</text>
-  <path d="M985 159 H1012" class="arrow"/><rect x="1020" y="130" width="38" height="58" rx="9" class="box"/><text x="1039" y="165" text-anchor="middle" class="small">Pods</text>
-  <text x="582" y="235" class="small">HPA decides how many; scheduler decides where.</text>
-  <text x="582" y="262" class="small">Neither adds node capacity. Metrics must exist.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+  <title id="title">07 | Scheduling and Scaling</title>
+  <desc id="desc">Left: a hotel analogy where the front desk assigns guests to rooms by requirements, and the manager opens or closes rooms based on demand. Right: the Kubernetes scheduler places Pods on fitting nodes, and the HPA scales replica count based on metrics.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
+      .title{font-size:18px;font-weight:bold}
+      .label{font-size:14px}
+      .small{font-size:12px;fill:#475569}
+      .analogy{font-size:12px;fill:#166534;font-style:italic}
+      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
+      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
+      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
+      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
+      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
+      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
+      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
+  <text x="28" y="34" class="title">07 | SCHEDULING AND SCALING</text>
+  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
+  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+
+  <!-- Left panel header -->
+  <text x="42" y="80" class="label" font-weight="bold" fill="#166534">Think of it like a hotel</text>
+
+  <!-- Guest -->
+  <rect x="42" y="96" width="140" height="52" rx="9" class="box-real"/>
+  <text x="112" y="116" text-anchor="middle" class="label">Guest</text>
+  <text x="112" y="135" text-anchor="middle" class="small">needs: king bed + wifi</text>
+
+  <!-- Arrow to Front Desk -->
+  <path d="M190 122 H238" class="arrow"/>
+
+  <!-- Front Desk -->
+  <rect x="246" y="96" width="150" height="52" rx="9" class="box-real"/>
+  <text x="321" y="116" text-anchor="middle" class="label">Front Desk</text>
+  <text x="321" y="135" text-anchor="middle" class="small">checks room availability</text>
+
+  <!-- Fan out to rooms -->
+  <path d="M404 112 L440 102" class="arrow"/>
+  <path d="M404 132 L440 148" class="arrow"/>
+
+  <!-- Room 101 -->
+  <rect x="448" y="82" width="80" height="44" rx="7" class="box-real"/>
+  <text x="488" y="100" text-anchor="middle" class="small">Room 101</text>
+  <text x="488" y="118" text-anchor="middle" class="small" fill="#166534">has king, wifi</text>
+
+  <!-- Room 205 -->
+  <rect x="448" y="136" width="80" height="44" rx="7" class="box-real"/>
+  <text x="488" y="154" text-anchor="middle" class="small">Room 205</text>
+  <text x="488" y="172" text-anchor="middle" class="small" fill="#dc2626">no king</text>
+
+  <!-- Scaling analogy -->
+  <text x="42" y="210" class="label" fill="#166534">Busy season?</text>
+
+  <rect x="160" y="194" width="130" height="48" rx="9" class="box-real"/>
+  <text x="225" y="215" text-anchor="middle" class="label">Manager</text>
+  <text x="225" y="233" text-anchor="middle" class="small">opens more rooms</text>
+
+  <path d="M298 218 H328" class="arrow"/>
+
+  <text x="336" y="210" class="small">Busy: open rooms</text>
+  <text x="336" y="228" class="small">Quiet: close extras</text>
+
+  <!-- Left caption -->
+  <text x="42" y="310" class="analogy">Scheduler finds the right room.</text>
+  <text x="42" y="330" class="analogy">HPA adjusts how many rooms are open.</text>
+
+  <!-- Right panel header -->
+  <text x="582" y="80" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+
+  <!-- Pod with requests -->
+  <rect x="582" y="96" width="140" height="56" rx="9" class="box-k8s"/>
+  <text x="652" y="116" text-anchor="middle" class="label">Pod</text>
+  <text x="652" y="134" text-anchor="middle" class="small">requests: 256Mi RAM</text>
+  <text x="652" y="148" text-anchor="middle" class="small">100m CPU</text>
+
+  <!-- Arrow to Scheduler -->
+  <path d="M730 124 H778" class="arrow"/>
+
+  <!-- Scheduler -->
+  <rect x="786" y="100" width="110" height="48" rx="9" class="box-k8s"/>
+  <text x="841" y="129" text-anchor="middle" class="label">Scheduler</text>
+
+  <!-- Fan out to nodes -->
+  <path d="M904 116 L940 104" class="arrow"/>
+  <path d="M904 132 L940 148" class="arrow"/>
+
+  <!-- Node A -->
+  <rect x="948" y="84" width="110" height="44" rx="7" class="box-k8s"/>
+  <text x="1003" y="104" text-anchor="middle" class="label">Node A</text>
+  <text x="1003" y="120" text-anchor="middle" class="small" fill="#166534">fits</text>
+
+  <!-- Node B -->
+  <rect x="948" y="136" width="110" height="44" rx="7" class="box-k8s"/>
+  <text x="1003" y="156" text-anchor="middle" class="label">Node B</text>
+  <text x="1003" y="172" text-anchor="middle" class="small" fill="#dc2626">full</text>
+
+  <!-- HPA section -->
+  <rect x="582" y="204" width="100" height="48" rx="9" class="box-hl"/>
+  <text x="632" y="233" text-anchor="middle" class="label" font-weight="bold">HPA</text>
+
+  <!-- HPA arrows -->
+  <path d="M690 220 H728" class="arrow"/>
+  <text x="770" y="216" class="small">Metrics high: scale up replicas</text>
+
+  <path d="M690 236 H728" class="arrow"/>
+  <text x="770" y="248" class="small">Metrics low: scale down</text>
+
+  <!-- Side notes -->
+  <rect x="582" y="274" width="478" height="34" rx="7" class="box-warn"/>
+  <text x="590" y="291" class="small" fill="#92400e">Requests = reservation. Limits = max capacity.</text>
+  <text x="590" y="305" class="small" fill="#92400e">Memory over limit: killed. CPU over limit: throttled.</text>
+
+  <!-- Right caption -->
+  <text x="582" y="346" class="small">Scheduler places. HPA scales count. Neither adds nodes.</text>
 </svg>

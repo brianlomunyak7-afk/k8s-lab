@@ -1,21 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
-  <title id="title">Kubernetes cluster architecture and request flow</title>
-  <desc id="desc">The control plane stores desired state and coordinates nodes; a sequence shows a Pod being scheduled and started.</desc>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
-  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">01 | HOW A CLUSTER WORKS</text>
-  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
-  <text x="42" y="82" class="title">Control plane and node</text>
-  <rect x="48" y="105" width="190" height="55" rx="9" class="box"/><text x="143" y="129" text-anchor="middle" class="label">API server</text><text x="143" y="148" text-anchor="middle" class="small">front door</text>
-  <rect x="290" y="105" width="190" height="55" rx="9" class="box"/><text x="385" y="138" text-anchor="middle" class="label">etcd: cluster state</text><path d="M242 132 H282" class="arrow"/>
-  <rect x="48" y="190" width="190" height="55" rx="9" class="box"/><text x="143" y="223" text-anchor="middle" class="label">Controllers + scheduler</text>
-  <rect x="290" y="190" width="190" height="55" rx="9" class="box"/><text x="385" y="214" text-anchor="middle" class="label">Node: kubelet</text><text x="385" y="233" text-anchor="middle" class="small">runtime starts Pods</text>
-  <path d="M143 165 V181" class="arrow"/><path d="M242 218 H282" class="arrow"/>
-  <text x="42" y="282" class="small">The API is the shared control point;</text><text x="42" y="302" class="small">nodes run the assigned containers.</text>
-  <text x="582" y="82" class="title">Desired state becomes a running Pod</text>
-  <rect x="585" y="112" width="105" height="55" rx="9" class="box"/><text x="637" y="145" text-anchor="middle" class="label">API</text>
-  <path d="M695 140 H727" class="arrow"/><rect x="735" y="112" width="112" height="55" rx="9" class="box"/><text x="791" y="145" text-anchor="middle" class="label">Controller</text>
-  <path d="M852 140 H884" class="arrow"/><rect x="892" y="112" width="155" height="55" rx="9" class="box"/><text x="969" y="136" text-anchor="middle" class="label">Scheduler picks</text><text x="969" y="155" text-anchor="middle" class="small">a suitable node</text>
-  <path d="M969 173 V205" class="arrow"/><rect x="892" y="213" width="155" height="55" rx="9" class="box"/><text x="969" y="237" text-anchor="middle" class="label">Kubelet + runtime</text><text x="969" y="256" text-anchor="middle" class="small">start the Pod</text>
-  <path d="M885 240 H852" class="arrow"/><rect x="735" y="213" width="112" height="55" rx="9" class="box"/><text x="791" y="246" text-anchor="middle" class="label">Pod runs</text>
-  <text x="582" y="310" class="small">Controllers keep comparing actual with desired state.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+  <title id="title">How a Kubernetes cluster works: company analogy</title>
+  <desc id="desc">Left panel shows a company with management and floor teams. Right panel shows the Kubernetes control plane, nodes, and the reconciliation loop.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
+      .title{font-size:18px;font-weight:bold}
+      .label{font-size:14px}
+      .small{font-size:12px;fill:#475569}
+      .analogy{font-size:12px;fill:#166534;font-style:italic}
+      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
+      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
+      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
+      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
+      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
+      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
+
+  <!-- Main title -->
+  <text x="28" y="34" class="title">01 | HOW A CLUSTER WORKS</text>
+
+  <!-- Left panel: analogy -->
+  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
+  <text x="42" y="82" class="title">Think of it like a company</text>
+
+  <!-- Management Team label -->
+  <text x="280" y="108" text-anchor="middle" class="label" font-weight="bold">Management Team</text>
+
+  <!-- Reception Desk -->
+  <rect x="38" y="120" width="150" height="58" rx="10" class="box-real"/>
+  <text x="113" y="143" text-anchor="middle" class="label">Reception Desk</text>
+  <text x="113" y="161" text-anchor="middle" class="small">every request goes here</text>
+
+  <!-- Filing Cabinet -->
+  <rect x="205" y="120" width="150" height="58" rx="10" class="box-real"/>
+  <text x="280" y="143" text-anchor="middle" class="label">Filing Cabinet</text>
+  <text x="280" y="161" text-anchor="middle" class="small">source of truth</text>
+
+  <!-- Department Managers -->
+  <rect x="372" y="120" width="155" height="58" rx="10" class="box-real"/>
+  <text x="449" y="138" text-anchor="middle" class="label">Dept Managers</text>
+  <text x="449" y="156" text-anchor="middle" class="small">check plan vs reality</text>
+
+  <!-- Arrow down to Floor Team Leads -->
+  <path d="M280 183 V215" class="arrow"/>
+
+  <!-- Floor Team Leads -->
+  <rect x="140" y="222" width="280" height="58" rx="10" class="box-real"/>
+  <text x="280" y="247" text-anchor="middle" class="label">Floor Team Leads</text>
+  <text x="280" y="265" text-anchor="middle" class="small">do the actual work on each floor</text>
+
+  <!-- Caption -->
+  <text x="42" y="325" class="analogy">Management decides WHAT to do.</text>
+  <text x="42" y="343" class="analogy">Team leads make it happen.</text>
+
+  <!-- Right panel: technical -->
+  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+  <text x="582" y="82" class="title">In Kubernetes</text>
+
+  <!-- Control Plane label -->
+  <text x="820" y="108" text-anchor="middle" class="label" font-weight="bold">Control Plane</text>
+
+  <!-- API Server -->
+  <rect x="578" y="120" width="150" height="55" rx="10" class="box-k8s"/>
+  <text x="653" y="143" text-anchor="middle" class="label">API Server</text>
+  <text x="653" y="160" text-anchor="middle" class="small">front door</text>
+
+  <!-- etcd -->
+  <rect x="745" y="120" width="150" height="55" rx="10" class="box-k8s"/>
+  <text x="820" y="143" text-anchor="middle" class="label">etcd</text>
+  <text x="820" y="160" text-anchor="middle" class="small">stores all state</text>
+
+  <!-- Controllers + Scheduler -->
+  <rect x="912" y="120" width="155" height="55" rx="10" class="box-k8s"/>
+  <text x="989" y="138" text-anchor="middle" class="label">Controllers +</text>
+  <text x="989" y="153" text-anchor="middle" class="label">Scheduler</text>
+  <text x="989" y="168" text-anchor="middle" class="small">reconcile and place</text>
+
+  <!-- Arrow down to Node -->
+  <path d="M820 180 V212" class="arrow"/>
+
+  <!-- Node -->
+  <rect x="690" y="218" width="260" height="55" rx="10" class="box-k8s"/>
+  <text x="820" y="241" text-anchor="middle" class="label">Node</text>
+  <text x="820" y="259" text-anchor="middle" class="small">Kubelet starts Pods via container runtime</text>
+
+  <!-- Highlighted reconciliation box -->
+  <rect x="600" y="295" width="450" height="40" rx="10" class="box-hl"/>
+  <text x="825" y="320" text-anchor="middle" class="small">The loop: desired state &#x2192; actual state &#x2192; fix the gap &#x2192; repeat</text>
+
+  <!-- Caption -->
+  <text x="582" y="370" class="analogy">This reconciliation loop is THE core idea of Kubernetes.</text>
 </svg>

@@ -1,20 +1,116 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
-  <title id="title">Kubernetes persistent storage workflow</title>
-  <desc id="desc">An application requests storage with a PVC, which binds to a PV backed by storage; the mounted volume survives Pod replacement.</desc>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
-  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">06 | STORAGE AND STATEFUL APPS</text>
-  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
-  <text x="42" y="82" class="title">The storage objects</text>
-  <rect x="42" y="147" width="110" height="60" rx="9" class="box"/><text x="97" y="171" text-anchor="middle" class="label">Stateful</text><text x="97" y="190" text-anchor="middle" class="small">Pod</text>
-  <path d="M160 177 H188" class="arrow"/><rect x="196" y="147" width="112" height="60" rx="9" class="box"/><text x="252" y="171" text-anchor="middle" class="label">PVC</text><text x="252" y="190" text-anchor="middle" class="small">app request</text>
-  <path d="M316 177 H344" class="arrow"/><rect x="352" y="147" width="82" height="60" rx="9" class="box"/><text x="393" y="183" text-anchor="middle" class="label">PV</text>
-  <path d="M442 177 H465" class="arrow"/><rect x="472" y="147" width="54" height="60" rx="9" class="box"/><text x="499" y="171" text-anchor="middle" class="small">Disk</text><text x="499" y="190" text-anchor="middle" class="small">data</text>
-  <text x="42" y="250" class="small">StorageClass can provision a matching PV.</text>
-  <text x="582" y="82" class="title">Request to mounted data</text>
-  <rect x="585" y="130" width="100" height="58" rx="9" class="box"/><text x="635" y="165" text-anchor="middle" class="label">PVC</text>
-  <path d="M690 159 H717" class="arrow"/><rect x="725" y="130" width="104" height="58" rx="9" class="box"/><text x="777" y="153" text-anchor="middle" class="label">Provisioner</text><text x="777" y="173" text-anchor="middle" class="small">creates storage</text>
-  <path d="M834 159 H861" class="arrow"/><rect x="869" y="130" width="90" height="58" rx="9" class="box"/><text x="914" y="165" text-anchor="middle" class="label">PV bound</text>
-  <path d="M964 159 H991" class="arrow"/><rect x="999" y="130" width="58" height="58" rx="9" class="box"/><text x="1028" y="153" text-anchor="middle" class="small">Pod</text><text x="1028" y="173" text-anchor="middle" class="small">mount</text>
-  <text x="582" y="230" class="small">A replacement Pod can re-mount its claim.</text>
-  <text x="582" y="257" class="small">Persistent storage is not a backup; test restores.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+  <title id="title">06 | Storage and Stateful Apps</title>
+  <desc id="desc">Left: an office supplies analogy where whiteboards reset and filing cabinets persist. Right: PVCs request storage from PVs, and StatefulSets give each Pod its own claim.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
+      .title{font-size:18px;font-weight:bold}
+      .label{font-size:14px}
+      .small{font-size:12px;fill:#475569}
+      .analogy{font-size:12px;fill:#166534;font-style:italic}
+      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
+      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
+      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
+      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
+      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
+      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
+      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
+  <text x="28" y="34" class="title">06 | STORAGE AND STATEFUL APPS</text>
+  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
+  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+
+  <!-- Left panel header -->
+  <text x="42" y="80" class="label" font-weight="bold" fill="#166534">Think of it like office supplies</text>
+
+  <!-- Whiteboard -->
+  <rect x="42" y="96" width="210" height="56" rx="9" class="box-real"/>
+  <text x="147" y="117" text-anchor="middle" class="label">Whiteboard</text>
+  <text x="147" y="137" text-anchor="middle" class="small">wiped after every meeting</text>
+  <text x="268" y="128" class="analogy">= container filesystem</text>
+
+  <!-- Arrow down -->
+  <path d="M147 160 V180" class="arrow"/>
+
+  <!-- Filing Cabinet -->
+  <rect x="42" y="188" width="210" height="56" rx="9" class="box-real"/>
+  <text x="147" y="209" text-anchor="middle" class="label">Filing Cabinet</text>
+  <text x="147" y="229" text-anchor="middle" class="small">keeps documents permanently</text>
+  <text x="268" y="220" class="analogy">= persistent volume</text>
+
+  <!-- Sticky Note Request -->
+  <rect x="310" y="188" width="195" height="56" rx="9" class="box-data"/>
+  <text x="407" y="209" text-anchor="middle" class="label">Sticky Note Request</text>
+  <text x="407" y="229" text-anchor="middle" class="small">"I need a 10GB drawer"</text>
+
+  <!-- Arrow from Sticky Note to Filing Cabinet -->
+  <path d="M310 216 H260" class="arrow"/>
+
+  <!-- Left caption -->
+  <text x="42" y="310" class="analogy">Whiteboards reset. Filing cabinets persist.</text>
+  <text x="42" y="330" class="analogy">Know which one you need.</text>
+
+  <!-- Right panel header -->
+  <text x="582" y="80" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+
+  <!-- StorageClass above PV -->
+  <rect x="890" y="88" width="170" height="44" rx="9" class="box-k8s"/>
+  <text x="975" y="108" text-anchor="middle" class="label">StorageClass</text>
+  <text x="975" y="124" text-anchor="middle" class="small">what types are available</text>
+
+  <!-- Pod -->
+  <rect x="582" y="148" width="100" height="50" rx="9" class="box-k8s"/>
+  <text x="632" y="178" text-anchor="middle" class="label">Pod</text>
+
+  <!-- Arrow to PVC -->
+  <path d="M690 173 H738" class="arrow"/>
+
+  <!-- PVC -->
+  <rect x="746" y="148" width="130" height="50" rx="9" class="box-data"/>
+  <text x="811" y="168" text-anchor="middle" class="label">PVC</text>
+  <text x="811" y="185" text-anchor="middle" class="small">"give me storage"</text>
+
+  <!-- Arrow to PV -->
+  <path d="M884 173 H930" class="arrow"/>
+
+  <!-- PV -->
+  <rect x="938" y="148" width="122" height="50" rx="9" class="box-k8s"/>
+  <text x="999" y="168" text-anchor="middle" class="label">PV</text>
+  <text x="999" y="185" text-anchor="middle" class="small">actual disk</text>
+
+  <!-- StatefulSet section -->
+  <rect x="582" y="224" width="130" height="44" rx="9" class="box-hl"/>
+  <text x="647" y="251" text-anchor="middle" class="label">StatefulSet</text>
+
+  <!-- Arrow to Pod row -->
+  <path d="M720 246 H748" class="arrow"/>
+
+  <!-- Pod-0 with PVC -->
+  <rect x="756" y="224" width="66" height="34" rx="7" class="box-k8s"/>
+  <text x="789" y="246" text-anchor="middle" class="small">Pod-0</text>
+  <rect x="756" y="262" width="66" height="26" rx="5" class="box-data"/>
+  <text x="789" y="280" text-anchor="middle" class="small">PVC-0</text>
+
+  <!-- Pod-1 with PVC -->
+  <rect x="838" y="224" width="66" height="34" rx="7" class="box-k8s"/>
+  <text x="871" y="246" text-anchor="middle" class="small">Pod-1</text>
+  <rect x="838" y="262" width="66" height="26" rx="5" class="box-data"/>
+  <text x="871" y="280" text-anchor="middle" class="small">PVC-1</text>
+
+  <!-- Pod-2 with PVC -->
+  <rect x="920" y="224" width="66" height="34" rx="7" class="box-k8s"/>
+  <text x="953" y="246" text-anchor="middle" class="small">Pod-2</text>
+  <rect x="920" y="262" width="66" height="26" rx="5" class="box-data"/>
+  <text x="953" y="280" text-anchor="middle" class="small">PVC-2</text>
+
+  <!-- Right caption -->
+  <text x="582" y="320" class="small">PVC asks. PV provides. StatefulSet gives each Pod its own claim.</text>
+
+  <!-- Warning box -->
+  <rect x="582" y="340" width="490" height="38" rx="8" class="box-warn"/>
+  <text x="827" y="364" text-anchor="middle" class="label" fill="#92400e">Persistent ≠ backed up. Always backup separately!</text>
 </svg>

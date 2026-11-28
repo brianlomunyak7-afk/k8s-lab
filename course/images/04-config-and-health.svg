@@ -1,21 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
-  <title id="title">Kubernetes configuration and health probes</title>
-  <desc id="desc">ConfigMaps and Secrets supply configuration; startup, readiness, and liveness probes guide traffic and restarts.</desc>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
-  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">04 | CONFIGURATION AND HEALTH</text>
-  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
-  <text x="42" y="82" class="title">Feed configuration; check health</text>
-  <rect x="48" y="120" width="140" height="58" rx="9" class="box"/><text x="118" y="145" text-anchor="middle" class="label">ConfigMap</text><text x="118" y="164" text-anchor="middle" class="small">non-secret data</text>
-  <rect x="48" y="205" width="140" height="58" rx="9" class="box"/><text x="118" y="230" text-anchor="middle" class="label">Secret</text><text x="118" y="249" text-anchor="middle" class="small">protect access</text>
-  <path d="M196 149 H247" class="arrow"/><path d="M196 234 H247" class="arrow"/>
-  <rect x="255" y="160" width="135" height="62" rx="9" class="box"/><text x="322" y="186" text-anchor="middle" class="label">Application</text><text x="322" y="205" text-anchor="middle" class="small">in a Pod</text>
-  <path d="M398 190 H442" class="arrow"/><rect x="450" y="160" width="72" height="62" rx="9" class="box"/><text x="486" y="184" text-anchor="middle" class="label">Probes</text><text x="486" y="203" text-anchor="middle" class="small">health</text>
-  <text x="42" y="305" class="small">Readiness controls traffic; liveness can restart.</text>
-  <text x="582" y="82" class="title">Three probes, different jobs</text>
-  <rect x="585" y="125" width="110" height="56" rx="9" class="box"/><text x="640" y="148" text-anchor="middle" class="label">Startup</text><text x="640" y="168" text-anchor="middle" class="small">started?</text>
-  <path d="M700 153 H729" class="arrow"/><rect x="737" y="125" width="115" height="56" rx="9" class="box"/><text x="794" y="148" text-anchor="middle" class="label">Readiness</text><text x="794" y="168" text-anchor="middle" class="small">serve traffic?</text>
-  <path d="M857 153 H886" class="arrow"/><rect x="894" y="125" width="150" height="56" rx="9" class="box"/><text x="969" y="148" text-anchor="middle" class="label">Service endpoints</text><text x="969" y="168" text-anchor="middle" class="small">include ready Pod</text>
-  <rect x="737" y="223" width="115" height="56" rx="9" class="box"/><text x="794" y="246" text-anchor="middle" class="label">Liveness</text><text x="794" y="266" text-anchor="middle" class="small">stuck?</text>
-  <path d="M857 251 H886" class="arrow"/><rect x="894" y="223" width="150" height="56" rx="9" class="box"/><text x="969" y="246" text-anchor="middle" class="label">Kubelet restart</text><text x="969" y="266" text-anchor="middle" class="small">after failures</text>
-  <text x="582" y="318" class="small">A Secret's base64 value is not encryption.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+  <title id="title">04 | Configuration and Health Checks</title>
+  <desc id="desc">Left: a restaurant analogy where recipe cards and locked drawers supply a chef, and signs show readiness. Right: ConfigMaps and Secrets feed Pods, while startup, readiness, and liveness probes control traffic and restarts.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
+      .title{font-size:18px;font-weight:bold}
+      .label{font-size:14px}
+      .small{font-size:12px;fill:#475569}
+      .analogy{font-size:12px;fill:#166534;font-style:italic}
+      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
+      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
+      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
+      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
+      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
+      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
+      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
+  <text x="28" y="34" class="title">04 | CONFIGURATION AND HEALTH CHECKS</text>
+  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
+  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+
+  <!-- Left panel header -->
+  <text x="42" y="80" class="label" font-weight="bold" fill="#166534">Think of it like a restaurant</text>
+
+  <!-- Recipe Card -->
+  <rect x="42" y="96" width="170" height="56" rx="9" class="box-data"/>
+  <text x="127" y="117" text-anchor="middle" class="label">Recipe Card</text>
+  <text x="127" y="137" text-anchor="middle" class="small">pinned to the fridge</text>
+
+  <!-- Arrow from Recipe Card to Chef -->
+  <path d="M220 124 H280" class="arrow"/>
+
+  <!-- Locked Drawer -->
+  <rect x="42" y="168" width="170" height="56" rx="9" class="box-data"/>
+  <text x="127" y="189" text-anchor="middle" class="label">Locked Drawer</text>
+  <text x="127" y="209" text-anchor="middle" class="small">secret ingredients</text>
+
+  <!-- Arrow from Locked Drawer to Chef -->
+  <path d="M220 196 H280" class="arrow"/>
+
+  <!-- Chef -->
+  <rect x="288" y="128" width="150" height="62" rx="9" class="box-real"/>
+  <text x="363" y="153" text-anchor="middle" class="label">Chef</text>
+  <text x="363" y="173" text-anchor="middle" class="small">reads settings at runtime</text>
+
+  <!-- Health check row -->
+  <rect x="42" y="254" width="145" height="52" rx="9" class="box-real"/>
+  <text x="114" y="273" text-anchor="middle" class="label">Open sign</text>
+  <text x="114" y="291" text-anchor="middle" class="small">Ready to serve?</text>
+
+  <rect x="200" y="254" width="145" height="52" rx="9" class="box-real"/>
+  <text x="272" y="273" text-anchor="middle" class="label">Heartbeat</text>
+  <text x="272" y="291" text-anchor="middle" class="small">Still alive?</text>
+
+  <rect x="358" y="254" width="145" height="52" rx="9" class="box-real"/>
+  <text x="430" y="273" text-anchor="middle" class="label">Warming up</text>
+  <text x="430" y="291" text-anchor="middle" class="small">Still starting?</text>
+
+  <!-- Labels under health boxes -->
+  <text x="114" y="322" text-anchor="middle" class="analogy">= Readiness</text>
+  <text x="272" y="322" text-anchor="middle" class="analogy">= Liveness</text>
+  <text x="430" y="322" text-anchor="middle" class="analogy">= Startup</text>
+
+  <!-- Left caption -->
+  <text x="42" y="380" class="analogy">Swap the recipe card without rebuilding the kitchen.</text>
+
+  <!-- Right panel header -->
+  <text x="582" y="80" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+
+  <!-- ConfigMap -->
+  <rect x="582" y="96" width="140" height="50" rx="9" class="box-data"/>
+  <text x="652" y="118" text-anchor="middle" class="label">ConfigMap</text>
+  <text x="652" y="135" text-anchor="middle" class="small">key-value data</text>
+
+  <!-- Secret -->
+  <rect x="582" y="160" width="140" height="50" rx="9" class="box-data"/>
+  <text x="652" y="182" text-anchor="middle" class="label">Secret</text>
+  <text x="652" y="197" text-anchor="middle" class="small">base64 ≠ encryption!</text>
+
+  <!-- Arrows to Pod -->
+  <path d="M730 121 H790" class="arrow"/>
+  <path d="M730 185 H790" class="arrow"/>
+
+  <!-- Pod -->
+  <rect x="798" y="122" width="130" height="62" rx="9" class="box-k8s"/>
+  <text x="863" y="150" text-anchor="middle" class="label">Pod</text>
+  <text x="863" y="167" text-anchor="middle" class="small">env / volume mount</text>
+
+  <!-- Probe flow -->
+  <rect x="582" y="230" width="130" height="44" rx="9" class="box-k8s"/>
+  <text x="647" y="257" text-anchor="middle" class="label">Startup Probe</text>
+
+  <path d="M720 252 H748" class="arrow"/>
+
+  <rect x="756" y="230" width="140" height="44" rx="9" class="box-k8s"/>
+  <text x="826" y="257" text-anchor="middle" class="label">Readiness Probe</text>
+
+  <path d="M904 252 H920" class="arrow"/>
+
+  <rect x="928" y="230" width="130" height="44" rx="9" class="box-hl"/>
+  <text x="993" y="250" text-anchor="middle" class="label">Service sends</text>
+  <text x="993" y="266" text-anchor="middle" class="label">traffic</text>
+
+  <!-- Liveness row -->
+  <rect x="582" y="292" width="130" height="44" rx="9" class="box-k8s"/>
+  <text x="647" y="319" text-anchor="middle" class="label">Liveness Probe</text>
+
+  <path d="M720 314 H748" class="arrow"/>
+
+  <rect x="756" y="292" width="190" height="44" rx="9" class="box-warn"/>
+  <text x="851" y="313" text-anchor="middle" class="label">Kubelet restarts</text>
+  <text x="851" y="329" text-anchor="middle" class="small">if failing</text>
+
+  <!-- Right caption -->
+  <text x="582" y="380" class="small">Readiness gates traffic. Liveness restarts. Startup gives grace time.</text>
 </svg>

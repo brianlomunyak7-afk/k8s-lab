@@ -1,19 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
-  <title id="title">Pods and Kubernetes workload controllers</title>
-  <desc id="desc">A Deployment manages a ReplicaSet and Pods; the second diagram shows a replacement Pod being created after one is deleted.</desc>
-  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
-  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">03 | PODS AND WORKLOADS</text>
-  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
-  <text x="42" y="82" class="title">Who manages what?</text>
-  <rect x="180" y="104" width="180" height="52" rx="9" class="box"/><text x="270" y="136" text-anchor="middle" class="label">Deployment</text>
-  <path d="M270 162 V189" class="arrow"/><rect x="180" y="198" width="180" height="52" rx="9" class="box"/><text x="270" y="230" text-anchor="middle" class="label">ReplicaSet</text>
-  <path d="M208 256 L145 284" class="arrow"/><path d="M332 256 L395 284" class="arrow"/>
-  <rect x="75" y="291" width="135" height="38" rx="8" class="box"/><text x="142" y="316" text-anchor="middle" class="label">Pod</text>
-  <rect x="330" y="291" width="135" height="38" rx="8" class="box"/><text x="397" y="316" text-anchor="middle" class="label">Pod</text>
-  <text x="582" y="82" class="title">A deleted Pod is replaced</text>
-  <rect x="585" y="130" width="105" height="62" rx="9" class="box"/><text x="637" y="155" text-anchor="middle" class="label">Pod deleted</text><text x="637" y="175" text-anchor="middle" class="small">one replica lost</text>
-  <path d="M695 161 H727" class="arrow"/><rect x="735" y="130" width="110" height="62" rx="9" class="box"/><text x="790" y="155" text-anchor="middle" class="label">ReplicaSet</text><text x="790" y="175" text-anchor="middle" class="small">sees fewer Pods</text>
-  <path d="M850 161 H882" class="arrow"/><rect x="890" y="130" width="155" height="62" rx="9" class="box"/><text x="967" y="155" text-anchor="middle" class="label">New Pod created</text><text x="967" y="175" text-anchor="middle" class="small">scheduler places it</text>
-  <path d="M967 199 V231" class="arrow"/><rect x="890" y="239" width="155" height="54" rx="9" class="box"/><text x="967" y="261" text-anchor="middle" class="label">Kubelet starts it</text><text x="967" y="280" text-anchor="middle" class="small">target count restored</text>
-  <text x="582" y="318" class="small">Deleting a Pod does not change the Deployment target.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+  <title id="title">Pods and workloads: staffing agency analogy</title>
+  <desc id="desc">Left panel shows a staffing agency replacing a sick worker. Right panel shows Deployment, ReplicaSet, Pods, and other workload types in Kubernetes.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
+      .title{font-size:18px;font-weight:bold}
+      .label{font-size:14px}
+      .small{font-size:12px;fill:#475569}
+      .analogy{font-size:12px;fill:#166534;font-style:italic}
+      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
+      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
+      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
+      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
+      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
+      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .struck{stroke:#ef4444;stroke-width:2.5}
+    </style>
+  </defs>
+  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
+
+  <!-- Main title -->
+  <text x="28" y="34" class="title">03 | PODS AND WORKLOADS</text>
+
+  <!-- Left panel: analogy -->
+  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
+  <text x="42" y="82" class="title">Think of it like staffing</text>
+
+  <!-- Staffing Agency -->
+  <rect x="60" y="100" width="180" height="50" rx="10" class="box-real"/>
+  <text x="150" y="121" text-anchor="middle" class="label">Staffing Agency</text>
+  <text x="150" y="139" text-anchor="middle" class="small">Deployment</text>
+
+  <path d="M245 125 H285" class="arrow"/>
+
+  <!-- Headcount Tracker -->
+  <rect x="290" y="100" width="210" height="50" rx="10" class="box-real"/>
+  <text x="395" y="121" text-anchor="middle" class="label">Headcount Tracker</text>
+  <text x="395" y="139" text-anchor="middle" class="small">ReplicaSet: keep 3 on shift</text>
+
+  <!-- Arrows down to workers -->
+  <path d="M330 155 V185" class="arrow"/>
+  <path d="M395 155 V185" class="arrow"/>
+  <path d="M460 155 V185" class="arrow"/>
+
+  <!-- Worker A -->
+  <rect x="275" y="192" width="110" height="40" rx="10" class="box-real"/>
+  <text x="330" y="217" text-anchor="middle" class="label">Worker A</text>
+
+  <!-- Worker B (struck through) -->
+  <rect x="275" y="244" width="110" height="40" rx="10" class="box-real" opacity="0.5"/>
+  <text x="330" y="269" text-anchor="middle" class="label" opacity="0.5">Worker B</text>
+  <line x1="275" y1="264" x2="385" y2="264" class="struck"/>
+
+  <!-- Worker C -->
+  <rect x="405" y="192" width="110" height="40" rx="10" class="box-real"/>
+  <text x="460" y="217" text-anchor="middle" class="label">Worker C</text>
+
+  <!-- Worker D (replacement) -->
+  <rect x="405" y="244" width="110" height="40" rx="10" class="box-real" stroke-dasharray="6,3"/>
+  <text x="460" y="269" text-anchor="middle" class="label">Worker D</text>
+  <text x="460" y="299" text-anchor="middle" class="small">replacement!</text>
+
+  <!-- Arrow from tracker to Worker D -->
+  <path d="M210 150 V269 H267" class="arrow"/>
+  <text x="175" y="210" class="small" transform="rotate(-90 175 210)">auto-replace</text>
+
+  <!-- Caption -->
+  <text x="42" y="345" class="analogy">Someone calls in sick? The agency sends</text>
+  <text x="42" y="363" class="analogy">a replacement immediately.</text>
+
+  <!-- Right panel: technical -->
+  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+  <text x="582" y="82" class="title">In Kubernetes</text>
+
+  <!-- Deployment -> ReplicaSet -> 3 Pods -->
+  <rect x="590" y="100" width="130" height="45" rx="10" class="box-k8s"/>
+  <text x="655" y="128" text-anchor="middle" class="label">Deployment</text>
+
+  <path d="M725 122 H760" class="arrow"/>
+
+  <rect x="765" y="100" width="130" height="45" rx="10" class="box-k8s"/>
+  <text x="830" y="128" text-anchor="middle" class="label">ReplicaSet</text>
+
+  <path d="M900 122 H935" class="arrow"/>
+
+  <!-- Pod stack -->
+  <rect x="940" y="96" width="80" height="34" rx="8" class="box-k8s"/>
+  <text x="980" y="118" text-anchor="middle" class="small">Pod</text>
+  <rect x="940" y="136" width="80" height="34" rx="8" class="box-k8s"/>
+  <text x="980" y="158" text-anchor="middle" class="small">Pod</text>
+  <rect x="940" y="176" width="80" height="34" rx="8" class="box-k8s"/>
+  <text x="980" y="198" text-anchor="middle" class="small">Pod</text>
+
+  <!-- Other workload types row -->
+  <text x="582" y="245" class="label" font-weight="bold">Other workload types:</text>
+
+  <!-- StatefulSet -->
+  <rect x="578" y="258" width="155" height="50" rx="10" class="box-k8s"/>
+  <text x="655" y="278" text-anchor="middle" class="label">StatefulSet</text>
+  <text x="655" y="296" text-anchor="middle" class="small">numbered: pod-0, pod-1</text>
+
+  <!-- DaemonSet -->
+  <rect x="748" y="258" width="155" height="50" rx="10" class="box-k8s"/>
+  <text x="825" y="278" text-anchor="middle" class="label">DaemonSet</text>
+  <text x="825" y="296" text-anchor="middle" class="small">one per node</text>
+
+  <!-- Job / CronJob -->
+  <rect x="918" y="258" width="155" height="50" rx="10" class="box-k8s"/>
+  <text x="995" y="278" text-anchor="middle" class="label">Job / CronJob</text>
+  <text x="995" y="296" text-anchor="middle" class="small">one-time or scheduled</text>
+
+  <!-- Caption -->
+  <text x="582" y="345" class="analogy">Pods are paper cups — disposable.</text>
+  <text x="582" y="363" class="analogy">Controllers keep the right number running.</text>
 </svg>

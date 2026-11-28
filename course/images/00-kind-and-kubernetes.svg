@@ -1,41 +1,102 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
-  <title id="title">Kubernetes and kind: local cluster overview</title>
-  <desc id="desc">Two diagrams show Docker hosting kind nodes and how a learner creates and queries a local Kubernetes cluster.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+  <title id="title">What is Kubernetes and kind: air traffic control analogy</title>
+  <desc id="desc">Left panel shows Kubernetes as an air traffic controller coordinating planes (containers). Right panel shows how kind creates a local cluster on your laptop.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
     <style>
-      text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:15px}.small{font-size:13px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
+      .title{font-size:18px;font-weight:bold}
+      .label{font-size:14px}
+      .small{font-size:12px;fill:#475569}
+      .analogy{font-size:12px;fill:#166534;font-style:italic}
+      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
+      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
+      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
+      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
+      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
+      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
     </style>
   </defs>
-  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/>
-  <text x="28" y="34" class="title">00 | WHAT ARE KUBERNETES AND KIND?</text>
-  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/>
-  <rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
-  <text x="42" y="82" class="title">The pieces</text>
-  <rect x="45" y="110" width="130" height="58" rx="10" class="box"/>
-  <text x="110" y="135" text-anchor="middle" class="label">Your computer</text><text x="110" y="155" text-anchor="middle" class="small">Docker runs</text>
-  <path d="M180 139 H222" class="arrow"/>
-  <rect x="230" y="110" width="130" height="58" rx="10" class="box"/>
-  <text x="295" y="135" text-anchor="middle" class="label">kind</text><text x="295" y="155" text-anchor="middle" class="small">creates nodes</text>
-  <path d="M365 139 H407" class="arrow"/>
-  <rect x="415" y="110" width="105" height="58" rx="10" class="box"/>
-  <text x="467" y="135" text-anchor="middle" class="label">Kubernetes</text><text x="467" y="155" text-anchor="middle" class="small">cluster</text>
-  <text x="42" y="214" class="small">Docker provides the local machines.</text>
-  <text x="42" y="238" class="small">kind puts Kubernetes inside those machines.</text>
-  <text x="42" y="262" class="small">Kubernetes runs and watches your apps.</text>
-  <text x="582" y="82" class="title">Create, then ask</text>
-  <rect x="585" y="112" width="120" height="56" rx="10" class="box"/>
-  <text x="645" y="145" text-anchor="middle" class="label">Learner</text>
-  <path d="M710 140 H752" class="arrow"/>
-  <rect x="760" y="112" width="120" height="56" rx="10" class="box"/>
-  <text x="820" y="145" text-anchor="middle" class="label">kind</text>
-  <path d="M885 140 H927" class="arrow"/>
-  <rect x="935" y="112" width="120" height="56" rx="10" class="box"/>
-  <text x="995" y="136" text-anchor="middle" class="label">Docker</text><text x="995" y="156" text-anchor="middle" class="small">node starts</text>
-  <path d="M995 174 V202 H820 V218" class="arrow"/>
-  <rect x="760" y="225" width="120" height="50" rx="10" class="box"/>
-  <text x="820" y="255" text-anchor="middle" class="label">Kubernetes API</text>
-  <path d="M755 250 H705" class="arrow"/>
-  <text x="645" y="245" text-anchor="middle" class="label">kubectl</text>
-  <text x="582" y="310" class="small">kind create cluster  |  kubectl get nodes</text>
+  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
+
+  <!-- Main title -->
+  <text x="28" y="34" class="title">00 | WHAT IS KUBERNETES? (AND KIND)</text>
+
+  <!-- Left panel: analogy -->
+  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
+  <text x="42" y="82" class="title">Think of it like...</text>
+
+  <!-- Air Traffic Control tower -->
+  <rect x="180" y="100" width="200" height="60" rx="10" class="box-real"/>
+  <text x="280" y="125" text-anchor="middle" class="label">Air Traffic Control</text>
+  <text x="280" y="143" text-anchor="middle" class="small">Coordinates flights</text>
+
+  <!-- Arrows from tower to planes -->
+  <path d="M200 165 L120 200" class="arrow"/>
+  <path d="M280 165 V200" class="arrow"/>
+  <path d="M360 165 L440 200" class="arrow"/>
+
+  <!-- Plane A -->
+  <rect x="55" y="208" width="130" height="55" rx="10" class="box-real"/>
+  <text x="120" y="231" text-anchor="middle" class="label">App A</text>
+  <text x="120" y="249" text-anchor="middle" class="small">container</text>
+
+  <!-- Plane B -->
+  <rect x="215" y="208" width="130" height="55" rx="10" class="box-real"/>
+  <text x="280" y="231" text-anchor="middle" class="label">App B</text>
+  <text x="280" y="249" text-anchor="middle" class="small">container</text>
+
+  <!-- Plane C -->
+  <rect x="375" y="208" width="130" height="55" rx="10" class="box-real"/>
+  <text x="440" y="231" text-anchor="middle" class="label">App C</text>
+  <text x="440" y="249" text-anchor="middle" class="small">container</text>
+
+  <!-- Subtitle -->
+  <text x="280" y="290" text-anchor="middle" class="small">Containers = standardized cargo</text>
+
+  <!-- Caption -->
+  <text x="42" y="325" class="analogy">Kubernetes is the air traffic controller.</text>
+  <text x="42" y="343" class="analogy">It doesn't fly planes — it coordinates them.</text>
+
+  <!-- Right panel: technical -->
+  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+  <text x="582" y="82" class="title">On your laptop with kind</text>
+
+  <!-- Chain: Your laptop -> Docker -> kind -> Kubernetes cluster -->
+  <rect x="580" y="105" width="120" height="50" rx="10" class="box-k8s"/>
+  <text x="640" y="135" text-anchor="middle" class="label">Your Laptop</text>
+
+  <path d="M705 130 H735" class="arrow"/>
+
+  <rect x="740" y="105" width="120" height="50" rx="10" class="box-k8s"/>
+  <text x="800" y="127" text-anchor="middle" class="label">Docker</text>
+  <text x="800" y="144" text-anchor="middle" class="small">runs containers</text>
+
+  <path d="M865 130 H895" class="arrow"/>
+
+  <rect x="900" y="105" width="120" height="50" rx="10" class="box-k8s"/>
+  <text x="960" y="127" text-anchor="middle" class="label">kind</text>
+  <text x="960" y="144" text-anchor="middle" class="small">creates a cluster</text>
+
+  <!-- Arrow down to cluster -->
+  <path d="M960 160 V195" class="arrow"/>
+
+  <!-- Kubernetes cluster (highlighted) -->
+  <rect x="870" y="200" width="180" height="55" rx="10" class="box-hl"/>
+  <text x="960" y="224" text-anchor="middle" class="label">Kubernetes Cluster</text>
+  <text x="960" y="242" text-anchor="middle" class="small">running locally</text>
+
+  <!-- kubectl box -->
+  <rect x="620" y="210" width="140" height="50" rx="10" class="box-k8s"/>
+  <text x="690" y="240" text-anchor="middle" class="label">kubectl</text>
+
+  <!-- Arrow from kubectl to cluster -->
+  <path d="M765 235 H862" class="arrow"/>
+  <text x="813" y="225" text-anchor="middle" class="small">your radio to</text>
+  <text x="813" y="240" text-anchor="middle" class="small">the control tower</text>
+
+  <!-- Caption -->
+  <text x="582" y="325" class="analogy">kind = flight simulator.</text>
+  <text x="582" y="343" class="analogy">Real Kubernetes, safe on your laptop.</text>
 </svg>

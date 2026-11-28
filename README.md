@@ -2,9 +2,9 @@
 
 **Learn Kubernetes by building. Understand clusters by doing.**
 
-A beginner-friendly, hands-on course for learning Kubernetes on your own
-computer. Every lesson includes plain-language notes, a local SVG picture, a
-small lab, and a quick knowledge check.
+Whether you're a developer curious about containers or someone who keeps hearing "Kubernetes" and wants to finally understand it — you're in the right place.
+
+This is a beginner-friendly, hands-on course for learning Kubernetes on your own computer. Every lesson includes plain-language explanations, real-world analogies, a local SVG diagram, a small lab you can run, and questions to test your understanding.
 
 <p align="center">
   <img src="course/images/kubernetes-intro.gif" alt="Animated Kubernetes learning prompts with an API server connected to Pods" width="850">
@@ -14,6 +14,9 @@ small lab, and a quick knowledge check.
 
 1. **Install Docker, kubectl, and kind:** follow the
    [step-by-step install guide](course/INSTALL.md).
+
+   *These are the only three tools you need. Docker runs containers, kubectl talks to your cluster, and kind creates a real Kubernetes cluster on your laptop.*
+
 2. **Create your local cluster** from this project directory:
 
    ```bash
@@ -22,10 +25,12 @@ small lab, and a quick knowledge check.
    kubectl apply -f manifests/namespace.yaml
    ```
 
-   The node should show `Ready`.
+   The node should show `Ready`. *This gives you a fully working Kubernetes cluster running locally — no cloud account, no cost, no risk of breaking anything important.*
 
 3. **Start learning:** use the [course guide](course/README.md) to follow the
    lessons in order.
+
+   *Each lesson builds on the last. By the end, you'll understand how Kubernetes runs, heals, scales, secures, and updates applications.*
 
 ## Course pictures
 
@@ -55,5 +60,3 @@ kind delete cluster --name beginner-lab
 
 The `manifests/` directory contains the Pod, Deployment, Service, and ConfigMap
 used by the lessons. Apply them when a lesson tells you to.
-
- 
