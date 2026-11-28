@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">kubectl and declarative desired state</title>
+  <desc id="desc">A manifest is applied to the API, controllers reconcile it, and kubectl lets the learner inspect the result.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">02 | KUBECTL, YAML, AND DESIRED STATE</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Declare what you want</text>
+  <rect x="45" y="125" width="105" height="58" rx="9" class="box"/><text x="97" y="150" text-anchor="middle" class="label">YAML</text><text x="97" y="169" text-anchor="middle" class="small">manifest</text>
+  <path d="M155 154 H188" class="arrow"/><rect x="196" y="125" width="105" height="58" rx="9" class="box"/><text x="248" y="160" text-anchor="middle" class="label">kubectl</text>
+  <path d="M306 154 H339" class="arrow"/><rect x="347" y="125" width="155" height="58" rx="9" class="box"/><text x="424" y="150" text-anchor="middle" class="label">API stores</text><text x="424" y="169" text-anchor="middle" class="small">desired state</text>
+  <path d="M424 189 V224 H247" class="arrow"/><rect x="88" y="232" width="160" height="54" rx="9" class="box"/><text x="168" y="255" text-anchor="middle" class="label">Controller</text><text x="168" y="274" text-anchor="middle" class="small">reconciles</text>
+  <path d="M256 259 H288" class="arrow"/><rect x="296" y="232" width="165" height="54" rx="9" class="box"/><text x="378" y="255" text-anchor="middle" class="label">Live resources</text><text x="378" y="274" text-anchor="middle" class="small">Pods, Services, etc.</text>
+  <text x="42" y="318" class="small">Apply files; avoid hand-editing live state.</text>
+  <text x="582" y="82" class="title">Inspect and correct</text>
+  <rect x="595" y="120" width="125" height="62" rx="9" class="box"/><text x="657" y="146" text-anchor="middle" class="label">Desired</text><text x="657" y="166" text-anchor="middle" class="small">manifest</text>
+  <rect x="900" y="120" width="125" height="62" rx="9" class="box"/><text x="962" y="146" text-anchor="middle" class="label">Actual</text><text x="962" y="166" text-anchor="middle" class="small">cluster state</text>
+  <path d="M726 151 H889" class="arrow"/><text x="807" y="140" text-anchor="middle" class="small">apply / reconcile</text>
+  <rect x="755" y="235" width="180" height="48" rx="9" class="box"/><text x="845" y="264" text-anchor="middle" class="small">kubectl get / describe</text>
+  <path d="M962 190 V212 H845 V227" class="arrow"/>
+  <text x="582" y="318" class="small">Inspect live state; edit the manifest to request a change.</text>
+</svg>

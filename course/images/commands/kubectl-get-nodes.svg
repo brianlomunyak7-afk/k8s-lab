@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">What kubectl get nodes does</title>
+  <desc id="desc">kubectl uses the current kubeconfig context to ask the cluster API server for Node objects, then formats the response as a table.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
+  <text x="34" y="46" class="heading">KUBECTL GET NODES: ASK THE CLUSTER, THEN FORMAT THE ANSWER</text>
+  <rect x="34" y="104" width="190" height="115" rx="15" class="blue"/>
+  <text x="129" y="139" text-anchor="middle" class="label">Your terminal</text>
+  <text x="129" y="171" text-anchor="middle" class="body">kubectl get nodes</text>
+  <text x="129" y="196" text-anchor="middle" class="small">Run the command here</text>
+  <path d="M236 161H285" class="arrow"/>
+  <rect x="298" y="104" width="192" height="115" rx="15" class="gold"/>
+  <text x="394" y="139" text-anchor="middle" class="label">Kubeconfig</text>
+  <text x="394" y="171" text-anchor="middle" class="body">Current context</text>
+  <text x="394" y="196" text-anchor="middle" class="small">Selects cluster and identity</text>
+  <path d="M502 161H551" class="arrow"/>
+  <rect x="564" y="104" width="192" height="115" rx="15" class="teal"/>
+  <text x="660" y="139" text-anchor="middle" class="label">API server</text>
+  <text x="660" y="171" text-anchor="middle" class="body">Reads Node objects</text>
+  <text x="660" y="196" text-anchor="middle" class="small">Kubernetes API endpoint</text>
+  <path d="M768 161H817" class="arrow"/>
+  <rect x="830" y="104" width="236" height="115" rx="15" class="blue"/>
+  <text x="948" y="139" text-anchor="middle" class="label">kubectl table</text>
+  <text x="948" y="171" text-anchor="middle" class="body">NAME · STATUS · ROLES</text>
+  <text x="948" y="196" text-anchor="middle" class="small">AGE · VERSION</text>
+  <rect x="34" y="268" width="1032" height="104" rx="15" class="card"/>
+  <text x="58" y="300" class="label">How to read it</text>
+  <text x="58" y="328" class="body">A row represents a Kubernetes Node object, not an application Pod.</text>
+  <text x="58" y="352" class="small">STATUS Ready means the Node condition is True; check Pods separately with kubectl get pods.</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes persistent storage workflow</title>
+  <desc id="desc">An application requests storage with a PVC, which binds to a PV backed by storage; the mounted volume survives Pod replacement.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">06 | STORAGE AND STATEFUL APPS</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">The storage objects</text>
+  <rect x="42" y="147" width="110" height="60" rx="9" class="box"/><text x="97" y="171" text-anchor="middle" class="label">Stateful</text><text x="97" y="190" text-anchor="middle" class="small">Pod</text>
+  <path d="M160 177 H188" class="arrow"/><rect x="196" y="147" width="112" height="60" rx="9" class="box"/><text x="252" y="171" text-anchor="middle" class="label">PVC</text><text x="252" y="190" text-anchor="middle" class="small">app request</text>
+  <path d="M316 177 H344" class="arrow"/><rect x="352" y="147" width="82" height="60" rx="9" class="box"/><text x="393" y="183" text-anchor="middle" class="label">PV</text>
+  <path d="M442 177 H465" class="arrow"/><rect x="472" y="147" width="54" height="60" rx="9" class="box"/><text x="499" y="171" text-anchor="middle" class="small">Disk</text><text x="499" y="190" text-anchor="middle" class="small">data</text>
+  <text x="42" y="250" class="small">StorageClass can provision a matching PV.</text>
+  <text x="582" y="82" class="title">Request to mounted data</text>
+  <rect x="585" y="130" width="100" height="58" rx="9" class="box"/><text x="635" y="165" text-anchor="middle" class="label">PVC</text>
+  <path d="M690 159 H717" class="arrow"/><rect x="725" y="130" width="104" height="58" rx="9" class="box"/><text x="777" y="153" text-anchor="middle" class="label">Provisioner</text><text x="777" y="173" text-anchor="middle" class="small">creates storage</text>
+  <path d="M834 159 H861" class="arrow"/><rect x="869" y="130" width="90" height="58" rx="9" class="box"/><text x="914" y="165" text-anchor="middle" class="label">PV bound</text>
+  <path d="M964 159 H991" class="arrow"/><rect x="999" y="130" width="58" height="58" rx="9" class="box"/><text x="1028" y="153" text-anchor="middle" class="small">Pod</text><text x="1028" y="173" text-anchor="middle" class="small">mount</text>
+  <text x="582" y="230" class="small">A replacement Pod can re-mount its claim.</text>
+  <text x="582" y="257" class="small">Persistent storage is not a backup; test restores.</text>
+</svg>

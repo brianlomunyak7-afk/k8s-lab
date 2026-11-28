@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes troubleshooting and observability</title>
+  <desc id="desc">Use status, events, and logs to find a cause, make a small fix, and verify; metrics and traces add other signals.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">09 | OBSERVABILITY AND TROUBLESHOOTING</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Signals tell different stories</text>
+  <rect x="45" y="125" width="105" height="60" rx="9" class="box"/><text x="97" y="160" text-anchor="middle" class="label">Events</text>
+  <rect x="165" y="125" width="105" height="60" rx="9" class="box"/><text x="217" y="160" text-anchor="middle" class="label">Logs</text>
+  <rect x="285" y="125" width="105" height="60" rx="9" class="box"/><text x="337" y="160" text-anchor="middle" class="label">Metrics</text>
+  <rect x="405" y="125" width="105" height="60" rx="9" class="box"/><text x="457" y="160" text-anchor="middle" class="label">Traces</text>
+  <text x="42" y="220" class="small">Events: what Kubernetes noticed.</text><text x="42" y="244" class="small">Logs: what a container printed.</text>
+  <text x="42" y="268" class="small">Metrics: how much / how often.</text><text x="42" y="292" class="small">Traces: where a request spent time.</text>
+  <text x="582" y="82" class="title">Investigate, fix, verify</text>
+  <rect x="580" y="130" width="75" height="58" rx="9" class="box"/><text x="617" y="165" text-anchor="middle" class="small">Symptom</text>
+  <path d="M660 159 H672" class="arrow"/><rect x="680" y="130" width="78" height="58" rx="9" class="box"/><text x="719" y="153" text-anchor="middle" class="small">get</text><text x="719" y="173" text-anchor="middle" class="small">status</text>
+  <path d="M763 159 H775" class="arrow"/><rect x="783" y="130" width="88" height="58" rx="9" class="box"/><text x="827" y="153" text-anchor="middle" class="small">describe</text><text x="827" y="173" text-anchor="middle" class="small">events</text>
+  <path d="M876 159 H888" class="arrow"/><rect x="896" y="130" width="65" height="58" rx="9" class="box"/><text x="928" y="165" text-anchor="middle" class="small">logs</text>
+  <path d="M966 159 H978" class="arrow"/><rect x="986" y="130" width="68" height="58" rx="9" class="box"/><text x="1020" y="165" text-anchor="middle" class="small">Fix</text>
+  <path d="M1020 199 V230 H780" class="arrow"/><text x="900" y="253" text-anchor="middle" class="small">Verify app; repeat if needed</text>
+  <text x="582" y="298" class="small">A status is a clue, not the root cause.</text>
+</svg>

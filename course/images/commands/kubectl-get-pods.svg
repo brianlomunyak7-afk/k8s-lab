@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">What kubectl get pods does</title>
+  <desc id="desc">kubectl asks the API server to list Pod objects in the selected namespace and formats their current fields into a table.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
+  <text x="34" y="46" class="heading">KUBECTL GET PODS: LIST POD OBJECTS IN A NAMESPACE</text>
+  <rect x="34" y="94" width="312" height="94" rx="15" class="blue"/>
+  <text x="190" y="128" text-anchor="middle" class="label">Command</text>
+  <text x="190" y="158" text-anchor="middle" class="body">kubectl get pods -n k8s-lab</text>
+  <path d="M358 141H430" class="arrow"/>
+  <rect x="443" y="94" width="250" height="94" rx="15" class="teal"/>
+  <text x="568" y="128" text-anchor="middle" class="label">API server</text>
+  <text x="568" y="158" text-anchor="middle" class="body">Lists Pods in k8s-lab</text>
+  <path d="M705 141H777" class="arrow"/>
+  <rect x="790" y="94" width="276" height="94" rx="15" class="gold"/>
+  <text x="928" y="128" text-anchor="middle" class="label">kubectl table</text>
+  <text x="928" y="158" text-anchor="middle" class="body">One row per Pod object</text>
+  <rect x="34" y="230" width="1032" height="126" rx="15" class="card"/>
+  <text x="60" y="263" class="small">NAME</text><text x="365" y="263" class="small">READY</text><text x="489" y="263" class="small">STATUS</text><text x="680" y="263" class="small">RESTARTS</text><text x="840" y="263" class="small">AGE</text>
+  <path d="M55 278H1045" stroke="#d7e2ee" stroke-width="2"/>
+  <text x="60" y="311" class="body">web-7f6d9c...</text><text x="365" y="311" class="body">1/1</text><text x="489" y="311" class="body">Running</text><text x="680" y="311" class="body">0</text><text x="840" y="311" class="body">2m</text>
+  <text x="34" y="395" class="small">This is a snapshot. STATUS is not the same as application health; use describe, logs, or a request to test further.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes configuration and health probes</title>
+  <desc id="desc">ConfigMaps and Secrets supply configuration; startup, readiness, and liveness probes guide traffic and restarts.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">04 | CONFIGURATION AND HEALTH</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Feed configuration; check health</text>
+  <rect x="48" y="120" width="140" height="58" rx="9" class="box"/><text x="118" y="145" text-anchor="middle" class="label">ConfigMap</text><text x="118" y="164" text-anchor="middle" class="small">non-secret data</text>
+  <rect x="48" y="205" width="140" height="58" rx="9" class="box"/><text x="118" y="230" text-anchor="middle" class="label">Secret</text><text x="118" y="249" text-anchor="middle" class="small">protect access</text>
+  <path d="M196 149 H247" class="arrow"/><path d="M196 234 H247" class="arrow"/>
+  <rect x="255" y="160" width="135" height="62" rx="9" class="box"/><text x="322" y="186" text-anchor="middle" class="label">Application</text><text x="322" y="205" text-anchor="middle" class="small">in a Pod</text>
+  <path d="M398 190 H442" class="arrow"/><rect x="450" y="160" width="72" height="62" rx="9" class="box"/><text x="486" y="184" text-anchor="middle" class="label">Probes</text><text x="486" y="203" text-anchor="middle" class="small">health</text>
+  <text x="42" y="305" class="small">Readiness controls traffic; liveness can restart.</text>
+  <text x="582" y="82" class="title">Three probes, different jobs</text>
+  <rect x="585" y="125" width="110" height="56" rx="9" class="box"/><text x="640" y="148" text-anchor="middle" class="label">Startup</text><text x="640" y="168" text-anchor="middle" class="small">started?</text>
+  <path d="M700 153 H729" class="arrow"/><rect x="737" y="125" width="115" height="56" rx="9" class="box"/><text x="794" y="148" text-anchor="middle" class="label">Readiness</text><text x="794" y="168" text-anchor="middle" class="small">serve traffic?</text>
+  <path d="M857 153 H886" class="arrow"/><rect x="894" y="125" width="150" height="56" rx="9" class="box"/><text x="969" y="148" text-anchor="middle" class="label">Service endpoints</text><text x="969" y="168" text-anchor="middle" class="small">include ready Pod</text>
+  <rect x="737" y="223" width="115" height="56" rx="9" class="box"/><text x="794" y="246" text-anchor="middle" class="label">Liveness</text><text x="794" y="266" text-anchor="middle" class="small">stuck?</text>
+  <path d="M857 251 H886" class="arrow"/><rect x="894" y="223" width="150" height="56" rx="9" class="box"/><text x="969" y="246" text-anchor="middle" class="label">Kubelet restart</text><text x="969" y="266" text-anchor="middle" class="small">after failures</text>
+  <text x="582" y="318" class="small">A Secret's base64 value is not encryption.</text>
+</svg>

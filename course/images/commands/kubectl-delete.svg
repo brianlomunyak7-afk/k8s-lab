@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">What kubectl delete does</title>
+  <desc id="desc">kubectl sends a deletion request to the API server. Kubernetes marks the resource for deletion and controllers clean up the resource and its dependents.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
+  <text x="34" y="46" class="heading">KUBECTL DELETE: REQUEST CLEANUP IN THE CLUSTER</text>
+  <text x="40" y="88" class="body">kubectl delete -f manifests/pod.yaml</text>
+  <rect x="34" y="119" width="225" height="108" rx="15" class="blue"/>
+  <text x="146" y="155" text-anchor="middle" class="label">1 · kubectl</text>
+  <text x="146" y="185" text-anchor="middle" class="body">Sends delete request</text>
+  <text x="146" y="208" text-anchor="middle" class="small">to the API server</text>
+  <path d="M271 173H329" class="arrow"/>
+  <rect x="342" y="119" width="225" height="108" rx="15" class="teal"/>
+  <text x="454" y="155" text-anchor="middle" class="label">2 · API server</text>
+  <text x="454" y="185" text-anchor="middle" class="body">Marks object deleting</text>
+  <text x="454" y="208" text-anchor="middle" class="small">and reports status</text>
+  <path d="M579 173H637" class="arrow"/>
+  <rect x="650" y="119" width="225" height="108" rx="15" class="gold"/>
+  <text x="762" y="155" text-anchor="middle" class="label">3 · Controllers</text>
+  <text x="762" y="185" text-anchor="middle" class="body">Clean up dependents</text>
+  <text x="762" y="208" text-anchor="middle" class="small">and stop workloads</text>
+  <path d="M887 173H945" class="arrow"/>
+  <rect x="958" y="119" width="108" height="108" rx="15" class="blue"/>
+  <text x="1012" y="169" text-anchor="middle" class="label">Gone</text>
+  <text x="1012" y="197" text-anchor="middle" class="small">after cleanup</text>
+  <rect x="34" y="267" width="1032" height="92" rx="15" class="card"/>
+  <text x="60" y="302" class="label">Be careful with namespaces</text>
+  <text x="60" y="331" class="body">kubectl delete namespace k8s-lab removes all namespaced practice resources; allow time for cleanup.</text>
+  <text x="34" y="397" class="small">Deleting a local YAML file is different: it does not delete the live Kubernetes object.</text>
+</svg>

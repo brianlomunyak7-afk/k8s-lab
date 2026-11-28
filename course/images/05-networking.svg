@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes Service and networking</title>
+  <desc id="desc">A Service routes traffic to ready Pods, and cluster DNS lets clients find the stable Service name.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">05 | NETWORKING AND SERVICES</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Stable address, replaceable Pods</text>
+  <rect x="45" y="145" width="112" height="60" rx="9" class="box"/><text x="101" y="181" text-anchor="middle" class="label">Client</text>
+  <path d="M165 175 H208" class="arrow"/><rect x="216" y="145" width="130" height="60" rx="9" class="box"/><text x="281" y="169" text-anchor="middle" class="label">Service</text><text x="281" y="189" text-anchor="middle" class="small">stable name + IP</text>
+  <path d="M354 159 L401 130" class="arrow"/><path d="M354 190 L401 220" class="arrow"/>
+  <rect x="409" y="105" width="110" height="52" rx="9" class="box"/><text x="464" y="137" text-anchor="middle" class="label">Ready Pod</text>
+  <rect x="409" y="198" width="110" height="52" rx="9" class="box"/><text x="464" y="230" text-anchor="middle" class="label">Ready Pod</text>
+  <text x="42" y="285" class="small">Selector labels choose backends.</text>
+  <text x="582" y="82" class="title">Name to response</text>
+  <rect x="585" y="130" width="100" height="56" rx="9" class="box"/><text x="635" y="163" text-anchor="middle" class="label">Client Pod</text>
+  <path d="M690 158 H717" class="arrow"/><rect x="725" y="130" width="92" height="56" rx="9" class="box"/><text x="771" y="163" text-anchor="middle" class="label">DNS</text>
+  <path d="M822 158 H849" class="arrow"/><rect x="857" y="130" width="98" height="56" rx="9" class="box"/><text x="906" y="163" text-anchor="middle" class="label">Service</text>
+  <path d="M960 158 H987" class="arrow"/><rect x="995" y="130" width="60" height="56" rx="9" class="box"/><text x="1025" y="163" text-anchor="middle" class="label">Pod</text>
+  <text x="582" y="225" class="small">web.k8s-lab resolves to the Service.</text>
+  <text x="582" y="250" class="small">ClusterIP is internal; port-forward is for this lab.</text>
+  <text x="582" y="285" class="small">Ingress / Gateway needs an installed controller.</text>
+</svg>

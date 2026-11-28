@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes cluster architecture and request flow</title>
+  <desc id="desc">The control plane stores desired state and coordinates nodes; a sequence shows a Pod being scheduled and started.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">01 | HOW A CLUSTER WORKS</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Control plane and node</text>
+  <rect x="48" y="105" width="190" height="55" rx="9" class="box"/><text x="143" y="129" text-anchor="middle" class="label">API server</text><text x="143" y="148" text-anchor="middle" class="small">front door</text>
+  <rect x="290" y="105" width="190" height="55" rx="9" class="box"/><text x="385" y="138" text-anchor="middle" class="label">etcd: cluster state</text><path d="M242 132 H282" class="arrow"/>
+  <rect x="48" y="190" width="190" height="55" rx="9" class="box"/><text x="143" y="223" text-anchor="middle" class="label">Controllers + scheduler</text>
+  <rect x="290" y="190" width="190" height="55" rx="9" class="box"/><text x="385" y="214" text-anchor="middle" class="label">Node: kubelet</text><text x="385" y="233" text-anchor="middle" class="small">runtime starts Pods</text>
+  <path d="M143 165 V181" class="arrow"/><path d="M242 218 H282" class="arrow"/>
+  <text x="42" y="282" class="small">The API is the shared control point;</text><text x="42" y="302" class="small">nodes run the assigned containers.</text>
+  <text x="582" y="82" class="title">Desired state becomes a running Pod</text>
+  <rect x="585" y="112" width="105" height="55" rx="9" class="box"/><text x="637" y="145" text-anchor="middle" class="label">API</text>
+  <path d="M695 140 H727" class="arrow"/><rect x="735" y="112" width="112" height="55" rx="9" class="box"/><text x="791" y="145" text-anchor="middle" class="label">Controller</text>
+  <path d="M852 140 H884" class="arrow"/><rect x="892" y="112" width="155" height="55" rx="9" class="box"/><text x="969" y="136" text-anchor="middle" class="label">Scheduler picks</text><text x="969" y="155" text-anchor="middle" class="small">a suitable node</text>
+  <path d="M969 173 V205" class="arrow"/><rect x="892" y="213" width="155" height="55" rx="9" class="box"/><text x="969" y="237" text-anchor="middle" class="label">Kubelet + runtime</text><text x="969" y="256" text-anchor="middle" class="small">start the Pod</text>
+  <path d="M885 240 H852" class="arrow"/><rect x="735" y="213" width="112" height="55" rx="9" class="box"/><text x="791" y="246" text-anchor="middle" class="label">Pod runs</text>
+  <text x="582" y="310" class="small">Controllers keep comparing actual with desired state.</text>
+</svg>

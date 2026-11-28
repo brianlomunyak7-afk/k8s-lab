@@ -1,0 +1,16 @@
+apiVersion: v1 # Use the core Kubernetes API, version 1.
+kind: Service # Give the selected Pods a stable network address.
+metadata:
+  name: web # This Service is called "web" within its namespace.
+  namespace: k8s-lab # Keep this practice resource with the rest of the lab.
+spec:
+  selector:
+    app: web # Send traffic only to Pods labeled app=web.
+  ports:
+    - name: http # Give this Service port a name for clarity and references.
+      port: 80 # The port clients use when connecting to the Service.
+      targetPort: http # Forward to the container port named "http" on each Pod.
+  type: ClusterIP # Make it reachable inside the cluster, not directly from outside.
+
+
+

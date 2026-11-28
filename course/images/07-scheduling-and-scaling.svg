@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes scheduling, requests, and autoscaling</title>
+  <desc id="desc">The scheduler places Pods on nodes that fit; the HPA uses metrics to adjust how many Pods are requested.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">07 | SCHEDULING AND SCALING</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Where can a Pod fit?</text>
+  <rect x="45" y="132" width="125" height="62" rx="9" class="box"/><text x="107" y="157" text-anchor="middle" class="label">Pod</text><text x="107" y="177" text-anchor="middle" class="small">requests CPU/RAM</text>
+  <path d="M178 163 H211" class="arrow"/><rect x="219" y="132" width="120" height="62" rx="9" class="box"/><text x="279" y="168" text-anchor="middle" class="label">Scheduler</text>
+  <path d="M347 153 L385 124" class="arrow"/><path d="M347 175 L385 204" class="arrow"/>
+  <rect x="393" y="101" width="126" height="52" rx="9" class="box"/><text x="456" y="133" text-anchor="middle" class="label">Node A fits</text>
+  <rect x="393" y="183" width="126" height="52" rx="9" class="box"/><text x="456" y="215" text-anchor="middle" class="label">Node B fits</text>
+  <text x="42" y="278" class="small">Requests help placement; limits cap containers.</text>
+  <text x="582" y="82" class="title">How HPA changes replica count</text>
+  <rect x="585" y="130" width="105" height="58" rx="9" class="box"/><text x="637" y="165" text-anchor="middle" class="label">Metrics</text>
+  <path d="M695 159 H722" class="arrow"/><rect x="730" y="130" width="105" height="58" rx="9" class="box"/><text x="782" y="165" text-anchor="middle" class="label">HPA</text>
+  <path d="M840 159 H867" class="arrow"/><rect x="875" y="130" width="105" height="58" rx="9" class="box"/><text x="927" y="153" text-anchor="middle" class="label">Replica</text><text x="927" y="173" text-anchor="middle" class="small">target</text>
+  <path d="M985 159 H1012" class="arrow"/><rect x="1020" y="130" width="38" height="58" rx="9" class="box"/><text x="1039" y="165" text-anchor="middle" class="small">Pods</text>
+  <text x="582" y="235" class="small">HPA decides how many; scheduler decides where.</text>
+  <text x="582" y="262" class="small">Neither adds node capacity. Metrics must exist.</text>
+</svg>

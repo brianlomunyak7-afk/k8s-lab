@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes rollouts and extensions</title>
+  <desc id="desc">A Deployment rolls out new Pods and can roll back; a CRD and controller add a new API capability.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">10 | RELEASES AND EXTENSIONS</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Safe app rollout</text>
+  <rect x="45" y="133" width="120" height="60" rx="9" class="box"/><text x="105" y="157" text-anchor="middle" class="label">Image v1</text><text x="105" y="177" text-anchor="middle" class="small">old Pods</text>
+  <path d="M175 163 H212" class="arrow"/><rect x="220" y="133" width="125" height="60" rx="9" class="box"/><text x="282" y="157" text-anchor="middle" class="label">Image v2</text><text x="282" y="177" text-anchor="middle" class="small">new ReplicaSet</text>
+  <path d="M355 163 H392" class="arrow"/><rect x="400" y="133" width="120" height="60" rx="9" class="box"/><text x="460" y="157" text-anchor="middle" class="label">Ready</text><text x="460" y="177" text-anchor="middle" class="small">then old down</text>
+  <text x="42" y="238" class="small">Watch rollout; undo if needed.</text>
+  <text x="582" y="82" class="title">Kubernetes can be extended</text>
+  <rect x="585" y="133" width="115" height="60" rx="9" class="box"/><text x="642" y="157" text-anchor="middle" class="label">CRD</text><text x="642" y="177" text-anchor="middle" class="small">new API type</text>
+  <path d="M710 163 H743" class="arrow"/><rect x="751" y="133" width="115" height="60" rx="9" class="box"/><text x="808" y="157" text-anchor="middle" class="label">Custom</text><text x="808" y="177" text-anchor="middle" class="small">resource</text>
+  <path d="M876 163 H909" class="arrow"/><rect x="917" y="133" width="138" height="60" rx="9" class="box"/><text x="986" y="157" text-anchor="middle" class="label">Controller</text><text x="986" y="177" text-anchor="middle" class="small">reconciles app</text>
+  <text x="582" y="238" class="small">Helm / Kustomize package manifests; GitOps syncs them.</text>
+  <text x="582" y="266" class="small">Use official objectives to choose what to study next.</text>
+</svg>

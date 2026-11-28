@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Kubernetes identity and least privilege</title>
+  <desc id="desc">API requests pass authentication and RBAC authorization; workloads should receive only the permissions they need.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">08 | SECURITY AND ACCESS</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Can this identity do this?</text>
+  <rect x="42" y="150" width="110" height="58" rx="9" class="box"/><text x="97" y="184" text-anchor="middle" class="label">Identity</text>
+  <path d="M160 179 H187" class="arrow"/><rect x="195" y="150" width="130" height="58" rx="9" class="box"/><text x="260" y="173" text-anchor="middle" class="label">Authenticate</text><text x="260" y="193" text-anchor="middle" class="small">who are you?</text>
+  <path d="M333 179 H360" class="arrow"/><rect x="368" y="150" width="150" height="58" rx="9" class="box"/><text x="443" y="173" text-anchor="middle" class="label">Authorize (RBAC)</text><text x="443" y="193" text-anchor="middle" class="small">what may you do?</text>
+  <text x="42" y="252" class="small">Role + binding grant specific API actions.</text>
+  <text x="582" y="82" class="title">Give workloads only what they need</text>
+  <rect x="585" y="133" width="130" height="60" rx="9" class="box"/><text x="650" y="157" text-anchor="middle" class="label">ServiceAccount</text><text x="650" y="177" text-anchor="middle" class="small">workload identity</text>
+  <path d="M723 163 H760" class="arrow"/><rect x="768" y="133" width="125" height="60" rx="9" class="box"/><text x="830" y="157" text-anchor="middle" class="label">Role + binding</text><text x="830" y="177" text-anchor="middle" class="small">minimum API access</text>
+  <path d="M901 163 H938" class="arrow"/><rect x="946" y="133" width="110" height="60" rx="9" class="box"/><text x="1001" y="157" text-anchor="middle" class="label">Workload</text><text x="1001" y="177" text-anchor="middle" class="small">restricted</text>
+  <text x="582" y="239" class="small">RBAC controls API access; NetworkPolicy controls</text>
+  <text x="582" y="260" class="small">Pod traffic (if the network plugin supports it).</text>
+</svg>

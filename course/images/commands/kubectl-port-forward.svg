@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">What kubectl port-forward does</title>
+  <desc id="desc">kubectl opens a temporary local port, asks the API server to reach a Pod selected by a Service, and forwards local traffic to the Pod port.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
+  <text x="34" y="46" class="heading">KUBECTL PORT-FORWARD: A TEMPORARY TUNNEL FROM YOUR MACHINE</text>
+  <text x="40" y="88" class="body">kubectl port-forward service/web 8080:80 -n k8s-lab</text>
+  <rect x="34" y="119" width="220" height="108" rx="15" class="blue"/>
+  <text x="144" y="155" text-anchor="middle" class="label">Browser</text>
+  <text x="144" y="185" text-anchor="middle" class="body">localhost:8080</text>
+  <text x="144" y="208" text-anchor="middle" class="small">Local machine only</text>
+  <path d="M266 173H319" class="arrow"/>
+  <rect x="332" y="119" width="220" height="108" rx="15" class="gold"/>
+  <text x="442" y="155" text-anchor="middle" class="label">kubectl process</text>
+  <text x="442" y="185" text-anchor="middle" class="body">Listens on port 8080</text>
+  <text x="442" y="208" text-anchor="middle" class="small">Keeps the tunnel open</text>
+  <path d="M564 173H617" class="arrow"/>
+  <rect x="630" y="119" width="200" height="108" rx="15" class="teal"/>
+  <text x="730" y="155" text-anchor="middle" class="label">API → kubelet</text>
+  <text x="730" y="185" text-anchor="middle" class="body">Routes the tunnel</text>
+  <text x="730" y="208" text-anchor="middle" class="small">kubectl resolves Service to Pod</text>
+  <path d="M842 173H895" class="arrow"/>
+  <rect x="908" y="119" width="158" height="108" rx="15" class="blue"/>
+  <text x="987" y="155" text-anchor="middle" class="label">Pod</text>
+  <text x="987" y="185" text-anchor="middle" class="body">port 80</text>
+  <text x="987" y="208" text-anchor="middle" class="small">Application responds</text>
+  <rect x="34" y="269" width="1032" height="86" rx="15" class="card"/>
+  <text x="60" y="303" class="label">Remember</text>
+  <text x="60" y="331" class="body">Leave the command running; Ctrl+C closes the tunnel. This is for local testing, not public exposure.</text>
+  <text x="34" y="397" class="small">The Service still selects the Pod; port-forward does not change Service type or create an Ingress.</text>
+</svg>

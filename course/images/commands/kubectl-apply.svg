@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460" role="img" aria-labelledby="title desc">
+  <title id="title">What kubectl apply does</title>
+  <desc id="desc">kubectl submits desired resource configuration to the API server. Kubernetes controllers create the required ReplicaSet and Pods, and the scheduler and kubelet run them.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1100" height="460" rx="20" fill="#f5f8fc"/>
+  <text x="34" y="46" class="heading">KUBECTL APPLY: SEND DESIRED STATE, LET KUBERNETES RECONCILE</text>
+  <text x="40" y="91" class="body">kubectl apply -f manifests/deployment.yaml</text>
+  <rect x="34" y="117" width="208" height="106" rx="15" class="blue"/>
+  <text x="138" y="151" text-anchor="middle" class="label">1 · YAML file</text>
+  <text x="138" y="180" text-anchor="middle" class="body">Deployment</text>
+  <text x="138" y="203" text-anchor="middle" class="small">replicas: 2</text>
+  <path d="M254 170H301" class="arrow"/>
+  <rect x="314" y="117" width="206" height="106" rx="15" class="gold"/>
+  <text x="417" y="151" text-anchor="middle" class="label">2 · kubectl</text>
+  <text x="417" y="180" text-anchor="middle" class="body">Sends API request</text>
+  <text x="417" y="203" text-anchor="middle" class="small">with your credentials</text>
+  <path d="M532 170H579" class="arrow"/>
+  <rect x="592" y="117" width="206" height="106" rx="15" class="teal"/>
+  <text x="695" y="151" text-anchor="middle" class="label">3 · API server</text>
+  <text x="695" y="180" text-anchor="middle" class="body">Validates and stores</text>
+  <text x="695" y="203" text-anchor="middle" class="small">desired object in cluster</text>
+  <path d="M810 170H857" class="arrow"/>
+  <rect x="870" y="117" width="196" height="106" rx="15" class="blue"/>
+  <text x="968" y="151" text-anchor="middle" class="label">4 · Controllers</text>
+  <text x="968" y="180" text-anchor="middle" class="body">Notice the change</text>
+  <text x="968" y="203" text-anchor="middle" class="small">and reconcile it</text>
+  <path d="M968 233V268H831" class="arrow"/>
+  <rect x="632" y="282" width="199" height="83" rx="14" class="card"/>
+  <text x="731" y="314" text-anchor="middle" class="label">ReplicaSet</text>
+  <text x="731" y="342" text-anchor="middle" class="small">keeps 2 Pods desired</text>
+  <path d="M618 323H571" class="arrow"/>
+  <rect x="354" y="282" width="203" height="83" rx="14" class="teal"/>
+  <text x="455" y="314" text-anchor="middle" class="label">Scheduler + kubelet</text>
+  <text x="455" y="342" text-anchor="middle" class="small">place and run containers</text>
+  <path d="M340 323H293" class="arrow"/>
+  <rect x="48" y="282" width="231" height="83" rx="14" class="blue"/>
+  <text x="163" y="314" text-anchor="middle" class="label">Running Pods</text>
+  <text x="163" y="342" text-anchor="middle" class="small">actual state moves toward desired</text>
+  <text x="34" y="421" class="small">kubectl talks to the API server; controllers and node services do the ongoing work.</text>
+</svg>

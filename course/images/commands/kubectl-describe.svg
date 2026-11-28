@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="title desc">
+  <title id="title">What kubectl describe does</title>
+  <desc id="desc">kubectl reads a resource and related event information through the API server, then prints detailed state useful for troubleshooting.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
+    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
+  <text x="34" y="46" class="heading">KUBECTL DESCRIBE: GET DETAILS AND RECENT CLUES</text>
+  <rect x="34" y="100" width="292" height="106" rx="15" class="blue"/>
+  <text x="180" y="136" text-anchor="middle" class="label">Name the object</text>
+  <text x="180" y="167" text-anchor="middle" class="body">kubectl describe pod</text>
+  <text x="180" y="190" text-anchor="middle" class="small">hello-pod -n k8s-lab</text>
+  <path d="M338 153H405" class="arrow"/>
+  <rect x="418" y="100" width="248" height="106" rx="15" class="teal"/>
+  <text x="542" y="136" text-anchor="middle" class="label">API server</text>
+  <text x="542" y="167" text-anchor="middle" class="body">Reads resource state</text>
+  <text x="542" y="190" text-anchor="middle" class="small">and related recent Events</text>
+  <path d="M678 153H745" class="arrow"/>
+  <rect x="758" y="100" width="308" height="106" rx="15" class="gold"/>
+  <text x="912" y="136" text-anchor="middle" class="label">Detailed output</text>
+  <text x="912" y="167" text-anchor="middle" class="body">Conditions · containers · events</text>
+  <text x="912" y="190" text-anchor="middle" class="small">A diagnostic snapshot</text>
+  <rect x="34" y="246" width="1032" height="112" rx="15" class="card"/>
+  <text x="60" y="280" class="label">Scan for clues</text>
+  <rect x="60" y="299" width="275" height="39" rx="9" class="blue"/><text x="197" y="324" text-anchor="middle" class="small">Scheduling: no suitable node?</text>
+  <rect x="365" y="299" width="300" height="39" rx="9" class="gold"/><text x="515" y="324" text-anchor="middle" class="small">Image: pull or authentication issue?</text>
+  <rect x="695" y="299" width="340" height="39" rx="9" class="teal"/><text x="865" y="324" text-anchor="middle" class="small">Health: probe failing or container restarting?</text>
+  <text x="34" y="397" class="small">Events are useful clues, not a permanent history. Check logs separately for application output.</text>
+</svg>

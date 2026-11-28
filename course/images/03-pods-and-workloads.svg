@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Pods and Kubernetes workload controllers</title>
+  <desc id="desc">A Deployment manages a ReplicaSet and Pods; the second diagram shows a replacement Pod being created after one is deleted.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3267a8"/></marker><style>text{font-family:Arial,sans-serif;fill:#17324d}.title{font-size:19px;font-weight:bold}.label{font-size:14px}.small{font-size:12px}.box{fill:#fff;stroke:#3267a8;stroke-width:2}.panel{fill:#eef5fc;stroke:#b8cce1;stroke-width:1.5}.arrow{stroke:#3267a8;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
+  <rect width="1100" height="360" rx="18" fill="#f7f9fc"/><text x="28" y="34" class="title">03 | PODS AND WORKLOADS</text>
+  <rect x="20" y="52" width="520" height="288" rx="14" class="panel"/><rect x="560" y="52" width="520" height="288" rx="14" class="panel"/>
+  <text x="42" y="82" class="title">Who manages what?</text>
+  <rect x="180" y="104" width="180" height="52" rx="9" class="box"/><text x="270" y="136" text-anchor="middle" class="label">Deployment</text>
+  <path d="M270 162 V189" class="arrow"/><rect x="180" y="198" width="180" height="52" rx="9" class="box"/><text x="270" y="230" text-anchor="middle" class="label">ReplicaSet</text>
+  <path d="M208 256 L145 284" class="arrow"/><path d="M332 256 L395 284" class="arrow"/>
+  <rect x="75" y="291" width="135" height="38" rx="8" class="box"/><text x="142" y="316" text-anchor="middle" class="label">Pod</text>
+  <rect x="330" y="291" width="135" height="38" rx="8" class="box"/><text x="397" y="316" text-anchor="middle" class="label">Pod</text>
+  <text x="582" y="82" class="title">A deleted Pod is replaced</text>
+  <rect x="585" y="130" width="105" height="62" rx="9" class="box"/><text x="637" y="155" text-anchor="middle" class="label">Pod deleted</text><text x="637" y="175" text-anchor="middle" class="small">one replica lost</text>
+  <path d="M695 161 H727" class="arrow"/><rect x="735" y="130" width="110" height="62" rx="9" class="box"/><text x="790" y="155" text-anchor="middle" class="label">ReplicaSet</text><text x="790" y="175" text-anchor="middle" class="small">sees fewer Pods</text>
+  <path d="M850 161 H882" class="arrow"/><rect x="890" y="130" width="155" height="62" rx="9" class="box"/><text x="967" y="155" text-anchor="middle" class="label">New Pod created</text><text x="967" y="175" text-anchor="middle" class="small">scheduler places it</text>
+  <path d="M967 199 V231" class="arrow"/><rect x="890" y="239" width="155" height="54" rx="9" class="box"/><text x="967" y="261" text-anchor="middle" class="label">Kubelet starts it</text><text x="967" y="280" text-anchor="middle" class="small">target count restored</text>
+  <text x="582" y="318" class="small">Deleting a Pod does not change the Deployment target.</text>
+</svg>
