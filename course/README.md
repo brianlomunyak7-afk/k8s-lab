@@ -9,6 +9,10 @@ For visuals focused on what common commands do and which cluster components
 they talk to, browse the [command image gallery](images/commands/README.md).
 The lesson-specific diagrams remain in the main [`images/` folder](images/).
 
+For a quick, connected example before starting the lessons, follow the
+[visual online-store tour](ONLINE-STORE.md). It distinguishes the conceptual
+store from the NGINX app used by the runnable labs.
+
 ## Before you begin
 
 Install the tools with the [step-by-step guide](INSTALL.md), then create the

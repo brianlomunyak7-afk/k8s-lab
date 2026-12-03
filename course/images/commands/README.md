@@ -112,6 +112,8 @@ More: [cleanup instructions](../../../README.md#clean-up).
 
 - [Lesson diagrams](../) explain Kubernetes topics such as networking,
   storage, security, and troubleshooting.
+- The [online-store tour](../../ONLINE-STORE.md) connects several topics in one
+  illustrative story and shows the matching runnable NGINX demo.
 - The [course guide](../../README.md) links to every lesson.
 - The [certification path diagram](../certification-path.svg) shows how the
   course connects to certification study.

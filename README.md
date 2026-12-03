@@ -42,6 +42,9 @@ This is a beginner-friendly, hands-on course for learning Kubernetes on your own
 3. **Start learning:** open the [course guide](course/README.md) and follow the
    lessons in order.
 
+> [!TIP]
+> Want the big picture first? Take the [visual online-store tour](course/ONLINE-STORE.md).
+
 > [!NOTE]
 > Want to see scheduling across multiple nodes? Use `kind create cluster --name beginner-lab --config kind-config.yaml` to create a 3-node cluster instead.
 
