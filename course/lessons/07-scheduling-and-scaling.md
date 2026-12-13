@@ -1,91 +1,74 @@
 # Lesson 07 — Scheduling and Scaling
 
-> Kubernetes doesn't just run your app — it figures out the best place to run it and how many copies you need.
+> The Scheduler finds the right room for each guest. The Horizontal Pod Autoscaler opens or closes rooms based on demand.
 
 ## Why does this exist?
 
-50 pods, 10 nodes, some with GPUs, some without. Some pods need lots of memory, others barely use any. Placing each pod by hand is impossible — and you'd redo it every time a node goes down. The scheduler automates placement. The autoscaler adjusts pod count on demand.
+Without resource requests, one greedy Pod can starve every other app on a node. Without autoscaling, you either overpay for idle capacity or crash during traffic spikes.
 
 ## How it works
 
-The **scheduler** is like a hotel front desk — when a guest (pod) arrives with a reservation ("I need a king bed"), the desk assigns them to a room (node) that fits. No room? They wait in the lobby (`Pending`).
+### Requests vs. Limits
 
-### Requests and limits
+Every container can specify CPU and memory:
+- **Requests:** What the Pod is *guaranteed* (used by the **Scheduler** to pick a node with enough free capacity).
+- **Limits:** The *maximum* the container is allowed to use.
+  - Exceed **CPU limit** → container is **throttled** (slowed down).
+  - Exceed **Memory limit** → container is **OOMKilled** (Out Of Memory killed and restarted).
 
-**Requests** are your reservation: "I need 256MB RAM and 0.5 CPU." The scheduler uses this to find a node with room. **Limits** are the max occupancy sign: "No more than 512MB and 1 CPU."
+### How the Scheduler picks a node
 
-- **Memory over limit** → killed (OOMKilled). Memory can't be shared.
-- **CPU over limit** → throttled (slowed down, not killed).
+1. **Filtering:** Eliminate nodes that don't have enough CPU/memory, or fail `nodeSelector` / `taints`.
+2. **Scoring:** Rank the remaining nodes (e.g., spread Pods evenly across zones/nodes) and bind the Pod to the winner.
 
-> [!WARNING]
-> No requests set? The scheduler thinks you need zero — it'll place you on overloaded nodes. No limits? Your container can starve its neighbors. Always set at least requests.
+### Horizontal Pod Autoscaler (HPA)
 
-### HPA (autoscaling)
+The **HPA** watches metrics (like CPU utilization) and automatically adjusts `replicas` on your Deployment between a `minReplicas` and `maxReplicas`.
 
-A **Horizontal Pod Autoscaler** watches metrics and adjusts replica count — like a restaurant manager opening registers when the queue grows. It reads from **metrics-server** (a cluster add-on). No metrics-server = nothing to watch.
+![Scheduling and scaling: hotel analogy and Kubernetes Scheduler/HPA](../images/07-scheduling-and-scaling.svg)
 
 > [!NOTE]
-> HPA scales pod count, not node count. It can't add machines.
-
-### Taints, tolerations, and affinity
-
-**Taints** mark nodes as VIP-only ("special pods only"). **Tolerations** are the VIP pass that lets a pod sit there. **Node affinity** is a preference — soft ("near the window if possible") or hard ("window or nothing").
-
-![Scheduler placement and the HPA replica-count loop](../images/07-scheduling-and-scaling.svg)
+> **Under the hood:** `kubectl scale` changes `spec.replicas` on the Deployment immediately. The HPA runs a control loop (every 15 seconds by default) querying the **Metrics Server** and updating `spec.replicas` using: `desiredReplicas = ceil(currentReplicas * (currentMetric / desiredMetric))`.
 
 ## Hands-on lab
 
-1. See which nodes your pods run on:
+1. **Scale your `web` Deployment up to 3 replicas.**
+   ```bash
+   kubectl scale deployment/web --replicas=3 -n k8s-lab
+   kubectl rollout status deployment/web -n k8s-lab
+   kubectl get pods -n k8s-lab
+   ```
 
-```bash
-kubectl get pods -n k8s-lab -o wide
-```
+2. **Check resource requests/limits on your Pods.**
+   ```bash
+   kubectl describe deployment web -n k8s-lab | grep -A 6 "Limits\|Requests"
+   ```
 
-2. Inspect scheduling details:
+3. **Scale back down to 2 replicas.**
+   ```bash
+   kubectl scale deployment/web --replicas=2 -n k8s-lab
+   ```
 
-```bash
-kubectl describe pod -n k8s-lab -l app=web
-```
-
-**Look for:** the `Scheduled` event and the `Requests`/`Limits` section.
-
-3. Check node resource capacity:
-
-```bash
-kubectl describe nodes | grep -A 5 "Allocated resources"
-```
-
-4. See what happens when a pod can't be scheduled:
-
-```bash
-kubectl run too-big --image=nginx:alpine --restart=Never -n k8s-lab --overrides='{"spec":{"containers":[{"name":"too-big","image":"nginx:alpine","resources":{"requests":{"memory":"999Gi"}}}]}}'
-```
-
-5. Check why it's stuck:
-
-```bash
-kubectl describe pod too-big -n k8s-lab | tail -5
-```
-
-**You should see:** Unschedulable — no node has 999Gi. Clean up: `kubectl delete pod too-big -n k8s-lab`.
+> [!TIP]
+> **Pro tip:** Neither the Scheduler nor HPA adds new worker nodes to your cluster. For that, you need a **Cluster Autoscaler** (or **Karpenter**) running in the cloud.
 
 ## Test yourself
 
-1. What's the difference between a resource request and a limit?
-2. Memory over limit vs CPU over limit — what happens in each case?
-3. What does the HPA scale — pods or nodes?
-4. A node has taint `gpu=true:NoSchedule`. What does a pod need to land there?
+1. What is the difference between `requests` and `limits`?
+2. What happens if a container exceeds its **memory** limit vs. its **CPU** limit?
+3. What does the Scheduler do if no node has enough free resources for a Pod?
+4. Does HPA add new nodes to the cluster?
 
 <details>
 <summary>See answers</summary>
 
-1. Request = minimum to get scheduled. Limit = maximum allowed at runtime.
-2. Memory: killed (OOMKilled). CPU: throttled (slowed) but keeps running.
-3. Pods only. Node scaling needs a separate Cluster Autoscaler.
-4. A toleration matching the taint: `{key: "gpu", value: "true", effect: "NoSchedule"}`.
+1. `requests` is the guaranteed reservation used for scheduling; `limits` is the hard ceiling.
+2. Memory over limit = `OOMKilled` (terminated/restarted). CPU over limit = throttled (slowed down, not killed).
+3. The Pod stays in `Pending` state until resources become available.
+4. No — HPA only scales the number of **Pod replicas** up or down.
 
 </details>
 
 ## What's next
 
-You know where pods run and how many you need. Next: who's allowed to do what — security and access control.
+Your apps can now scale. Next, let's lock down who and what can access your cluster using **RBAC and Security**.

@@ -1,85 +1,85 @@
 # Lesson 02 — kubectl, YAML, and Desired State
 
-> You don't tell Kubernetes how to do things. You tell it what you want, and it figures out the rest.
+> Don't tell Kubernetes *how* to do something step-by-step. Tell it *what* you want, and let it figure out the how.
 
 ## Why does this exist?
 
-Before Kubernetes, deploying meant SSHing into servers and running commands by hand — every server drifting into a unique snowflake. YAML manifests fix this: describe what you want in a file, Kubernetes makes it real, the file goes into version control. You declare WHAT you want, not HOW. This is **desired state**.
+Imperative scripts ("create container X, check if it's up, if not...") break when anything unexpected happens. Declarative YAML describes the end state you want — Kubernetes figures out how to get there and keeps it that way.
 
 ## How it works
 
-### kubectl commands
+### Imperative vs. Declarative
 
-**`apply -f FILE`** creates or updates a resource. **`get`** shows a summary table. **`describe`** shows full details plus events (go-to for debugging). **`delete`** removes a resource. **`explain`** shows field docs for any type.
+- **Imperative** (`kubectl run ...`, `kubectl create ...`): Great for quick one-off experiments, but hard to reproduce or track in Git.
+- **Declarative** (`kubectl apply -f ...`): You write a YAML manifest describing the desired state, commit it to Git, and apply it. Running `kubectl apply` again is **idempotent** — if nothing changed, Kubernetes does nothing.
 
-### YAML manifests
+### Anatomy of a Kubernetes YAML manifest
 
-```yaml
-apiVersion: v1          # API version
-kind: Pod               # Resource type
-metadata:               # Name and labels
-  name: hello-pod
-  namespace: k8s-lab
-  labels:
-    app: hello
-spec:                   # Desired state
-  containers:
-  - name: hello
-    image: nginx:latest
-```
+Every Kubernetes manifest has four top-level fields:
+1. `apiVersion` — Which API group/version (e.g., `v1` for Pods, `apps/v1` for Deployments)
+2. `kind` — What resource type (`Pod`, `Deployment`, `Service`, `ConfigMap`)
+3. `metadata` — Name, namespace, and **labels** (key-value tags like `app: web`)
+4. `spec` — The desired state (container image, ports, replicas, etc.)
 
-**`apiVersion`** + **`kind`** identify the resource type. **`metadata`** names it. **`spec`** describes desired state. Use spaces for indentation, not tabs.
+![kubectl, YAML, and desired state: online ordering analogy and Kubernetes flow](../images/02-kubectl-and-state.svg)
 
-### Desired state, labels, and namespaces
-
-`kubectl apply` compares desired with actual state and only changes what's different — applying the same file twice is safe. **Labels** are key-value tags (`app: hello`, `env: production`); **selectors** find resources by label. The `-n` flag specifies a **namespace**, keeping resources separated. This course uses `k8s-lab`.
-
-![Applying a manifest and comparing desired with actual state](../images/02-kubectl-and-state.svg)
+> [!NOTE]
+> **Under the hood:** How does `kubectl apply` know what changed? It performs a **3-way merge** between: (1) your local YAML file, (2) the live object in the cluster, and (3) the `kubectl.kubernetes.io/last-applied-configuration` annotation stored on the object. That's why you shouldn't mix `kubectl edit` and `kubectl apply` on the same fields!
 
 ## Hands-on lab
 
-1. **Create the course namespace.**
-```bash
-kubectl apply -f manifests/namespace.yaml
-```
+1. **Create the `k8s-lab` namespace** (if you haven't already).
+   ```bash
+   kubectl apply -f manifests/namespace.yaml
+   ```
 
-2. **Deploy your first pod.**
-```bash
-kubectl apply -f manifests/pod.yaml
-```
+2. **Preview what `kubectl apply` will do without changing anything (`--dry-run`).**
+   ```bash
+   kubectl apply -f manifests/pod.yaml --dry-run=client -o yaml
+   ```
 
-3. **Check status.** You should see `hello-pod` with `STATUS: Running`.
-```bash
-kubectl get pods -n k8s-lab
-```
+3. **Apply the Pod manifest.**
+   ```bash
+   kubectl apply -f manifests/pod.yaml
+   ```
 
-4. **Inspect the pod.** Check the `Events` section at the bottom for debugging info.
-```bash
-kubectl describe pod hello-pod -n k8s-lab
-```
+4. **Check status with `get` and inspect details with `describe`.**
+   ```bash
+   kubectl get pods -n k8s-lab
+   kubectl describe pod hello-pod -n k8s-lab
+   ```
+   Look at the `Events:` section at the bottom of `describe` — it tells the story of scheduling, image pulling, and container startup.
 
-5. **Clean up.**
-```bash
-kubectl delete -f manifests/pod.yaml
-```
+5. **Filter by labels.**
+   ```bash
+   kubectl get pods -n k8s-lab -l app=hello
+   ```
+
+6. **Clean up the standalone Pod** before moving on.
+   ```bash
+   kubectl delete -f manifests/pod.yaml
+   ```
+
+> [!TIP]
+> **Pro tip:** Use `kubectl explain pod.spec.containers` to read the official API docs right in your terminal — no browser needed.
 
 ## Test yourself
 
-1. What's the difference between `kubectl get` and `kubectl describe`?
-2. You apply the same YAML twice. What happens?
-3. A pod is stuck in `Pending`. What do you do?
-4. Why do labels matter?
+1. What is the difference between imperative and declarative commands?
+2. What are the four top-level fields in every Kubernetes YAML file?
+3. What happens if you run `kubectl apply -f manifests/pod.yaml` twice in a row?
+4. When should you use `kubectl get` vs `kubectl describe`?
 
 <details>
 <summary>See answers</summary>
 
-1. `get` shows a summary table. `describe` shows full config plus events — use it for debugging.
-2. Nothing changes. Kubernetes reports `unchanged` because desired and actual state match.
-3. Run `kubectl describe pod <name> -n <namespace>` and check the Events section.
-4. Labels let you organize and select resources. Services use selectors to route traffic to matching pods.
+1. Imperative commands tell Kubernetes *what action to take right now* (`kubectl run`). Declarative commands give Kubernetes a *desired end state* (`kubectl apply -f`), and Kubernetes reconciles toward it.
+2. `apiVersion`, `kind`, `metadata`, and `spec`.
+3. Nothing changes — `apply` is idempotent. If the live state already matches the YAML, Kubernetes reports `unchanged`.
+4. `kubectl get` gives a quick summary table; `kubectl describe` gives the full details, conditions, and recent `Events` for troubleshooting.
 
 </details>
 
 ## What's next
 
-You can talk to the cluster and define resources in YAML. Next: Pods — the building block that runs your containers.
+You know how to declare state with YAML. Next, let's look at **Pods** and the **workloads** (Deployments, ReplicaSets, StatefulSets, DaemonSets, Jobs) that manage them.

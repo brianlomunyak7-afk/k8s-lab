@@ -53,7 +53,7 @@ Every command used in this course, organized by what you're trying to do.
 | --- | --- |
 | `kubectl rollout status deployment/web -n k8s-lab` | Watch a rollout in progress |
 | `kubectl rollout restart deployment/web -n k8s-lab` | Restart all pods gracefully |
-| `kubectl set image deployment/web web=nginx:stable-alpine -n k8s-lab` | Update the container image |
+| `kubectl set image deployment/web web=nginx:1.27-alpine -n k8s-lab` | Update the container image |
 | `kubectl rollout undo deployment/web -n k8s-lab` | Roll back to previous version |
 | `kubectl rollout history deployment/web -n k8s-lab` | Show revision history |
 | `kubectl describe deployment/web -n k8s-lab \| grep Image` | Check which image is running |
@@ -97,4 +97,5 @@ Every command used in this course, organized by what you're trying to do.
 | `-o yaml` | Output full YAML |
 | `-w` or `--watch` | Stream updates live |
 | `-l app=web` | Filter by label |
+| `--dry-run=client -o yaml` | Preview/generate YAML without touching cluster |
 | `--sort-by=.metadata.creationTimestamp` | Sort output by field |

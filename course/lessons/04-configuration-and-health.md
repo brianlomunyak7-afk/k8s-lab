@@ -1,76 +1,74 @@
-# Lesson 04 — Configuration and Health
+# Lesson 04 — Configuration and Health Checks
 
-> Your app is running. Now how does it know what settings to use, and how does Kubernetes know if it's healthy?
+> Never bake environment-specific settings or passwords into container images. Separate config from code, and tell Kubernetes how to tell when your app is actually healthy.
 
 ## Why does this exist?
 
-Hard-coding a database hostname into your container image means rebuilding the whole image just to change one setting. And once your app is running, Kubernetes has no idea if it's actually healthy or stuck in an infinite loop. ConfigMaps and Secrets separate config from code. Probes let Kubernetes check on your app and react.
+If you hardcode database URLs or API keys into your image, you have to rebuild the image for every environment (dev, staging, prod) — and anyone with image access can read your secrets. Meanwhile, a container process being "running" doesn't mean the app inside is ready to serve traffic.
 
 ## How it works
 
-A **ConfigMap** is a recipe card pinned to the fridge — your app reads it at runtime, and you swap it without rebuilding the image. It holds non-sensitive key-value pairs or whole files. Two ways to hand config to your app: as an environment variable (passing a note) or as a mounted file (sliding a document under the door).
+### ConfigMaps and Secrets
 
-A **Secret** is the same idea, kept in a locked drawer for passwords and API keys.
+- **ConfigMap:** Stores non-sensitive key-value configuration (feature flags, config files, URLs). Mounted as environment variables or files inside the Pod.
+- **Secret:** Stores sensitive data (passwords, tokens, TLS certs).
 
 > [!WARNING]
-> base64 is encoding, NOT encryption — anyone can decode it. Never commit real credentials to a repo. Use a secrets manager in production.
+> **Security gotcha:** By default, Kubernetes Secrets are only **base64-encoded**, NOT encrypted! Anyone with `kubectl get secret` permissions can decode them. In production, enable **Encryption at Rest** in `etcd` or use an external secrets manager (like Vault or AWS/GCP Secrets Manager).
+
+### Health Probes
+
+Kubernetes uses three probes to manage Pod lifecycle:
+1. **Startup Probe:** Gives slow-starting apps grace time before liveness/readiness checks kick in.
+2. **Readiness Probe:** Answers *"Can this Pod serve traffic right now?"* If it fails, the **Service** removes the Pod from load balancing (no restart).
+3. **Liveness Probe:** Answers *"Is this app deadlocked or broken?"* If it fails, the **kubelet** restarts the container.
+
+![Configuration and health checks: restaurant analogy and Kubernetes probes](../images/04-config-and-health.svg)
 
 > [!NOTE]
-> If you mount a ConfigMap with `subPath`, it won't auto-update — you need to restart the Pod.
-
-### Health probes
-
-Kubernetes checks on your app with three probes:
-
-- **Readiness probe** — the "open" sign on a shop. Until it passes, no traffic arrives. Keeps users from hitting an app that's still warming up.
-- **Liveness probe** — a heartbeat monitor. If it fails repeatedly, Kubernetes restarts the container. Catches deadlocks and infinite loops.
-- **Startup probe** — a grace period for slow starters. Prevents liveness from killing a container that just needs more boot time.
-
-![Configuration sources and how probes affect traffic and restarts](../images/04-config-and-health.svg)
+> **Under the hood:** Probes are executed by the **kubelet** on the worker node (via HTTP GET, TCP socket, or `exec` command). If a container is stuck in an infinite loop, `readinessProbe` stops user traffic immediately while `livenessProbe` triggers a clean restart.
 
 ## Hands-on lab
 
-1. Edit `manifests/configmap.yaml` — change the text inside the `<h1>` tags to anything you like.
+1. **Apply the ConfigMap and Secret manifests.**
+   ```bash
+   kubectl apply -f manifests/configmap.yaml
+   kubectl apply -f manifests/secret.yaml
+   kubectl get configmaps,secrets -n k8s-lab
+   ```
 
-2. Apply it and restart the Deployment:
+2. **See how `manifests/deployment.yaml` mounts `web-content` and defines probes.**
+   ```bash
+   kubectl describe deployment web -n k8s-lab
+   ```
+   Notice how the `web` container mounts `index.html` using `subPath: index.html` and configures both `Readiness` and `Liveness` HTTP GET probes on port `http` (`80`).
 
-```bash
-kubectl apply -f manifests/configmap.yaml
-kubectl rollout restart deployment/web -n k8s-lab
-kubectl rollout status deployment/web -n k8s-lab
-```
+3. **Decode the `demo-secret` values (to see why base64 ≠ encryption).**
+   ```bash
+   kubectl get secret demo-secret -n k8s-lab -o jsonpath='{.data.username}' | base64 -d && echo
+   kubectl get secret demo-secret -n k8s-lab -o jsonpath='{.data.password}' | base64 -d && echo
+   ```
 
-**You should see:** `deployment "web" successfully rolled out`.
-
-3. Verify the change inside the container:
-
-```bash
-kubectl exec deployment/web -n k8s-lab -- cat /usr/share/nginx/html/index.html
-```
-
-4. Check the probe config:
-
-```bash
-kubectl describe deployment/web -n k8s-lab | grep -A 3 -i probe
-```
+> [!TIP]
+> **Pro tip:** When a ConfigMap is mounted as a directory volume, Kubernetes updates the files inside the Pod automatically after a short kubelet sync delay. However, when mounted with **`subPath`** (as in `manifests/deployment.yaml`) or as **environment variables**, the container does **not** auto-refresh — you must trigger a restart with `kubectl rollout restart deployment/web -n k8s-lab`.
 
 ## Test yourself
 
-1. What's the difference between a ConfigMap and a Secret?
-2. If a readiness probe fails, does Kubernetes restart the container?
-3. Your app takes 60 seconds to start. Without a startup probe, what might happen?
-4. You update a ConfigMap but the Pod still shows the old value. What's going on?
+1. What is the difference between a ConfigMap and a Secret?
+2. Is a Kubernetes Secret encrypted by default?
+3. What happens when a **Readiness** probe fails vs. a **Liveness** probe?
+4. Why would you add a **Startup** probe?
 
 <details>
 <summary>See answers</summary>
 
-1. ConfigMap holds non-sensitive config. Secret holds sensitive values, base64-encoded — but that's encoding, not encryption.
-2. No. Readiness removes the Pod from traffic. Liveness triggers restarts.
-3. The liveness probe kills the container before it finishes booting, creating an endless restart loop.
-4. Likely mounted with `subPath`, which doesn't auto-update. Restart the Pod.
+1. ConfigMaps store non-sensitive configuration; Secrets store sensitive data like passwords and tokens.
+2. No — it is only base64-encoded by default.
+3. A failing Readiness probe removes the Pod from Service endpoints (stops traffic, no restart). A failing Liveness probe causes the kubelet to restart the container.
+4. To prevent the Liveness probe from killing a slow-starting application before it finishes booting.
 
 </details>
 
 ## What's next
 
-Your app is configured and healthy. Now you need a stable way to reach it — Services and networking in lesson 05.
+Your Pods are configured and healthy. Next, let's connect them to each other and to the outside world using **Services**.
