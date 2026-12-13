@@ -1,89 +1,75 @@
 # Lesson 05 — Networking and Services
 
-> Pods come and go, but your users need a phone number that never changes.
+> Pods are mortal and their IP addresses change every time they restart. A Service gives them a permanent phone number.
 
 ## Why does this exist?
 
-You've got 3 copies of your app running. Each pod has its own IP, but those IPs change every time a pod restarts. Hard-code a pod's IP and it breaks the moment that pod gets replaced. You need one stable address that always reaches a healthy backend. That's what a Service does.
+In Kubernetes, Pods are created and destroyed constantly. If your frontend hardcoded a backend Pod's IP address, it would break on the very next deployment or crash. A **Service** provides a stable virtual IP and DNS name that automatically routes traffic to healthy matching Pods.
 
 ## How it works
 
-A **Service** is like a company's phone number — employees (Pods) come and go, but the number never changes. Callers don't need to know who picks up. The Service selects pods by label, and Kubernetes auto-updates an **Endpoints** list whenever pods join or leave.
+### How Services find Pods
 
-Two port settings: **`port`** is what callers dial (Service port), **`targetPort`** is where it rings on the Pod. Example: `port: 80` and `targetPort: 8080` means callers dial 80, the call rings on 8080.
+A Service uses a **label selector** (e.g., `app: web`). Any Pod with matching labels *and* a passing Readiness probe is automatically added to the Service's **EndpointSlices** (and legacy **Endpoints**).
 
-### Service types
+### Service Types
 
-- **ClusterIP** (default) — internal only. Other pods can reach it, the outside world can't.
-- **NodePort** — opens a port on every node. Useful for dev, clunky for production.
-- **LoadBalancer** — provisions a real external load balancer (cloud environments). The standard way to expose apps publicly.
+- **ClusterIP (default):** Internal-only virtual IP. Reachable only from inside the cluster.
+- **NodePort:** Opens a static port (30000–32767) on every node's IP, forwarding to the Service.
+- **LoadBalancer:** Provisions an external cloud load balancer (AWS ELB, GCP LB, etc.).
+
+### Built-in DNS
+
+Every cluster runs **CoreDNS**. Any Pod in the cluster can reach a Service by name:
+- Same namespace: `http://web`
+- Cross-namespace: `http://web.k8s-lab.svc.cluster.local`
+
+![Networking and Services: company phone system analogy and Kubernetes Services](../images/05-networking.svg)
 
 > [!NOTE]
-> kind has no cloud provider, so LoadBalancer won't work locally. Use port-forward for testing.
-
-**Port-forward** is a temporary patch cable from your laptop to a Pod or Service — great for debugging, not for production.
-
-![Service routing, stable DNS name, and Pod backends](../images/05-networking.svg)
+> **Under the hood:** A `ClusterIP` isn't a real network interface on any machine — it's a virtual IP implemented by **kube-proxy** using `iptables` or `IPVS` rules on every node. When a Pod sends a packet to the Service IP, the Linux kernel rewrites the destination to one of the healthy backend Pod IPs.
 
 ## Hands-on lab
 
-1. Create the Service:
+1. **Apply the Service manifest and inspect its EndpointSlices.**
+   ```bash
+   kubectl apply -f manifests/service.yaml
+   kubectl get svc,endpointslices -n k8s-lab
+   ```
+   Notice how the `EndpointSlice` lists the IP addresses of your running `web` Pods.
 
-```bash
-kubectl apply -f manifests/service.yaml
-```
+2. **Test the Service locally with `port-forward`.**
+   ```bash
+   kubectl port-forward service/web 8080:80 -n k8s-lab
+   ```
+   Open `http://localhost:8080` in your browser (or `curl http://localhost:8080` in another terminal), then press `Ctrl+C` to stop.
 
-2. Check the Service and its endpoints:
+3. **Test DNS resolution and HTTP traffic from inside the cluster.**
+   ```bash
+   kubectl run net-test --rm -it --restart=Never --image=busybox:stable -n k8s-lab -- sh -c "nslookup web && wget -qO- http://web"
+   ```
+   You'll see CoreDNS resolve `web.k8s-lab.svc.cluster.local` and fetch the HTML page from your ConfigMap!
 
-```bash
-kubectl get service,endpointslices -n k8s-lab
-```
-
-3. Verify endpoint IPs match your Pods:
-
-```bash
-kubectl get pods -n k8s-lab -o wide
-```
-
-4. Port-forward to reach the Service from your machine:
-
-```bash
-kubectl port-forward service/web 8080:80 -n k8s-lab
-```
-
-5. In another terminal (Ctrl+Shift+T for a new tab), test it:
-
-```bash
-curl http://localhost:8080
-```
-
-**You should see:** the HTML page from your ConfigMap.
-
-6. Stop the port-forward with Ctrl+C, then test in-cluster DNS:
-
-```bash
-kubectl run tmp-curl --image=curlimages/curl --rm -i --restart=Never -n k8s-lab -- curl -s http://web.k8s-lab.svc.cluster.local
-```
-
-**You should see:** the same page. Every Service gets a DNS name: `<service>.<namespace>.svc.cluster.local`.
+> [!TIP]
+> **Pro tip:** For HTTP/HTTPS routing with hostnames and paths (like `api.example.com/v1`), production clusters use an **Ingress** (or the newer **Gateway API**) in front of `ClusterIP` Services.
 
 ## Test yourself
 
-1. What problem does a Service solve that a Pod IP doesn't?
-2. What's the difference between `port` and `targetPort`?
-3. You have a Service but `curl` returns "connection refused." First thing to check?
-4. When would you choose ClusterIP over NodePort?
+1. Why shouldn't you connect directly to a Pod's IP address?
+2. How does a Service know which Pods to send traffic to?
+3. What is the difference between `ClusterIP`, `NodePort`, and `LoadBalancer`?
+4. What happens to a Pod in a Service's EndpointSlices if its Readiness probe fails?
 
 <details>
 <summary>See answers</summary>
 
-1. Pod IPs change on restart. A Service gives a stable IP and DNS name that always routes to healthy pods.
-2. `port` is what callers connect to. `targetPort` is where traffic lands on the container.
-3. Check the EndpointSlice — if empty, no pods match the label selector.
-4. ClusterIP when only other pods need to reach the service. NodePort when something outside the cluster needs access.
+1. Pod IPs are ephemeral and change whenever a Pod is recreated or rescheduled.
+2. Using **label selectors** (matching `spec.selector` on the Service to `metadata.labels` on the Pods).
+3. `ClusterIP` is internal-only; `NodePort` exposes a port on every node; `LoadBalancer` provisions an external cloud load balancer.
+4. It is temporarily removed from the Service's EndpointSlices so it receives no traffic until it becomes ready again.
 
 </details>
 
 ## What's next
 
-You can reach your Pods through a stable Service. Next: how to manage storage so data survives restarts.
+You can now deploy, configure, and expose stateless apps. Next, let's see how Kubernetes handles **storage and stateful apps**.

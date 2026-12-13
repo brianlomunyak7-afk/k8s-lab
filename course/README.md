@@ -34,6 +34,7 @@ Track your progress — fork this repo and check off lessons as you go:
 - [ ] **08** [Security and access](lessons/08-security-and-access.md) — Identity, RBAC, and locking things down
 - [ ] **09** [Troubleshooting](lessons/09-observability-and-troubleshooting.md) — Status, events, and logs to diagnose any problem
 - [ ] **10** [Releases and extensions](lessons/10-releases-and-extensions.md) — Rolling updates, rollbacks, Helm, and CRDs
+- [ ] **Capstone** [Ship, break, and recover lab](CAPSTONE.md) — End-to-end incident diagnosis &amp; recovery challenge
 
 ## Quick references
 

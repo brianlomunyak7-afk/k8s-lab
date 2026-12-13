@@ -27,7 +27,7 @@ If `kubectl get endpointslices` shows nothing, the Service's label selector does
 A PersistentVolume survives pod restarts — but not disk failure, accidental deletion, or cluster disasters. Always back up data separately.
 
 **PVC stuck in Pending** ([Lesson 06](lessons/06-storage-and-stateful-apps.md))
-No matching PV exists and no StorageClass can dynamically provision one. Check `kubectl get storageclass` and make sure the PVC's `storageClassName` matches.
+Either no matching PV exists / `storageClassName` doesn't match `kubectl get storageclass`, OR the StorageClass uses `WaitForFirstConsumer` (like `kind`'s `standard` class) and is waiting for a Pod to mount the PVC before binding.
 
 ## Scheduling and resources
 

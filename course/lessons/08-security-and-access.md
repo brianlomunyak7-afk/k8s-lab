@@ -1,73 +1,72 @@
-# Lesson 08 — Security and Access
+# Lesson 08 — Security and Access Control
 
-> Just because you can talk to the cluster doesn't mean you should be allowed to do everything in it.
+> Authentication asks "Who are you?" Authorization asks "What are you allowed to do?" Always grant the minimum access needed.
 
 ## Why does this exist?
 
-By default, anyone with cluster access can do anything — read secrets, delete deployments, wreck production. Security in Kubernetes enforces boundaries: who can do what (RBAC), which pods can talk to which (NetworkPolicy), and making sure every identity has only the minimum access it needs.
+If every developer, CI pipeline, and Pod had full admin (`cluster-admin`) access, a single compromised container or accidental `kubectl delete` could wipe out the entire cluster.
 
 ## How it works
 
-### Authentication & RBAC
+### Authentication vs. Authorization
 
-Every API request passes two checks. **Authentication** verifies identity — certificates, tokens, or ServiceAccounts answer "who are you?" **Authorization** checks permissions — "are you allowed to do this?" Fail either one, and the request is rejected.
+- **Authentication (AuthN):** Verifies identity (certificates, tokens, OIDC) for human **Users** and in-cluster **ServiceAccounts** (used by Pods).
+- **Authorization (AuthZ):** Checks whether that identity is allowed to perform an action (`get`, `list`, `create`, `delete`) on a resource (`pods`, `secrets`).
 
-**RBAC** manages authorization. A **Role** lists permissions (like "read pods") scoped to one namespace. A **ClusterRole** works across all namespaces. A **RoleBinding** connects a Role to a user or ServiceAccount; a **ClusterRoleBinding** does the same for ClusterRoles.
+### RBAC (Role-Based Access Control)
 
-### Boundaries: Namespaces & NetworkPolicy
+- **Role:** Defines permissions *within a single Namespace* (e.g., "can `get`, `list`, and `watch` Pods in `k8s-lab`").
+- **RoleBinding:** Attaches a `Role` to a User or ServiceAccount in that Namespace.
+- **ClusterRole / ClusterRoleBinding:** Same idea, but applies *cluster-wide* (across all namespaces, or for cluster-scoped resources like `nodes`).
 
-**Namespaces** are organizational walls — a developer might get full access to `dev` but read-only on `production`. But namespaces alone don't block network traffic. **NetworkPolicy** acts as firewall rules between pods — without any, all pods can talk to all other pods. Requires a compatible network plugin (Calico, Cilium).
+![Security and access control: building security analogy and Kubernetes RBAC](../images/08-security-and-access.svg)
 
-### Secrets & Least Privilege
-
-**Secrets** store passwords, API keys, and certificates. They're base64-encoded, which is NOT encryption — anyone who can read the Secret can decode it in one command. For real encryption, use sealed-secrets or HashiCorp Vault. Always follow **least privilege**: start with zero permissions, add only what's required.
-
-![API identity checks and least-privilege workload access](../images/08-security-and-access.svg)
+> [!NOTE]
+> **Under the hood:** Every Pod runs with a **ServiceAccount** (defaulting to `default` in its namespace). Kubernetes mounts a short-lived, projected JWT token into `/var/run/secrets/kubernetes.io/serviceaccount/token` so the Pod can authenticate to the API server if needed.
 
 ## Hands-on lab
 
-1. **Check your permissions:**
+1. **Test your own permissions and the `default` ServiceAccount's permissions.**
    ```bash
-   kubectl auth can-i get pods -n k8s-lab
-   kubectl auth can-i create deployments -n k8s-lab
+   kubectl auth can-i create pods -n k8s-lab
+   kubectl auth can-i list pods -n k8s-lab --as=system:serviceaccount:k8s-lab:default
    ```
-   Both return `yes` — you're cluster admin in kind.
+   Notice the `default` ServiceAccount gets `no` — by default, Pods have zero permissions to inspect cluster resources!
 
-2. **Explore Role and RoleBinding structure:**
+2. **Apply `manifests/rbac.yaml` to create a least-privilege `pod-reader` ServiceAccount, Role, and RoleBinding.**
    ```bash
-   kubectl explain role
-   kubectl explain rolebinding
-   ```
-   A Role has `rules` (apiGroups, resources, verbs). A RoleBinding has `roleRef` and `subjects`.
-
-3. **List ServiceAccounts:**
-   ```bash
-   kubectl get serviceaccounts -n k8s-lab
+   kubectl apply -f manifests/rbac.yaml
+   kubectl get serviceaccount,role,rolebinding -n k8s-lab
    ```
 
-4. **See a Forbidden error — impersonate the default ServiceAccount:**
+3. **Verify least privilege with `kubectl auth can-i`.**
    ```bash
-   kubectl auth can-i delete deployments -n k8s-lab --as=system:serviceaccount:k8s-lab:default
+   kubectl auth can-i list pods -n k8s-lab --as=system:serviceaccount:k8s-lab:pod-reader
+   kubectl auth can-i delete pods -n k8s-lab --as=system:serviceaccount:k8s-lab:pod-reader
+   kubectl auth can-i get secrets -n k8s-lab --as=system:serviceaccount:k8s-lab:pod-reader
    ```
-   Returns `no` — least privilege in action.
+   `list pods` returns **`yes`**, while `delete pods` and `get secrets` return **`no`**!
+
+> [!TIP]
+> **Pro tip:** Always follow the **principle of least privilege**: create a dedicated `ServiceAccount` for each app, bind only the exact `Role` verbs/resources it needs, and set `automountServiceAccountToken: false` on Pods that don't talk to the Kubernetes API.
 
 ## Test yourself
 
-1. What's the difference between authentication and authorization?
-2. What's the difference between a Role and a ClusterRole?
-3. Does base64-encoding a Secret make it secure? Why or why not?
-4. Your app only needs to read ConfigMaps. Should you give it `cluster-admin`? Why not?
+1. What is the difference between authentication and authorization?
+2. When should you use a `Role` vs. a `ClusterRole`?
+3. What is a `ServiceAccount` used for?
+4. How can you quickly check if a user or ServiceAccount has permission to perform an action?
 
 <details>
 <summary>See answers</summary>
 
-1. **Authentication** verifies identity ("who are you?"). **Authorization** checks permissions ("what can you do?"). Authentication happens first.
-2. A **Role** is scoped to one namespace. A **ClusterRole** works across all namespaces and covers cluster-wide resources.
-3. No. base64 is encoding, not encryption. Anyone with access to the Secret can decode it trivially.
-4. No. `cluster-admin` can do everything everywhere — wildly excessive. Create a Role granting only `get` and `list` on ConfigMaps.
+1. Authentication verifies *who* you are; authorization checks *what* you are allowed to do.
+2. Use a `Role` for permissions scoped to a single Namespace; use a `ClusterRole` for cluster-wide or non-namespaced resources (like Nodes).
+3. To give Pods (applications running inside the cluster) an identity when talking to the Kubernetes API.
+4. `kubectl auth can-i <verb> <resource> [--as=...]`.
 
 </details>
 
 ## What's next
 
-Security fundamentals down. Next, learn how to observe and debug what's happening inside your cluster.
+You know how to secure your cluster. Next, let's learn how to **troubleshoot** like a detective when things go wrong.

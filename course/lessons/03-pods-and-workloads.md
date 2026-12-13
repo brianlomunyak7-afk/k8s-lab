@@ -1,69 +1,79 @@
 # Lesson 03 — Pods and Workloads
 
-> Every app needs somewhere to live. In Kubernetes, that place is a Pod.
+> Never run bare Pods in production. Pods are disposable — controllers are what make your app resilient.
 
 ## Why does this exist?
 
-Containers alone have no self-healing and no scaling — if one crashes, it stays dead. Kubernetes wraps containers in Pods and manages them with controllers that restart failures and scale capacity automatically.
+A single Pod has no self-healing. If the node it's on dies, or the Pod is deleted, it's gone forever. **Workloads** (Deployments, StatefulSets, DaemonSets, Jobs) wrap Pods in controllers that automatically replace failures, manage updates, and scale on demand.
 
 ## How it works
 
-A **Pod** is like an apartment — containers inside are roommates sharing one address (IP) and one set of utilities (network, storage). It's the smallest deployable unit. Most Pods run one container, though sometimes a helper **sidecar** rides along for logging or proxying. Pods are disposable — paper cups, not ceramic mugs. Their IPs change on restart.
+### Pods: the smallest deployable unit
 
-A **Deployment** is a staffing agency — "always keep 3 workers on shift." If one crashes, it hires a replacement. Use this for stateless apps. Behind the scenes, a Deployment creates a **ReplicaSet** — the headcount tracker that spins up replacements when the count drops.
+A **Pod** is a wrapper around one or more containers that share the same **network IP**, **port space**, and **storage volumes**. Most Pods run a single container, though "sidecar" containers (like log shippers or proxies) can share a Pod with the main app.
 
-Other workload types:
-- **StatefulSet** — numbered parking spots. Stable identity (pod-0, pod-1) that survives restarts. Use for databases.
-- **DaemonSet** — one Pod per node, always. Use for log collectors and monitoring.
-- **Job / CronJob** — run-to-completion tasks, optionally on a schedule.
+### Deployments and ReplicaSets
 
-![Deployment ownership and how a missing Pod is replaced](../images/03-pods-and-workloads.svg)
+- **Deployment:** The high-level manager you write in YAML. It handles rolling updates, rollbacks, and desired replica count.
+- **ReplicaSet:** Created automatically by the Deployment. Its only job is to keep the exact number of matching Pods running at all times.
+
+### Other workload types
+
+- **StatefulSet:** For stateful apps (databases, queues) that need stable network names (`pod-0`, `pod-1`) and their own persistent storage.
+- **DaemonSet:** Runs **one Pod on every node** (ideal for log collectors, monitoring agents, or CNI network plugins).
+- **Job / CronJob:** Runs a task to completion once (`Job`) or on a schedule (`CronJob`).
+
+![Pods and workloads: staffing agency analogy and Kubernetes controllers](../images/03-pods-and-workloads.svg)
+
+> [!NOTE]
+> **Under the hood:** Every Pod actually starts with a hidden **`pause` container** (`registry.k8s.io/pause`). Its only job is to hold open the Linux network namespace so that even if your app container crashes and restarts, the Pod keeps its IP address and network identity.
 
 ## Hands-on lab
 
-The ConfigMap is required by the Deployment, so apply it first.
+1. **Apply the ConfigMap and Deployment.**
+   ```bash
+   kubectl apply -f manifests/configmap.yaml
+   kubectl apply -f manifests/deployment.yaml
+   ```
 
-1. **Create the ConfigMap and Deployment.**
-```bash
-kubectl apply -f manifests/configmap.yaml
-kubectl apply -f manifests/deployment.yaml
-```
+2. **Watch the Deployment and ReplicaSet create Pods.**
+   ```bash
+   kubectl get deployments,replicasets,pods -n k8s-lab
+   ```
 
-2. **Wait for the rollout.**
-```bash
-kubectl rollout status deployment/web -n k8s-lab
-```
+3. **Test self-healing: delete one Pod and watch it come back.**
+   ```bash
+   kubectl delete pod -l app=web -n k8s-lab --wait=false
+   kubectl get pods -n k8s-lab -w
+   ```
+   Press `Ctrl+C` once you see the new Pod reach `Running`.
 
-3. **Scale to 3, then back to 2.** Watch a Pod terminate as the ReplicaSet adjusts.
-```bash
-kubectl scale deployment/web --replicas=3 -n k8s-lab
-kubectl get pods -n k8s-lab
-kubectl scale deployment/web --replicas=2 -n k8s-lab
-```
+4. **Run a one-time Job.**
+   ```bash
+   kubectl apply -f manifests/job.yaml
+   kubectl get jobs,pods -n k8s-lab
+   ```
 
-4. **Delete a Pod and watch the ReplicaSet react.**
-```bash
-kubectl delete pod -l app=web -n k8s-lab --wait=false && kubectl get pods -n k8s-lab -w
-```
-A replacement appears almost immediately. Ctrl+C to stop watching.
+> [!TIP]
+> **Pro tip:** You rarely interact with ReplicaSets directly. Always update the **Deployment** so it can manage ReplicaSet revisions cleanly.
 
 ## Test yourself
 
-1. Three standalone Pods (no Deployment). One crashes. What happens?
-2. Why never connect to a Pod by its IP long-term?
-3. Database needing per-instance storage — Deployment or StatefulSet?
-4. What happens if you delete a Pod managed by a Deployment?
+1. Why shouldn't you create bare Pods in production?
+2. What is the relationship between a Deployment, a ReplicaSet, and a Pod?
+3. When would you use a DaemonSet instead of a Deployment?
+4. What happens when you delete a Pod managed by a Deployment?
 
 <details>
 <summary>See answers</summary>
 
-1. It stays dead. With a Deployment, the ReplicaSet immediately creates a replacement.
-2. Pod IPs change on every restart — they're disposable.
-3. StatefulSet — stable identity and persistent storage that survives restarts.
-4. The ReplicaSet detects the count dropped and immediately creates a replacement.
+1. Bare Pods are not recreated if they are deleted or if their node fails.
+2. A Deployment manages a ReplicaSet, and the ReplicaSet ensures the desired number of Pods are running.
+3. When you need exactly one copy of a Pod on every node in the cluster (e.g., node monitoring or log collection).
+4. The ReplicaSet controller immediately notices the count dropped below desired and schedules a replacement Pod.
 
 </details>
 
 ## What's next
 
-Your Pods are running, but they need configuration and health monitoring — that's lesson 04.
+Your Pods are running. Next, let's learn how to configure them cleanly and teach Kubernetes how to check if they are healthy.

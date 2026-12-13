@@ -1,74 +1,77 @@
-# Lesson 10 — Releases and Extensions
+# Lesson 10 — Releases, Rollbacks, and Extensions
 
-> Ship updates without breaking things — and undo them when you do.
+> Change tires while the car is still moving. If the new tires are bad, swap the old ones back on in seconds.
 
 ## Why does this exist?
 
-The old way: take the app offline, swap files, start it back up, pray. Users get downtime every time. If the new version is broken, you scramble to roll back manually. Kubernetes automates all of this.
+In production, you can't take your app offline every time you ship a new version. Deployments perform **rolling updates** by default — gradually replacing old Pods with new ones only after Readiness probes pass.
 
 ## How it works
 
-Changing tires on a race car that never stops — that's a **rolling update**. When you update a Deployment's image, Kubernetes creates new Pods and gradually terminates old ones. Some Pods always serve traffic, so users never see downtime.
+### Rolling Updates and Rollbacks
 
-**`kubectl set image`** tells a Deployment to switch images. **`kubectl rollout status`** watches progress. Made a mistake? **`kubectl rollout undo`** reverts to the previous revision, rolling back the same graceful way.
+When you update a Deployment's container image:
+1. Kubernetes creates a **new ReplicaSet** and scales it up gradually.
+2. Once new Pods pass their **Readiness probes**, the **old ReplicaSet** scales down.
+3. If something goes wrong, `kubectl rollout undo` switches traffic back to the previous ReplicaSet immediately.
 
 > [!WARNING]
-> `rollout undo` only reverts the Kubernetes resource. It does NOT undo database migrations, API changes, or anything outside the cluster.
+> **Critical gotcha:** `kubectl rollout undo` only reverts Kubernetes manifests (like the container image). It does **NOT** undo database schema migrations! Always make database changes backward-compatible.
 
-### The wider ecosystem
+### Extending Kubernetes
 
-- **Helm** — an app store for Kubernetes. Install pre-packaged "charts" instead of writing dozens of YAML files. `helm install my-db bitnami/postgresql` and done.
-- **Kustomize** — copy-paste with tweaks. Write a base config, overlay small changes per environment (dev gets fewer replicas, prod gets more memory).
-- **CRDs** — teach Kubernetes new vocabulary. Define a custom resource type with a controller behind it. Install cert-manager and you get a `Certificate` resource that auto-provisions TLS certs from Let's Encrypt.
+- **Helm:** The package manager for Kubernetes — installs complex apps (like Prometheus or PostgreSQL) using versioned **Charts**.
+- **Kustomize:** Built into `kubectl` (`kubectl apply -k`) — lets you layer environment-specific overrides (dev/staging/prod) on top of base YAML without templates.
+- **CRDs (CustomResourceDefinitions):** Teach the Kubernetes API new resource types (like `Certificate` for cert-manager or `Application` for Argo CD).
 
-![Deployment rollout and Kubernetes extension flow](../images/10-releases-and-extensions.svg)
+![Releases, rollbacks, and extensions: pit stop analogy and Kubernetes rollouts/Helm/Kustomize/CRDs](../images/10-releases-and-extensions.svg)
+
+> [!NOTE]
+> **Under the hood:** A Deployment controls rolling update speed via `maxSurge` (how many extra Pods can be created above desired count) and `maxUnavailable` (how many Pods can be down during the update).
 
 ## Hands-on lab
 
-Perform a rolling update and roll it back.
-
-1. **Update the image and watch the rollout:**
+1. **Trigger a zero-downtime rolling update** on the `web` container in `deployment/web`.
    ```bash
-   kubectl set image deployment/web web=nginx:stable-alpine -n k8s-lab
+   kubectl set image deployment/web web=nginx:1.27-alpine -n k8s-lab
    kubectl rollout status deployment/web -n k8s-lab
    ```
-   New ReplicaSets scale up, old ones scale down, finishing with "successfully rolled out."
 
-2. **Roll it back:**
+2. **View the rollout history and the two ReplicaSets.**
+   ```bash
+   kubectl rollout history deployment/web -n k8s-lab
+   kubectl get replicasets -n k8s-lab
+   ```
+   Notice that the old ReplicaSet is kept at `0` replicas specifically so `rollout undo` can scale it back up instantly!
+
+3. **Roll back to the previous version.**
    ```bash
    kubectl rollout undo deployment/web -n k8s-lab
-   ```
-
-3. **Confirm the rollback and check history:**
-   ```bash
    kubectl rollout status deployment/web -n k8s-lab
-   kubectl rollout history deployment/web -n k8s-lab
    ```
-   Each rollout gets a revision number. Roll back to a specific one with `--to-revision=1`.
 
-4. **Verify the current image:**
+4. **Test your skills** in the end-to-end [Capstone Challenge](../CAPSTONE.md), or clean up your practice namespace when you're done:
    ```bash
-   kubectl describe deployment/web -n k8s-lab | grep Image
+   kubectl delete namespace k8s-lab
    ```
-   Should show the original `nginx:alpine`.
 
 ## Test yourself
 
-1. During a rolling update, are all old Pods terminated before new ones start?
-2. Users report errors after deploying v2. How do you revert and confirm it worked?
-3. After `rollout undo`, is a database migration reverted too?
-4. What's the difference between Helm and Kustomize?
+1. How does a Deployment achieve zero-downtime updates?
+2. What command reverts a Deployment to its previous revision?
+3. Does `kubectl rollout undo` revert database migrations?
+4. What is the difference between **Helm**, **Kustomize**, and **CRDs**?
 
 <details>
-<summary>Answers</summary>
+<summary>See answers</summary>
 
-1. No. Pods are replaced gradually — some old ones keep serving while new ones spin up. Zero downtime.
-2. `kubectl rollout undo deployment/<name>`, then `kubectl rollout status` and `kubectl describe deployment | grep Image` to confirm.
-3. No. `rollout undo` only reverts the Kubernetes Deployment. Database changes stay — handle those separately.
-4. Helm packages entire apps as reusable charts (great for third-party installs). Kustomize patches your existing YAML per environment (great for your own manifests).
+1. It scales up a new ReplicaSet gradually, waiting for Readiness probes to pass before scaling down the old ReplicaSet.
+2. `kubectl rollout undo deployment/<name>`.
+3. No — it only reverts the Kubernetes resource configuration.
+4. **Helm** packages apps into reusable Charts; **Kustomize** overlays environment-specific patches onto base YAML; **CRDs** extend the Kubernetes API with new custom object types.
 
 </details>
 
 ## What's next
 
-That's a wrap — you've gone from zero to running, healing, scaling, securing, and updating apps on your own cluster. Ready for more? Use the [certification paths](../CERTIFICATIONS.md) to pick your next goal.
+Congratulations — you've completed all 11 lessons! Put everything together in the [Capstone Break-Fix Challenge](../CAPSTONE.md), check out the [certification study path](../CERTIFICATIONS.md), or keep the [kubectl cheatsheet](../CHEATSHEET.md) handy for daily work.
