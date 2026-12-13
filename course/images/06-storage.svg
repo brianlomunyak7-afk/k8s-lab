@@ -1,116 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">06 | Storage and Stateful Apps</title>
   <desc id="desc">Left: an office supplies analogy where whiteboards reset and filing cabinets persist. Right: PVCs request storage from PVs, and StatefulSets give each Pod its own claim.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
-  <text x="28" y="34" class="title">06 | STORAGE AND STATEFUL APPS</text>
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
 
-  <!-- Left panel header -->
-  <text x="42" y="80" class="label" font-weight="bold" fill="#166534">Think of it like office supplies</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Whiteboard -->
-  <rect x="42" y="96" width="210" height="56" rx="9" class="box-real"/>
-  <text x="147" y="117" text-anchor="middle" class="label">Whiteboard</text>
-  <text x="147" y="137" text-anchor="middle" class="small">wiped after every meeting</text>
-  <text x="268" y="128" class="analogy">= container filesystem</text>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">06</text>
+  <text x="74" y="38" class="title">STORAGE AND STATEFUL APPS</text>
 
-  <!-- Arrow down -->
-  <path d="M147 160 V180" class="arrow"/>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like office supplies</text>
 
-  <!-- Filing Cabinet -->
-  <rect x="42" y="188" width="210" height="56" rx="9" class="box-real"/>
-  <text x="147" y="209" text-anchor="middle" class="label">Filing Cabinet</text>
-  <text x="147" y="229" text-anchor="middle" class="small">keeps documents permanently</text>
-  <text x="268" y="220" class="analogy">= persistent volume</text>
+  <g filter="url(#shadow)">
+    <rect x="40" y="114" width="210" height="58" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="145" y="137" text-anchor="middle" class="label">Whiteboard</text>
+    <text x="145" y="155" text-anchor="middle" class="small">wiped after every meeting</text>
 
-  <!-- Sticky Note Request -->
-  <rect x="310" y="188" width="195" height="56" rx="9" class="box-data"/>
-  <text x="407" y="209" text-anchor="middle" class="label">Sticky Note Request</text>
-  <text x="407" y="229" text-anchor="middle" class="small">"I need a 10GB drawer"</text>
+    <rect x="40" y="204" width="210" height="58" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="145" y="227" text-anchor="middle" class="label">Filing Cabinet</text>
+    <text x="145" y="245" text-anchor="middle" class="small">keeps documents permanently</text>
 
-  <!-- Arrow from Sticky Note to Filing Cabinet -->
-  <path d="M310 216 H260" class="arrow"/>
+    <rect x="310" y="204" width="204" height="58" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="412" y="227" text-anchor="middle" class="label">Sticky Note Request</text>
+    <text x="412" y="245" text-anchor="middle" class="small">"I need a 10GB drawer"</text>
+  </g>
+  <text x="268" y="147" class="small" font-weight="600" fill="#166534">= container filesystem</text>
+  <path d="M145 172 V198" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M310 233 H256" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <!-- Left caption -->
-  <text x="42" y="310" class="analogy">Whiteboards reset. Filing cabinets persist.</text>
-  <text x="42" y="330" class="analogy">Know which one you need.</text>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">Whiteboards reset. Filing cabinets persist.</text>
+  <text x="54" y="388" class="small">Know which one your application needs.</text>
 
-  <!-- Right panel header -->
-  <text x="582" y="80" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">PVs, PVCs &amp; StatefulSets</text>
 
-  <!-- StorageClass above PV -->
-  <rect x="890" y="88" width="170" height="44" rx="9" class="box-k8s"/>
-  <text x="975" y="108" text-anchor="middle" class="label">StorageClass</text>
-  <text x="975" y="124" text-anchor="middle" class="small">what types are available</text>
+  <g filter="url(#shadow)">
+    <rect x="890" y="98" width="174" height="44" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="977" y="118" text-anchor="middle" class="label">StorageClass</text>
+    <text x="977" y="134" text-anchor="middle" class="small">what types are available</text>
 
-  <!-- Pod -->
-  <rect x="582" y="148" width="100" height="50" rx="9" class="box-k8s"/>
-  <text x="632" y="178" text-anchor="middle" class="label">Pod</text>
+    <rect x="578" y="160" width="102" height="52" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="629" y="191" text-anchor="middle" class="label">Pod</text>
 
-  <!-- Arrow to PVC -->
-  <path d="M690 173 H738" class="arrow"/>
+    <rect x="734" y="160" width="136" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="802" y="182" text-anchor="middle" class="label">PVC</text>
+    <text x="802" y="199" text-anchor="middle" class="small">"give me storage"</text>
 
-  <!-- PVC -->
-  <rect x="746" y="148" width="130" height="50" rx="9" class="box-data"/>
-  <text x="811" y="168" text-anchor="middle" class="label">PVC</text>
-  <text x="811" y="185" text-anchor="middle" class="small">"give me storage"</text>
+    <rect x="926" y="160" width="138" height="52" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="995" y="182" text-anchor="middle" class="label">PV</text>
+    <text x="995" y="199" text-anchor="middle" class="small">actual disk</text>
+  </g>
+  <path d="M680 186 H728" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M870 186 H920" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Arrow to PV -->
-  <path d="M884 173 H930" class="arrow"/>
+  <!-- StatefulSet row -->
+  <g filter="url(#shadow)">
+    <rect x="578" y="236" width="130" height="46" rx="10" fill="#2563eb"/>
+    <text x="643" y="264" text-anchor="middle" class="label" fill="#fff">StatefulSet</text>
 
-  <!-- PV -->
-  <rect x="938" y="148" width="122" height="50" rx="9" class="box-k8s"/>
-  <text x="999" y="168" text-anchor="middle" class="label">PV</text>
-  <text x="999" y="185" text-anchor="middle" class="small">actual disk</text>
+    <rect x="748" y="232" width="76" height="32" rx="8" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="786" y="253" text-anchor="middle" class="small" font-weight="600">Pod-0</text>
+    <rect x="748" y="268" width="76" height="26" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="786" y="285" text-anchor="middle" class="small">PVC-0</text>
 
-  <!-- StatefulSet section -->
-  <rect x="582" y="224" width="130" height="44" rx="9" class="box-hl"/>
-  <text x="647" y="251" text-anchor="middle" class="label">StatefulSet</text>
+    <rect x="840" y="232" width="76" height="32" rx="8" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="878" y="253" text-anchor="middle" class="small" font-weight="600">Pod-1</text>
+    <rect x="840" y="268" width="76" height="26" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="878" y="285" text-anchor="middle" class="small">PVC-1</text>
 
-  <!-- Arrow to Pod row -->
-  <path d="M720 246 H748" class="arrow"/>
+    <rect x="932" y="232" width="76" height="32" rx="8" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="970" y="253" text-anchor="middle" class="small" font-weight="600">Pod-2</text>
+    <rect x="932" y="268" width="76" height="26" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="970" y="285" text-anchor="middle" class="small">PVC-2</text>
+  </g>
+  <path d="M708 259 H742" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Pod-0 with PVC -->
-  <rect x="756" y="224" width="66" height="34" rx="7" class="box-k8s"/>
-  <text x="789" y="246" text-anchor="middle" class="small">Pod-0</text>
-  <rect x="756" y="262" width="66" height="26" rx="5" class="box-data"/>
-  <text x="789" y="280" text-anchor="middle" class="small">PVC-0</text>
-
-  <!-- Pod-1 with PVC -->
-  <rect x="838" y="224" width="66" height="34" rx="7" class="box-k8s"/>
-  <text x="871" y="246" text-anchor="middle" class="small">Pod-1</text>
-  <rect x="838" y="262" width="66" height="26" rx="5" class="box-data"/>
-  <text x="871" y="280" text-anchor="middle" class="small">PVC-1</text>
-
-  <!-- Pod-2 with PVC -->
-  <rect x="920" y="224" width="66" height="34" rx="7" class="box-k8s"/>
-  <text x="953" y="246" text-anchor="middle" class="small">Pod-2</text>
-  <rect x="920" y="262" width="66" height="26" rx="5" class="box-data"/>
-  <text x="953" y="280" text-anchor="middle" class="small">PVC-2</text>
-
-  <!-- Right caption -->
-  <text x="582" y="320" class="small">PVC asks. PV provides. StatefulSet gives each Pod its own claim.</text>
-
-  <!-- Warning box -->
-  <rect x="582" y="340" width="490" height="38" rx="8" class="box-warn"/>
-  <text x="827" y="364" text-anchor="middle" class="label" fill="#92400e">Persistent ≠ backed up. Always backup separately!</text>
+  <!-- Warning Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="820" y="369" text-anchor="middle" class="callout" fill="#92400e">Persistent ≠ backed up. Always backup separately!</text>
+  <text x="820" y="388" text-anchor="middle" class="small" fill="#92400e">PVC asks. PV provides. StatefulSet gives each Pod its own claim.</text>
 </svg>

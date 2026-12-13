@@ -1,132 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">Kubernetes security: authentication, authorization, and RBAC</title>
   <desc id="desc">Left panel uses building security as analogy for identity checks; right panel maps to Kubernetes RBAC with Roles, Bindings, and least-privilege principles</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
 
-  <!-- Main title -->
-  <text x="28" y="34" class="title">08 | SECURITY AND ACCESS CONTROL</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Panels -->
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">08</text>
+  <text x="74" y="38" class="title">SECURITY AND ACCESS CONTROL</text>
 
-  <!-- ==================== LEFT PANEL ==================== -->
-  <text x="40" y="78" class="title" style="font-size:15px">Think of it like building security</text>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like building security</text>
 
-  <!-- Person box -->
-  <rect x="38" y="98" width="80" height="44" rx="9" class="box-real"/>
-  <text x="78" y="124" text-anchor="middle" class="label">Person</text>
+  <g filter="url(#shadow)">
+    <rect x="36" y="114" width="82" height="54" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="77" y="146" text-anchor="middle" class="label">Person</text>
 
-  <!-- Arrow: shows ID badge -->
-  <text x="150" y="107" text-anchor="middle" class="small">shows ID badge</text>
-  <path d="M 118,120 L 178,120" class="arrow"/>
+    <rect x="176" y="110" width="152" height="62" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="252" y="131" text-anchor="middle" class="label">Security Desk</text>
+    <text x="252" y="147" text-anchor="middle" class="small">Authentication:</text>
+    <text x="252" y="161" text-anchor="middle" class="small" font-weight="600">WHO are you?</text>
 
-  <!-- Security Desk box -->
-  <rect x="182" y="93" width="155" height="60" rx="9" class="box-real"/>
-  <text x="259" y="113" text-anchor="middle" class="label">Security Desk</text>
-  <text x="259" y="128" text-anchor="middle" class="small">Authentication:</text>
-  <text x="259" y="142" text-anchor="middle" class="small">WHO are you?</text>
+    <rect x="388" y="110" width="136" height="62" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="456" y="131" text-anchor="middle" class="label">Door</text>
+    <text x="456" y="147" text-anchor="middle" class="small">Authorization:</text>
+    <text x="456" y="161" text-anchor="middle" class="small" font-weight="600">WHAT can you do?</text>
+  </g>
+  <path d="M118 141 H170" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="144" y="132" text-anchor="middle" class="small">ID badge</text>
+  <path d="M328 141 H382" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="355" y="132" text-anchor="middle" class="small">keycard</text>
 
-  <!-- Arrow: swipes keycard -->
-  <text x="370" y="107" text-anchor="middle" class="small">swipes keycard</text>
-  <path d="M 337,120 L 397,120" class="arrow"/>
+  <!-- Access levels -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="198" width="152" height="58" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="112" y="222" text-anchor="middle" class="label">Intern badge</text>
+    <text x="112" y="240" text-anchor="middle" class="small">lobby only</text>
 
-  <!-- Door box -->
-  <rect x="400" y="93" width="120" height="60" rx="9" class="box-real"/>
-  <text x="460" y="113" text-anchor="middle" class="label">Door</text>
-  <text x="460" y="128" text-anchor="middle" class="small">Authorization:</text>
-  <text x="460" y="142" text-anchor="middle" class="small">WHAT can you do?</text>
+    <rect x="204" y="198" width="152" height="58" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="280" y="222" text-anchor="middle" class="label">Engineer badge</text>
+    <text x="280" y="240" text-anchor="middle" class="small">their floor</text>
 
-  <!-- Access level boxes -->
-  <rect x="38" y="180" width="148" height="55" rx="9" class="box-real"/>
-  <text x="112" y="202" text-anchor="middle" class="label">Intern badge</text>
-  <text x="112" y="218" text-anchor="middle" class="small">lobby only</text>
+    <rect x="372" y="198" width="152" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="448" y="222" text-anchor="middle" class="label" fill="#92400e">Master key</text>
+    <text x="448" y="240" text-anchor="middle" class="small" fill="#92400e">everywhere — risky!</text>
+  </g>
 
-  <rect x="200" y="180" width="155" height="55" rx="9" class="box-real"/>
-  <text x="277" y="202" text-anchor="middle" class="label">Engineer badge</text>
-  <text x="277" y="218" text-anchor="middle" class="small">their floor</text>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">ID badge = authentication. Keycard = authorization.</text>
+  <text x="54" y="388" class="small">Always grant the minimum access needed.</text>
 
-  <rect x="368" y="180" width="150" height="55" rx="9" class="box-warn"/>
-  <text x="443" y="202" text-anchor="middle" class="label">Master key</text>
-  <text x="443" y="218" text-anchor="middle" class="small">everywhere — dangerous!</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">RBAC &amp; Least Privilege</text>
 
-  <!-- Left caption -->
-  <text x="38" y="266" class="analogy">ID badge = authentication. Keycard = authorization.</text>
-  <text x="38" y="282" class="analogy">Give minimum access.</text>
+  <g filter="url(#shadow)">
+    <rect x="576" y="108" width="126" height="52" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="639" y="129" text-anchor="middle" class="label">User /</text>
+    <text x="639" y="146" text-anchor="middle" class="small">ServiceAccount</text>
 
-  <!-- ==================== RIGHT PANEL ==================== -->
-  <text x="580" y="78" class="title" style="font-size:15px">In Kubernetes</text>
+    <rect x="748" y="108" width="126" height="52" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="811" y="129" text-anchor="middle" class="label">API Server</text>
+    <text x="811" y="146" text-anchor="middle" class="small">authenticates</text>
 
-  <!-- User / ServiceAccount box -->
-  <rect x="575" y="96" width="108" height="48" rx="9" class="box-k8s"/>
-  <text x="629" y="115" text-anchor="middle" class="label">User /</text>
-  <text x="629" y="130" text-anchor="middle" class="small">ServiceAccount</text>
+    <rect x="920" y="108" width="140" height="52" rx="10" fill="#2563eb"/>
+    <text x="990" y="139" text-anchor="middle" class="label" fill="#fff">RBAC check</text>
+  </g>
+  <path d="M702 134 H742" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M874 134 H914" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Arrow to API Server -->
-  <path d="M 683,120 L 720,120" class="arrow"/>
+  <!-- Role & RoleBinding -->
+  <path d="M960 160 L820 186" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M1010 160 L990 186" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- API Server box -->
-  <rect x="725" y="96" width="100" height="48" rx="9" class="box-k8s"/>
-  <text x="775" y="115" text-anchor="middle" class="label">API Server</text>
-  <text x="775" y="130" text-anchor="middle" class="small">authenticates</text>
+  <g filter="url(#shadow)">
+    <rect x="706" y="190" width="176" height="52" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="794" y="212" text-anchor="middle" class="label">Role</text>
+    <text x="794" y="229" text-anchor="middle" class="small">what actions are allowed</text>
 
-  <!-- Arrow to RBAC check -->
-  <path d="M 825,120 L 860,120" class="arrow"/>
+    <rect x="898" y="190" width="166" height="52" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="981" y="212" text-anchor="middle" class="label">RoleBinding</text>
+    <text x="981" y="229" text-anchor="middle" class="small">who gets this role</text>
 
-  <!-- RBAC check box (highlighted) -->
-  <rect x="865" y="96" width="115" height="48" rx="9" class="box-hl"/>
-  <text x="922" y="125" text-anchor="middle" class="label">RBAC check</text>
+    <rect x="576" y="256" width="210" height="46" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="681" y="276" text-anchor="middle" class="label">Namespace</text>
+    <text x="681" y="292" text-anchor="middle" class="small">scope = one department</text>
 
-  <!-- Arrows from RBAC down to Role and RoleBinding -->
-  <path d="M 900,144 L 785,172" class="arrow"/>
-  <path d="M 940,144 L 950,172" class="arrow"/>
+    <rect x="854" y="256" width="210" height="46" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="959" y="276" text-anchor="middle" class="label">ClusterRole</text>
+    <text x="959" y="292" text-anchor="middle" class="small">scope = whole building</text>
+  </g>
+  <text x="820" y="284" text-anchor="middle" class="small" font-weight="700">vs</text>
 
-  <!-- Role box -->
-  <rect x="710" y="174" width="150" height="50" rx="9" class="box-k8s"/>
-  <text x="785" y="194" text-anchor="middle" class="label">Role</text>
-  <text x="785" y="209" text-anchor="middle" class="small">what actions are allowed</text>
+  <!-- Warning -->
+  <rect x="576" y="310" width="488" height="26" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="820" y="327" text-anchor="middle" class="small" font-weight="600" fill="#92400e">Secret base64 ≠ encryption! Anyone can decode it.</text>
 
-  <!-- RoleBinding box -->
-  <rect x="880" y="174" width="140" height="50" rx="9" class="box-k8s"/>
-  <text x="950" y="194" text-anchor="middle" class="label">RoleBinding</text>
-  <text x="950" y="209" text-anchor="middle" class="small">who gets this role</text>
-
-  <!-- Namespace box -->
-  <rect x="575" y="250" width="185" height="45" rx="9" class="box-k8s"/>
-  <text x="667" y="268" text-anchor="middle" class="label">Namespace</text>
-  <text x="667" y="282" text-anchor="middle" class="small">scope = one department</text>
-
-  <!-- vs label -->
-  <text x="775" y="276" text-anchor="middle" class="small">vs</text>
-
-  <!-- ClusterRole box -->
-  <rect x="790" y="250" width="185" height="45" rx="9" class="box-k8s"/>
-  <text x="882" y="268" text-anchor="middle" class="label">ClusterRole</text>
-  <text x="882" y="282" text-anchor="middle" class="small">scope = whole building</text>
-
-  <!-- Warning box -->
-  <rect x="575" y="315" width="440" height="30" rx="8" class="box-warn"/>
-  <text x="795" y="335" text-anchor="middle" class="small" style="fill:#92400e">Secret base64 &#x2260; encryption! Anyone can decode it.</text>
-
-  <!-- Right caption -->
-  <text x="575" y="370" class="analogy">Role defines permissions. Binding assigns them.</text>
-  <text x="575" y="386" class="analogy">Always least privilege.</text>
+  <!-- Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="594" y="369" class="callout" fill="#1e40af">Role defines permissions. Binding assigns them.</text>
+  <text x="594" y="388" class="small">Always follow the principle of least privilege.</text>
 </svg>
