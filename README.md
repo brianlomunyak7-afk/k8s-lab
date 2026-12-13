@@ -59,6 +59,7 @@ visit the [visual command guide](course/images/commands/README.md).
 
 ## Quick references
 
+- [Capstone break-fix lab](course/CAPSTONE.md) — end-to-end deploy, break, and recover challenge
 - [kubectl cheatsheet](course/CHEATSHEET.md) — every command from the course in one page
 - [Common mistakes](course/COMMON-MISTAKES.md) — the gotchas that trip up every beginner
 
@@ -79,4 +80,4 @@ Found a typo? Have a better analogy? PRs are welcome — see [CONTRIBUTING.md](C
 
 ---
 
-The `manifests/` directory contains the practice resources (Pod, Deployment, Service, ConfigMap, Secret, and Job). Each lesson tells you which manifests to apply and when.
+The `manifests/` directory contains the practice resources (`Namespace`, `Pod`, `Deployment`, `Service`, `ConfigMap`, `Secret`, `Job`, `PVC`, and `RBAC`). Each lesson tells you which manifests to apply and when.
