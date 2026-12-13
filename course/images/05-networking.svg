@@ -1,113 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">05 | Networking and Services</title>
   <desc id="desc">Left: a company phone system analogy where a stable number routes to changing employees. Right: a Kubernetes Service provides a stable IP and DNS name, routing to Pods by label selectors.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
-  <text x="28" y="34" class="title">05 | NETWORKING AND SERVICES</text>
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
 
-  <!-- Left panel header -->
-  <text x="42" y="80" class="label" font-weight="bold" fill="#166534">Think of it like a company phone system</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Customer -->
-  <rect x="42" y="100" width="120" height="52" rx="9" class="box-real"/>
-  <text x="102" y="131" text-anchor="middle" class="label">Customer</text>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">05</text>
+  <text x="74" y="38" class="title">NETWORKING AND SERVICES</text>
 
-  <!-- Arrow: calls main number -->
-  <path d="M170 126 H230" class="arrow"/>
-  <text x="200" y="118" text-anchor="middle" class="small">calls main number</text>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like a company phone system</text>
 
-  <!-- Company Phone Number -->
-  <rect x="238" y="100" width="180" height="52" rx="9" class="box-real"/>
-  <text x="328" y="121" text-anchor="middle" class="label">Company Phone Number</text>
-  <text x="328" y="139" text-anchor="middle" class="small">never changes</text>
+  <g filter="url(#shadow)">
+    <rect x="36" y="138" width="108" height="54" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="90" y="170" text-anchor="middle" class="label">Customer</text>
 
-  <!-- Fan out arrows to employees -->
-  <path d="M418 116 L460 100" class="arrow"/>
-  <path d="M418 126 L460 141" class="arrow"/>
-  <path d="M418 136 L460 182" class="arrow"/>
+    <rect x="200" y="136" width="176" height="58" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="288" y="160" text-anchor="middle" class="label">Main Phone Number</text>
+    <text x="288" y="178" text-anchor="middle" class="small">never changes</text>
 
-  <!-- Employee boxes -->
-  <rect x="468" y="80" width="60" height="40" rx="7" class="box-real"/>
-  <text x="498" y="105" text-anchor="middle" class="small">Employee</text>
+    <rect x="424" y="106" width="96" height="38" rx="8" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="472" y="130" text-anchor="middle" class="small" font-weight="600">Employee 1</text>
 
-  <rect x="468" y="128" width="60" height="40" rx="7" class="box-real"/>
-  <text x="498" y="153" text-anchor="middle" class="small">Employee</text>
+    <rect x="424" y="152" width="96" height="38" rx="8" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="472" y="176" text-anchor="middle" class="small" font-weight="600">Employee 2</text>
 
-  <rect x="468" y="176" width="60" height="40" rx="7" class="box-real"/>
-  <text x="498" y="201" text-anchor="middle" class="small">Employee</text>
+    <rect x="424" y="198" width="96" height="38" rx="8" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="472" y="222" text-anchor="middle" class="small" font-weight="600">Employee 3</text>
+  </g>
 
-  <!-- Subtitle for employees -->
-  <text x="498" y="232" text-anchor="middle" class="small">come and go</text>
+  <path d="M144 165 H194" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="169" y="156" text-anchor="middle" class="small" font-weight="600">calls</text>
+  <path d="M376 154 L418 125" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M376 165 L418 171" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M376 176 L418 217" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <!-- Explanation text -->
-  <text x="42" y="274" class="small">Employees change. The number stays the same.</text>
-  <text x="42" y="294" class="small">Callers don't notice.</text>
+  <text x="472" y="254" text-anchor="middle" class="small">come and go</text>
+  <text x="42" y="294" class="small">Employees change. The number stays the same. Callers don't notice.</text>
 
-  <!-- Left caption -->
-  <text x="42" y="380" class="analogy">A Service is a stable phone number for your disposable Pods.</text>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">A Service is a stable phone number</text>
+  <text x="54" y="388" class="small">for your disposable, ever-changing Pods.</text>
 
-  <!-- Right panel header -->
-  <text x="582" y="80" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">Services &amp; DNS</text>
 
-  <!-- Client -->
-  <rect x="582" y="100" width="100" height="50" rx="9" class="box-k8s"/>
-  <text x="632" y="130" text-anchor="middle" class="label">Client</text>
+  <g filter="url(#shadow)">
+    <rect x="578" y="124" width="96" height="52" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="626" y="155" text-anchor="middle" class="label">Client</text>
 
-  <!-- Arrow to Service -->
-  <path d="M690 125 H738" class="arrow"/>
+    <rect x="722" y="120" width="174" height="60" rx="12" fill="#2563eb"/>
+    <text x="809" y="145" text-anchor="middle" class="label" fill="#fff">Service</text>
+    <text x="809" y="164" text-anchor="middle" class="small" fill="#dbeafe">stable IP + DNS name</text>
 
-  <!-- Service -->
-  <rect x="746" y="96" width="160" height="58" rx="9" class="box-k8s"/>
-  <text x="826" y="118" text-anchor="middle" class="label">Service</text>
-  <text x="826" y="137" text-anchor="middle" class="small">stable IP + DNS name</text>
+    <rect x="954" y="106" width="106" height="44" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="1007" y="125" text-anchor="middle" class="label">Pod</text>
+    <text x="1007" y="141" text-anchor="middle" class="small">app=web</text>
 
-  <!-- Fan out to Pods -->
-  <path d="M914 115 L958 102" class="arrow"/>
-  <path d="M914 135 L958 150" class="arrow"/>
+    <rect x="954" y="160" width="106" height="44" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="1007" y="179" text-anchor="middle" class="label">Pod</text>
+    <text x="1007" y="195" text-anchor="middle" class="small">app=web</text>
+  </g>
+  <path d="M674 150 H716" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M896 142 L948 128" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M896 158 L948 182" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Pod 1 -->
-  <rect x="966" y="82" width="96" height="44" rx="9" class="box-k8s"/>
-  <text x="1014" y="102" text-anchor="middle" class="label">Pod</text>
-  <text x="1014" y="118" text-anchor="middle" class="small">app=web</text>
+  <!-- Service Types -->
+  <g filter="url(#shadow)">
+    <rect x="576" y="230" width="154" height="58" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="653" y="254" text-anchor="middle" class="label">ClusterIP</text>
+    <text x="653" y="272" text-anchor="middle" class="small">internal only</text>
 
-  <!-- Pod 2 -->
-  <rect x="966" y="134" width="96" height="44" rx="9" class="box-k8s"/>
-  <text x="1014" y="154" text-anchor="middle" class="label">Pod</text>
-  <text x="1014" y="170" text-anchor="middle" class="small">app=web</text>
+    <rect x="743" y="230" width="154" height="58" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="820" y="254" text-anchor="middle" class="label">NodePort</text>
+    <text x="820" y="272" text-anchor="middle" class="small">external via node port</text>
 
-  <!-- Service type boxes -->
-  <rect x="582" y="210" width="150" height="52" rx="9" class="box-k8s"/>
-  <text x="657" y="232" text-anchor="middle" class="label">ClusterIP</text>
-  <text x="657" y="250" text-anchor="middle" class="small">internal only</text>
+    <rect x="910" y="230" width="154" height="58" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="987" y="254" text-anchor="middle" class="label">LoadBalancer</text>
+    <text x="987" y="272" text-anchor="middle" class="small">cloud load balancer</text>
+  </g>
 
-  <rect x="748" y="210" width="150" height="52" rx="9" class="box-k8s"/>
-  <text x="823" y="232" text-anchor="middle" class="label">NodePort</text>
-  <text x="823" y="250" text-anchor="middle" class="small">external via node port</text>
-
-  <rect x="914" y="210" width="150" height="52" rx="9" class="box-k8s"/>
-  <text x="989" y="232" text-anchor="middle" class="label">LoadBalancer</text>
-  <text x="989" y="250" text-anchor="middle" class="small">cloud load balancer</text>
-
-  <!-- Right caption -->
-  <text x="582" y="310" class="small">Service finds Pods by label.</text>
-  <text x="582" y="330" class="small">DNS: web.k8s-lab.svc.cluster.local</text>
+  <!-- Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="594" y="369" class="callout" fill="#1e40af">Service finds Pods by label.</text>
+  <text x="594" y="388" class="small">DNS: web.k8s-lab.svc.cluster.local</text>
 </svg>

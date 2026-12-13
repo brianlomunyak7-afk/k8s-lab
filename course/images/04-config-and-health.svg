@@ -1,121 +1,138 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">04 | Configuration and Health Checks</title>
   <desc id="desc">Left: a restaurant analogy where recipe cards and locked drawers supply a chef, and signs show readiness. Right: ConfigMaps and Secrets feed Pods, while startup, readiness, and liveness probes control traffic and restarts.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
-  <text x="28" y="34" class="title">04 | CONFIGURATION AND HEALTH CHECKS</text>
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
 
-  <!-- Left panel header -->
-  <text x="42" y="80" class="label" font-weight="bold" fill="#166534">Think of it like a restaurant</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Recipe Card -->
-  <rect x="42" y="96" width="170" height="56" rx="9" class="box-data"/>
-  <text x="127" y="117" text-anchor="middle" class="label">Recipe Card</text>
-  <text x="127" y="137" text-anchor="middle" class="small">pinned to the fridge</text>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">04</text>
+  <text x="74" y="38" class="title">CONFIGURATION AND HEALTH CHECKS</text>
 
-  <!-- Arrow from Recipe Card to Chef -->
-  <path d="M220 124 H280" class="arrow"/>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like a restaurant</text>
 
-  <!-- Locked Drawer -->
-  <rect x="42" y="168" width="170" height="56" rx="9" class="box-data"/>
-  <text x="127" y="189" text-anchor="middle" class="label">Locked Drawer</text>
-  <text x="127" y="209" text-anchor="middle" class="small">secret ingredients</text>
+  <g filter="url(#shadow)">
+    <rect x="38" y="110" width="174" height="54" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="125" y="133" text-anchor="middle" class="label">Recipe Card</text>
+    <text x="125" y="151" text-anchor="middle" class="small">pinned to the fridge</text>
 
-  <!-- Arrow from Locked Drawer to Chef -->
-  <path d="M220 196 H280" class="arrow"/>
+    <rect x="38" y="176" width="174" height="54" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="125" y="199" text-anchor="middle" class="label">Locked Drawer</text>
+    <text x="125" y="217" text-anchor="middle" class="small">secret ingredients</text>
 
-  <!-- Chef -->
-  <rect x="288" y="128" width="150" height="62" rx="9" class="box-real"/>
-  <text x="363" y="153" text-anchor="middle" class="label">Chef</text>
-  <text x="363" y="173" text-anchor="middle" class="small">reads settings at runtime</text>
+    <rect x="296" y="138" width="170" height="62" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="381" y="165" text-anchor="middle" class="label">Chef</text>
+    <text x="381" y="183" text-anchor="middle" class="small">reads settings at runtime</text>
+  </g>
+  <path d="M212 137 H290" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M212 203 H290" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
   <!-- Health check row -->
-  <rect x="42" y="254" width="145" height="52" rx="9" class="box-real"/>
-  <text x="114" y="273" text-anchor="middle" class="label">Open sign</text>
-  <text x="114" y="291" text-anchor="middle" class="small">Ready to serve?</text>
+  <g filter="url(#shadow)">
+    <rect x="38" y="250" width="148" height="54" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="112" y="272" text-anchor="middle" class="label">Open Sign</text>
+    <text x="112" y="290" text-anchor="middle" class="small">Ready to serve?</text>
 
-  <rect x="200" y="254" width="145" height="52" rx="9" class="box-real"/>
-  <text x="272" y="273" text-anchor="middle" class="label">Heartbeat</text>
-  <text x="272" y="291" text-anchor="middle" class="small">Still alive?</text>
+    <rect x="202" y="250" width="148" height="54" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="276" y="272" text-anchor="middle" class="label">Heartbeat</text>
+    <text x="276" y="290" text-anchor="middle" class="small">Still alive?</text>
 
-  <rect x="358" y="254" width="145" height="52" rx="9" class="box-real"/>
-  <text x="430" y="273" text-anchor="middle" class="label">Warming up</text>
-  <text x="430" y="291" text-anchor="middle" class="small">Still starting?</text>
+    <rect x="366" y="250" width="148" height="54" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="440" y="272" text-anchor="middle" class="label">Warming Up</text>
+    <text x="440" y="290" text-anchor="middle" class="small">Still starting?</text>
+  </g>
+  <text x="112" y="324" text-anchor="middle" class="small" font-weight="700" fill="#166534">= Readiness</text>
+  <text x="276" y="324" text-anchor="middle" class="small" font-weight="700" fill="#166534">= Liveness</text>
+  <text x="440" y="324" text-anchor="middle" class="small" font-weight="700" fill="#166534">= Startup</text>
 
-  <!-- Labels under health boxes -->
-  <text x="114" y="322" text-anchor="middle" class="analogy">= Readiness</text>
-  <text x="272" y="322" text-anchor="middle" class="analogy">= Liveness</text>
-  <text x="430" y="322" text-anchor="middle" class="analogy">= Startup</text>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">Swap the recipe card without rebuilding the kitchen.</text>
+  <text x="54" y="388" class="small">Keep configuration and secrets separate from your app image.</text>
 
-  <!-- Left caption -->
-  <text x="42" y="380" class="analogy">Swap the recipe card without rebuilding the kitchen.</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">Config &amp; Probes</text>
 
-  <!-- Right panel header -->
-  <text x="582" y="80" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+  <g filter="url(#shadow)">
+    <rect x="578" y="110" width="152" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="654" y="132" text-anchor="middle" class="label">ConfigMap</text>
+    <text x="654" y="150" text-anchor="middle" class="small">key-value data</text>
 
-  <!-- ConfigMap -->
-  <rect x="582" y="96" width="140" height="50" rx="9" class="box-data"/>
-  <text x="652" y="118" text-anchor="middle" class="label">ConfigMap</text>
-  <text x="652" y="135" text-anchor="middle" class="small">key-value data</text>
+    <rect x="578" y="172" width="152" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="654" y="194" text-anchor="middle" class="label">Secret</text>
+    <text x="654" y="212" text-anchor="middle" class="small">base64 ≠ encryption!</text>
 
-  <!-- Secret -->
-  <rect x="582" y="160" width="140" height="50" rx="9" class="box-data"/>
-  <text x="652" y="182" text-anchor="middle" class="label">Secret</text>
-  <text x="652" y="197" text-anchor="middle" class="small">base64 ≠ encryption!</text>
+    <rect x="814" y="136" width="148" height="62" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="888" y="163" text-anchor="middle" class="label">Pod</text>
+    <text x="888" y="181" text-anchor="middle" class="small">env / volume mount</text>
+  </g>
+  <path d="M730 136 H808" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M730 198 H808" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Arrows to Pod -->
-  <path d="M730 121 H790" class="arrow"/>
-  <path d="M730 185 H790" class="arrow"/>
+  <!-- Probes -->
+  <g filter="url(#shadow)">
+    <rect x="578" y="242" width="134" height="44" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="645" y="269" text-anchor="middle" class="label">Startup Probe</text>
 
-  <!-- Pod -->
-  <rect x="798" y="122" width="130" height="62" rx="9" class="box-k8s"/>
-  <text x="863" y="150" text-anchor="middle" class="label">Pod</text>
-  <text x="863" y="167" text-anchor="middle" class="small">env / volume mount</text>
+    <rect x="748" y="242" width="144" height="44" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="820" y="269" text-anchor="middle" class="label">Readiness Probe</text>
 
-  <!-- Probe flow -->
-  <rect x="582" y="230" width="130" height="44" rx="9" class="box-k8s"/>
-  <text x="647" y="257" text-anchor="middle" class="label">Startup Probe</text>
+    <rect x="926" y="242" width="138" height="44" rx="10" fill="#2563eb"/>
+    <text x="995" y="261" text-anchor="middle" class="small" font-weight="700" fill="#fff">Service sends</text>
+    <text x="995" y="276" text-anchor="middle" class="small" font-weight="700" fill="#fff">traffic</text>
 
-  <path d="M720 252 H748" class="arrow"/>
+    <rect x="578" y="294" width="134" height="42" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="645" y="320" text-anchor="middle" class="label">Liveness Probe</text>
 
-  <rect x="756" y="230" width="140" height="44" rx="9" class="box-k8s"/>
-  <text x="826" y="257" text-anchor="middle" class="label">Readiness Probe</text>
+    <rect x="748" y="294" width="208" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="852" y="313" text-anchor="middle" class="label" fill="#92400e">Kubelet restarts</text>
+    <text x="852" y="328" text-anchor="middle" class="small" fill="#92400e">if failing</text>
+  </g>
+  <path d="M712 264 H742" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M892 264 H920" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M712 315 H742" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <path d="M904 252 H920" class="arrow"/>
-
-  <rect x="928" y="230" width="130" height="44" rx="9" class="box-hl"/>
-  <text x="993" y="250" text-anchor="middle" class="label">Service sends</text>
-  <text x="993" y="266" text-anchor="middle" class="label">traffic</text>
-
-  <!-- Liveness row -->
-  <rect x="582" y="292" width="130" height="44" rx="9" class="box-k8s"/>
-  <text x="647" y="319" text-anchor="middle" class="label">Liveness Probe</text>
-
-  <path d="M720 314 H748" class="arrow"/>
-
-  <rect x="756" y="292" width="190" height="44" rx="9" class="box-warn"/>
-  <text x="851" y="313" text-anchor="middle" class="label">Kubelet restarts</text>
-  <text x="851" y="329" text-anchor="middle" class="small">if failing</text>
-
-  <!-- Right caption -->
-  <text x="582" y="380" class="small">Readiness gates traffic. Liveness restarts. Startup gives grace time.</text>
+  <!-- Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="594" y="369" class="callout" fill="#1e40af">Readiness gates traffic. Liveness restarts.</text>
+  <text x="594" y="388" class="small">Startup gives slow-starting apps grace time.</text>
 </svg>
