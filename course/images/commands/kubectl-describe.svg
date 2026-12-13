@@ -2,29 +2,58 @@
   <title id="title">What kubectl describe does</title>
   <desc id="desc">kubectl reads a resource and related event information through the API server, then prints detailed state useful for troubleshooting.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
-    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 10 4 0 8Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .heading{font-size:21px;font-weight:700;letter-spacing:0.3px}
+      .label{font-size:15px;font-weight:700}
+      .body{font-size:13.5px;fill:#334155}
+      .small{font-size:11.5px;fill:#64748b}
+    </style>
   </defs>
-  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
-  <text x="34" y="46" class="heading">KUBECTL DESCRIBE: GET DETAILS AND RECENT CLUES</text>
-  <rect x="34" y="100" width="292" height="106" rx="15" class="blue"/>
-  <text x="180" y="136" text-anchor="middle" class="label">Name the object</text>
-  <text x="180" y="167" text-anchor="middle" class="body">kubectl describe pod</text>
-  <text x="180" y="190" text-anchor="middle" class="small">hello-pod -n k8s-lab</text>
-  <path d="M338 153H405" class="arrow"/>
-  <rect x="418" y="100" width="248" height="106" rx="15" class="teal"/>
-  <text x="542" y="136" text-anchor="middle" class="label">API server</text>
-  <text x="542" y="167" text-anchor="middle" class="body">Reads resource state</text>
-  <text x="542" y="190" text-anchor="middle" class="small">and related recent Events</text>
-  <path d="M678 153H745" class="arrow"/>
-  <rect x="758" y="100" width="308" height="106" rx="15" class="gold"/>
-  <text x="912" y="136" text-anchor="middle" class="label">Detailed output</text>
-  <text x="912" y="167" text-anchor="middle" class="body">Conditions · containers · events</text>
-  <text x="912" y="190" text-anchor="middle" class="small">A diagnostic snapshot</text>
-  <rect x="34" y="246" width="1032" height="112" rx="15" class="card"/>
-  <text x="60" y="280" class="label">Scan for clues</text>
-  <rect x="60" y="299" width="275" height="39" rx="9" class="blue"/><text x="197" y="324" text-anchor="middle" class="small">Scheduling: no suitable node?</text>
-  <rect x="365" y="299" width="300" height="39" rx="9" class="gold"/><text x="515" y="324" text-anchor="middle" class="small">Image: pull or authentication issue?</text>
-  <rect x="695" y="299" width="340" height="39" rx="9" class="teal"/><text x="865" y="324" text-anchor="middle" class="small">Health: probe failing or container restarting?</text>
+  <rect width="1100" height="430" rx="20" fill="url(#bg)"/>
+  <text x="34" y="44" class="heading">KUBECTL DESCRIBE: GET DETAILS AND RECENT CLUES</text>
+
+  <g filter="url(#shadow)">
+    <rect x="34" y="94" width="294" height="106" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="181" y="130" text-anchor="middle" class="label" fill="#1e40af">Name the object</text>
+    <text x="181" y="160" text-anchor="middle" class="body" font-weight="600">kubectl describe pod</text>
+    <text x="181" y="182" text-anchor="middle" class="small">hello-pod -n k8s-lab</text>
+
+    <rect x="416" y="94" width="252" height="106" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="542" y="130" text-anchor="middle" class="label" fill="#065f46">API server</text>
+    <text x="542" y="160" text-anchor="middle" class="body">Reads resource state</text>
+    <text x="542" y="182" text-anchor="middle" class="small">and related recent Events</text>
+
+    <rect x="756" y="94" width="310" height="106" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="911" y="130" text-anchor="middle" class="label" fill="#92400e">Detailed output</text>
+    <text x="911" y="160" text-anchor="middle" class="body">Conditions · containers · events</text>
+    <text x="911" y="182" text-anchor="middle" class="small">A diagnostic snapshot</text>
+
+    <rect x="34" y="242" width="1032" height="114" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+
+  <path d="M328 147 H410" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M668 147 H750" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="60" y="276" class="label">Scan for clues</text>
+  <rect x="60" y="294" width="280" height="42" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="200" y="320" text-anchor="middle" class="small" font-weight="600" fill="#1e40af">Scheduling: no suitable node?</text>
+
+  <rect x="368" y="294" width="304" height="42" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="520" y="320" text-anchor="middle" class="small" font-weight="600" fill="#92400e">Image: pull or authentication issue?</text>
+
+  <rect x="700" y="294" width="340" height="42" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="870" y="320" text-anchor="middle" class="small" font-weight="600" fill="#065f46">Health: probe failing or container restarting?</text>
+
   <text x="34" y="397" class="small">Events are useful clues, not a permanent history. Check logs separately for application output.</text>
 </svg>

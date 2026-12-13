@@ -1,75 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
   <title id="title">An online store journey through Kubernetes</title>
   <desc id="desc">A conceptual shopper request flows through a Service to Deployment-managed Pods. Six numbered cards connect deploying, exposing, configuring, scaling, securing, and troubleshooting to the course lessons.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:23px;font-weight:700}.section{font-size:15px;font-weight:700}.label{font-size:14px;font-weight:700}.body{font-size:12px}.small{font-size:11px;fill:#52677d}.card{fill:#fff;stroke:#b8cce1;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.purple{fill:#f1edff;stroke:#8067bd;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .heading{font-size:21px;font-weight:700;letter-spacing:0.3px}
+      .section{font-size:14px;font-weight:700;fill:#1e40af;letter-spacing:0.5px}
+      .label{font-size:14.5px;font-weight:700}
+      .body{font-size:12.5px;fill:#334155}
+      .small{font-size:11.5px;fill:#64748b}
     </style>
   </defs>
-  <rect width="1100" height="510" rx="20" fill="#f5f8fc"/>
-  <text x="30" y="39" class="heading">ONE ONLINE STORE · SIX KUBERNETES IDEAS</text>
-  <text x="30" y="64" class="small">A conceptual journey: follow the request above, then follow the numbered learning path.</text>
 
-  <rect x="34" y="83" width="226" height="66" rx="12" class="blue"/>
-  <text x="147" y="111" text-anchor="middle" class="label">Shopper</text>
-  <text x="147" y="132" text-anchor="middle" class="small">local browser for this lab</text>
-  <path d="M268 116H333" class="arrow"/>
-  <rect x="346" y="83" width="250" height="66" rx="12" class="teal"/>
-  <text x="471" y="111" text-anchor="middle" class="label">Service</text>
-  <text x="471" y="132" text-anchor="middle" class="small">stable address · selects matching Pods</text>
-  <path d="M604 116H669" class="arrow"/>
-  <rect x="682" y="83" width="382" height="66" rx="12" class="purple"/>
-  <text x="873" y="111" text-anchor="middle" class="label">Deployment → ReplicaSet → Storefront Pods</text>
-  <text x="873" y="132" text-anchor="middle" class="small">desired copies · replace failed Pods</text>
+  <rect width="1100" height="520" rx="20" fill="url(#bg)"/>
+  <text x="30" y="38" class="heading">ONE ONLINE STORE · SIX KUBERNETES IDEAS</text>
+  <text x="30" y="60" class="small">A conceptual journey: follow the request above, then follow the numbered learning path.</text>
 
-  <text x="30" y="181" class="section">THE LEARNING PATH</text>
-  <rect x="30" y="195" width="320" height="112" rx="14" class="blue"/>
-  <circle cx="55" cy="220" r="15" fill="#4381bd"/><text x="55" y="225" text-anchor="middle" fill="#fff" class="label">1</text>
-  <text x="80" y="225" class="label">Deploy</text>
-  <text x="48" y="252" class="body">A Deployment asks for the desired</text>
-  <text x="48" y="270" class="body">number of storefront Pods.</text>
-  <text x="48" y="293" class="small">Lesson 03 · Pods and workloads</text>
+  <!-- Top Request Flow -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="80" width="228" height="66" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="144" y="108" text-anchor="middle" class="label">Shopper</text>
+    <text x="144" y="128" text-anchor="middle" class="small">local browser for this lab</text>
 
-  <path d="M356 251H373" class="arrow"/>
-  <rect x="385" y="195" width="320" height="112" rx="14" class="teal"/>
-  <circle cx="410" cy="220" r="15" fill="#32988a"/><text x="410" y="225" text-anchor="middle" fill="#fff" class="label">2</text>
-  <text x="435" y="225" class="label">Expose</text>
-  <text x="403" y="252" class="body">A Service routes traffic to matching</text>
-  <text x="403" y="270" class="body">Pods; port-forward tests locally.</text>
-  <text x="403" y="293" class="small">Lesson 05 · Networking and Services</text>
+    <rect x="342" y="80" width="254" height="66" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="469" y="108" text-anchor="middle" class="label">Service</text>
+    <text x="469" y="128" text-anchor="middle" class="small">stable address · selects matching Pods</text>
 
-  <path d="M711 251H728" class="arrow"/>
-  <rect x="740" y="195" width="320" height="112" rx="14" class="gold"/>
-  <circle cx="765" cy="220" r="15" fill="#d69e2e"/><text x="765" y="225" text-anchor="middle" fill="#fff" class="label">3</text>
-  <text x="790" y="225" class="label">Configure and check</text>
-  <text x="758" y="252" class="body">ConfigMap holds settings; readiness</text>
-  <text x="758" y="270" class="body">probes gate traffic to healthy Pods.</text>
-  <text x="758" y="293" class="small">Lesson 04 · Configuration and health</text>
+    <rect x="680" y="80" width="388" height="66" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="874" y="108" text-anchor="middle" class="label">Deployment → ReplicaSet → Storefront Pods</text>
+    <text x="874" y="128" text-anchor="middle" class="small">desired copies · replace failed Pods</text>
+  </g>
+  <path d="M258 113 H336" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M596 113 H674" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
 
-  <path d="M900 311V331" class="arrow"/>
-  <rect x="740" y="343" width="320" height="112" rx="14" class="purple"/>
-  <circle cx="765" cy="368" r="15" fill="#8067bd"/><text x="765" y="373" text-anchor="middle" fill="#fff" class="label">4</text>
-  <text x="790" y="373" class="label">Scale and update</text>
-  <text x="758" y="400" class="body">Change replicas or image; watch</text>
-  <text x="758" y="418" class="body">the rollout and recover if it fails.</text>
-  <text x="758" y="441" class="small">Lessons 07 and 10 · Scale and release</text>
+  <text x="30" y="182" class="section">THE LEARNING PATH</text>
 
-  <path d="M728 399H711" class="arrow"/>
-  <rect x="385" y="343" width="320" height="112" rx="14" class="gold"/>
-  <circle cx="410" cy="368" r="15" fill="#d69e2e"/><text x="410" y="373" text-anchor="middle" fill="#fff" class="label">5</text>
-  <text x="435" y="373" class="label">Secure and retain data</text>
-  <text x="403" y="400" class="body">Use least privilege; a PVC needs</text>
-  <text x="403" y="418" class="body">a matching volume or provisioner.</text>
-  <text x="403" y="441" class="small">Lessons 08 and 06 · Security and storage</text>
+  <!-- Row 1: 1 -> 2 -> 3 -->
+  <g filter="url(#shadow)">
+    <rect x="30" y="198" width="320" height="114" rx="14" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="56" cy="224" r="14" fill="#2563eb"/>
+    <text x="56" y="229" text-anchor="middle" fill="#fff" class="label">1</text>
+    <text x="80" y="229" class="label">Deploy</text>
+    <text x="48" y="256" class="body">A Deployment asks for the desired</text>
+    <text x="48" y="274" class="body">number of storefront Pods.</text>
+    <text x="48" y="298" class="small" font-weight="600">Lesson 03 · Pods and workloads</text>
 
-  <path d="M373 399H356" class="arrow"/>
-  <rect x="30" y="343" width="320" height="112" rx="14" class="blue"/>
-  <circle cx="55" cy="368" r="15" fill="#4381bd"/><text x="55" y="373" text-anchor="middle" fill="#fff" class="label">6</text>
-  <text x="80" y="373" class="label">Troubleshoot</text>
-  <text x="48" y="400" class="body">Check status, inspect events, then</text>
-  <text x="48" y="418" class="body">read container logs for evidence.</text>
-  <text x="48" y="441" class="small">Lesson 09 · Observability</text>
+    <rect x="390" y="198" width="320" height="114" rx="14" fill="#fff" stroke="#10b981" stroke-width="2"/>
+    <circle cx="416" cy="224" r="14" fill="#10b981"/>
+    <text x="416" y="229" text-anchor="middle" fill="#fff" class="label">2</text>
+    <text x="440" y="229" class="label">Expose</text>
+    <text x="408" y="256" class="body">A Service routes traffic to matching</text>
+    <text x="408" y="274" class="body">Pods; port-forward tests locally.</text>
+    <text x="408" y="298" class="small" font-weight="600">Lesson 05 · Networking and Services</text>
 
-  <text x="30" y="484" class="small">Conceptual store only: this course's runnable demo is NGINX web + ConfigMap + Service, not a store or database.</text>
+    <rect x="750" y="198" width="320" height="114" rx="14" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="776" cy="224" r="14" fill="#d97706"/>
+    <text x="776" y="229" text-anchor="middle" fill="#fff" class="label">3</text>
+    <text x="800" y="229" class="label">Configure and check</text>
+    <text x="768" y="256" class="body">ConfigMap holds settings; readiness</text>
+    <text x="768" y="274" class="body">probes gate traffic to healthy Pods.</text>
+    <text x="768" y="298" class="small" font-weight="600">Lesson 04 · Configuration and health</text>
+  </g>
+  <path d="M350 255 H384" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M710 255 H744" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Down arrow 3 -> 4 -->
+  <path d="M910 312 V340" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: 6 <- 5 <- 4 -->
+  <g filter="url(#shadow)">
+    <rect x="750" y="346" width="320" height="114" rx="14" fill="#fff" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="776" cy="372" r="14" fill="#7c3aed"/>
+    <text x="776" y="377" text-anchor="middle" fill="#fff" class="label">4</text>
+    <text x="800" y="377" class="label">Scale and update</text>
+    <text x="768" y="404" class="body">Change replicas or image; watch</text>
+    <text x="768" y="422" class="body">the rollout and recover if it fails.</text>
+    <text x="768" y="446" class="small" font-weight="600">Lessons 07 and 10 · Scale and release</text>
+
+    <rect x="390" y="346" width="320" height="114" rx="14" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="416" cy="372" r="14" fill="#d97706"/>
+    <text x="416" y="377" text-anchor="middle" fill="#fff" class="label">5</text>
+    <text x="440" y="377" class="label">Secure and retain data</text>
+    <text x="408" y="404" class="body">Use least privilege; a PVC needs</text>
+    <text x="408" y="422" class="body">a matching volume or provisioner.</text>
+    <text x="408" y="446" class="small" font-weight="600">Lessons 08 and 06 · Security and storage</text>
+
+    <rect x="30" y="346" width="320" height="114" rx="14" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="56" cy="372" r="14" fill="#2563eb"/>
+    <text x="56" y="377" text-anchor="middle" fill="#fff" class="label">6</text>
+    <text x="80" y="377" class="label">Troubleshoot</text>
+    <text x="48" y="404" class="body">Check status, inspect events, then</text>
+    <text x="48" y="422" class="body">read container logs for evidence.</text>
+    <text x="48" y="446" class="small" font-weight="600">Lesson 09 · Observability</text>
+  </g>
+  <path d="M750 403 H716" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M390 403 H356" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="30" y="492" class="small">Conceptual store only: this course's runnable demo is NGINX web + ConfigMap + Service, not a store or database.</text>
 </svg>

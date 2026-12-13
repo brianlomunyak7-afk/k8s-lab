@@ -2,32 +2,56 @@
   <title id="title">How scaling and rollout status work</title>
   <desc id="desc">kubectl scale changes the desired replica count on a Deployment. Controllers adjust Pods, while rollout status watches until the update is available.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
-    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 10 4 0 8Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .heading{font-size:21px;font-weight:700;letter-spacing:0.3px}
+      .label{font-size:15px;font-weight:700}
+      .body{font-size:13.5px;fill:#334155}
+      .small{font-size:11.5px;fill:#64748b}
+    </style>
   </defs>
-  <rect width="1100" height="440" rx="20" fill="#f5f8fc"/>
-  <text x="34" y="46" class="heading">SCALE A DEPLOYMENT; WATCH THE ROLLOUT</text>
-  <rect x="34" y="91" width="295" height="104" rx="15" class="blue"/>
-  <text x="181" y="126" text-anchor="middle" class="label">1 · Change desired count</text>
-  <text x="181" y="157" text-anchor="middle" class="body">kubectl scale deployment/web</text>
-  <text x="181" y="180" text-anchor="middle" class="small">--replicas=3 -n k8s-lab</text>
-  <path d="M341 143H400" class="arrow"/>
-  <rect x="413" y="91" width="264" height="104" rx="15" class="gold"/>
-  <text x="545" y="126" text-anchor="middle" class="label">2 · Deployment controller</text>
-  <text x="545" y="157" text-anchor="middle" class="body">Compares desired and actual</text>
-  <text x="545" y="180" text-anchor="middle" class="small">creates or removes Pods</text>
-  <path d="M689 143H748" class="arrow"/>
-  <rect x="761" y="91" width="305" height="104" rx="15" class="teal"/>
-  <text x="913" y="126" text-anchor="middle" class="label">3 · Cluster converges</text>
-  <text x="913" y="157" text-anchor="middle" class="body">Scheduler places Pods</text>
-  <text x="913" y="180" text-anchor="middle" class="small">kubelets start containers</text>
-  <path d="M913 205V257H815" class="arrow"/>
-  <rect x="526" y="270" width="276" height="86" rx="15" class="blue"/>
-  <text x="664" y="304" text-anchor="middle" class="label">4 · Watch progress</text>
-  <text x="664" y="333" text-anchor="middle" class="body">kubectl rollout status</text>
-  <path d="M512 313H453" class="arrow"/>
-  <rect x="34" y="270" width="405" height="86" rx="15" class="card"/>
-  <text x="236" y="304" text-anchor="middle" class="label">Deployment becomes available</text>
-  <text x="236" y="333" text-anchor="middle" class="small">Watch ends when rollout succeeds or reports a problem.</text>
-  <text x="34" y="400" class="small">rollout status watches progress; it does not change replicas or fix a failed Pod.</text>
+  <rect width="1100" height="440" rx="20" fill="url(#bg)"/>
+  <text x="34" y="44" class="heading">SCALE A DEPLOYMENT; WATCH THE ROLLOUT</text>
+
+  <g filter="url(#shadow)">
+    <rect x="34" y="88" width="296" height="106" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="182" y="124" text-anchor="middle" class="label" fill="#1e40af">1 · Change desired count</text>
+    <text x="182" y="154" text-anchor="middle" class="body" font-weight="600">kubectl scale deployment/web</text>
+    <text x="182" y="176" text-anchor="middle" class="small">--replicas=3 -n k8s-lab</text>
+
+    <rect x="412" y="88" width="266" height="106" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="545" y="124" text-anchor="middle" class="label" fill="#92400e">2 · Deployment controller</text>
+    <text x="545" y="154" text-anchor="middle" class="body">Compares desired and actual</text>
+    <text x="545" y="176" text-anchor="middle" class="small">creates or removes Pods</text>
+
+    <rect x="760" y="88" width="306" height="106" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="913" y="124" text-anchor="middle" class="label" fill="#065f46">3 · Cluster converges</text>
+    <text x="913" y="154" text-anchor="middle" class="body">Scheduler places Pods</text>
+    <text x="913" y="176" text-anchor="middle" class="small">kubelets start containers</text>
+
+    <rect x="526" y="268" width="276" height="88" rx="14" fill="#2563eb"/>
+    <text x="664" y="302" text-anchor="middle" class="label" fill="#fff">4 · Watch progress</text>
+    <text x="664" y="330" text-anchor="middle" class="body" fill="#eff6ff">kubectl rollout status</text>
+
+    <rect x="34" y="268" width="406" height="88" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="237" y="302" text-anchor="middle" class="label">Deployment becomes available</text>
+    <text x="237" y="330" text-anchor="middle" class="small">Watch ends when rollout succeeds or reports a problem.</text>
+  </g>
+
+  <path d="M330 141 H406" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M678 141 H754" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M913 194 V312 H808" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M526 312 H446" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="34" y="402" class="small">rollout status watches progress; it does not change replicas or fix a failed Pod.</text>
 </svg>

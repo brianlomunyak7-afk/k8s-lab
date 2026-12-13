@@ -2,32 +2,56 @@
   <title id="title">What kubectl get nodes does</title>
   <desc id="desc">kubectl uses the current kubeconfig context to ask the cluster API server for Node objects, then formats the response as a table.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
-    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 10 4 0 8Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .heading{font-size:20px;font-weight:700;letter-spacing:0.3px}
+      .label{font-size:15px;font-weight:700}
+      .body{font-size:13.5px;fill:#334155}
+      .small{font-size:11.5px;fill:#64748b}
+    </style>
   </defs>
-  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
-  <text x="34" y="46" class="heading">KUBECTL GET NODES: ASK THE CLUSTER, THEN FORMAT THE ANSWER</text>
-  <rect x="34" y="104" width="190" height="115" rx="15" class="blue"/>
-  <text x="129" y="139" text-anchor="middle" class="label">Your terminal</text>
-  <text x="129" y="171" text-anchor="middle" class="body">kubectl get nodes</text>
-  <text x="129" y="196" text-anchor="middle" class="small">Run the command here</text>
-  <path d="M236 161H285" class="arrow"/>
-  <rect x="298" y="104" width="192" height="115" rx="15" class="gold"/>
-  <text x="394" y="139" text-anchor="middle" class="label">Kubeconfig</text>
-  <text x="394" y="171" text-anchor="middle" class="body">Current context</text>
-  <text x="394" y="196" text-anchor="middle" class="small">Selects cluster and identity</text>
-  <path d="M502 161H551" class="arrow"/>
-  <rect x="564" y="104" width="192" height="115" rx="15" class="teal"/>
-  <text x="660" y="139" text-anchor="middle" class="label">API server</text>
-  <text x="660" y="171" text-anchor="middle" class="body">Reads Node objects</text>
-  <text x="660" y="196" text-anchor="middle" class="small">Kubernetes API endpoint</text>
-  <path d="M768 161H817" class="arrow"/>
-  <rect x="830" y="104" width="236" height="115" rx="15" class="blue"/>
-  <text x="948" y="139" text-anchor="middle" class="label">kubectl table</text>
-  <text x="948" y="171" text-anchor="middle" class="body">NAME · STATUS · ROLES</text>
-  <text x="948" y="196" text-anchor="middle" class="small">AGE · VERSION</text>
-  <rect x="34" y="268" width="1032" height="104" rx="15" class="card"/>
-  <text x="58" y="300" class="label">How to read it</text>
-  <text x="58" y="328" class="body">A row represents a Kubernetes Node object, not an application Pod.</text>
-  <text x="58" y="352" class="small">STATUS Ready means the Node condition is True; check Pods separately with kubectl get pods.</text>
+  <rect width="1100" height="430" rx="20" fill="url(#bg)"/>
+  <text x="34" y="44" class="heading">KUBECTL GET NODES: ASK THE CLUSTER, THEN FORMAT THE ANSWER</text>
+
+  <g filter="url(#shadow)">
+    <rect x="34" y="100" width="194" height="116" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="131" y="136" text-anchor="middle" class="label" fill="#1e40af">Your terminal</text>
+    <text x="131" y="166" text-anchor="middle" class="body" font-weight="600">kubectl get nodes</text>
+    <text x="131" y="190" text-anchor="middle" class="small">Run the command here</text>
+
+    <rect x="296" y="100" width="196" height="116" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="394" y="136" text-anchor="middle" class="label" fill="#92400e">Kubeconfig</text>
+    <text x="394" y="166" text-anchor="middle" class="body">Current context</text>
+    <text x="394" y="190" text-anchor="middle" class="small">Selects cluster and identity</text>
+
+    <rect x="562" y="100" width="196" height="116" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="660" y="136" text-anchor="middle" class="label" fill="#065f46">API server</text>
+    <text x="660" y="166" text-anchor="middle" class="body">Reads Node objects</text>
+    <text x="660" y="190" text-anchor="middle" class="small">Kubernetes API endpoint</text>
+
+    <rect x="828" y="100" width="238" height="116" rx="14" fill="#2563eb"/>
+    <text x="947" y="136" text-anchor="middle" class="label" fill="#fff">kubectl table</text>
+    <text x="947" y="166" text-anchor="middle" class="body" fill="#eff6ff">NAME · STATUS · ROLES</text>
+    <text x="947" y="190" text-anchor="middle" class="small" fill="#dbeafe">AGE · VERSION</text>
+
+    <rect x="34" y="264" width="1032" height="106" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+
+  <path d="M228 158 H290" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M492 158 H556" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M758 158 H822" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="58" y="298" class="label">How to read it</text>
+  <text x="58" y="326" class="body">A row represents a Kubernetes Node object, not an application Pod.</text>
+  <text x="58" y="350" class="small">STATUS Ready means the Node condition is True; check Pods separately with kubectl get pods.</text>
 </svg>

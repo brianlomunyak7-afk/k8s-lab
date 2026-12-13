@@ -2,33 +2,58 @@
   <title id="title">What kubectl logs does</title>
   <desc id="desc">kubectl requests container logs through the API server, which gets the stream from the kubelet on the node running the Pod.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#3267a8"/></marker>
-    <style>text{font-family:Arial,sans-serif;fill:#17324d}.heading{font-size:24px;font-weight:700}.label{font-size:16px;font-weight:700}.body{font-size:14px}.small{font-size:12px}.card{fill:#fff;stroke:#9bb6d2;stroke-width:2}.blue{fill:#eaf3ff;stroke:#4381bd;stroke-width:2}.teal{fill:#e3f7f3;stroke:#32988a;stroke-width:2}.gold{fill:#fff4d6;stroke:#d69e2e;stroke-width:2}.arrow{stroke:#3267a8;stroke-width:3;fill:none;marker-end:url(#arrow)}</style>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0 10 4 0 8Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .heading{font-size:21px;font-weight:700;letter-spacing:0.3px}
+      .label{font-size:15px;font-weight:700}
+      .body{font-size:13.5px;fill:#334155}
+      .small{font-size:11.5px;fill:#64748b}
+    </style>
   </defs>
-  <rect width="1100" height="430" rx="20" fill="#f5f8fc"/>
-  <text x="34" y="46" class="heading">KUBECTL LOGS: READ WHAT THE CONTAINER WROTE</text>
-  <rect x="34" y="112" width="210" height="112" rx="15" class="blue"/>
-  <text x="139" y="148" text-anchor="middle" class="label">kubectl</text>
-  <text x="139" y="178" text-anchor="middle" class="body">kubectl logs</text>
-  <text x="139" y="202" text-anchor="middle" class="small">pod/web-abc -n k8s-lab</text>
-  <path d="M256 168H311" class="arrow"/>
-  <rect x="324" y="112" width="200" height="112" rx="15" class="teal"/>
-  <text x="424" y="148" text-anchor="middle" class="label">API server</text>
-  <text x="424" y="178" text-anchor="middle" class="body">Routes the request</text>
-  <text x="424" y="202" text-anchor="middle" class="small">to the Pod's node</text>
-  <path d="M536 168H591" class="arrow"/>
-  <rect x="604" y="112" width="205" height="112" rx="15" class="gold"/>
-  <text x="706" y="148" text-anchor="middle" class="label">Node kubelet</text>
-  <text x="706" y="178" text-anchor="middle" class="body">Reads container log</text>
-  <text x="706" y="202" text-anchor="middle" class="small">from its runtime</text>
-  <path d="M821 168H876" class="arrow"/>
-  <rect x="889" y="112" width="177" height="112" rx="15" class="blue"/>
-  <text x="977" y="148" text-anchor="middle" class="label">Your terminal</text>
-  <text x="977" y="178" text-anchor="middle" class="body">Shows output</text>
-  <text x="977" y="202" text-anchor="middle" class="small">stdout and stderr</text>
-  <rect x="34" y="266" width="1032" height="92" rx="15" class="card"/>
-  <text x="60" y="301" class="label">Useful options</text>
-  <text x="60" y="330" class="body">Multiple containers: add -c CONTAINER</text>
-  <text x="552" y="330" class="body">Previous crashed container: add --previous</text>
+  <rect width="1100" height="430" rx="20" fill="url(#bg)"/>
+  <text x="34" y="44" class="heading">KUBECTL LOGS: READ WHAT THE CONTAINER WROTE</text>
+
+  <g filter="url(#shadow)">
+    <rect x="34" y="108" width="212" height="112" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="140" y="144" text-anchor="middle" class="label" fill="#1e40af">kubectl</text>
+    <text x="140" y="174" text-anchor="middle" class="body" font-weight="600">kubectl logs</text>
+    <text x="140" y="198" text-anchor="middle" class="small">pod/web-abc -n k8s-lab</text>
+
+    <rect x="322" y="108" width="204" height="112" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <text x="424" y="144" text-anchor="middle" class="label" fill="#065f46">API server</text>
+    <text x="424" y="174" text-anchor="middle" class="body">Routes the request</text>
+    <text x="424" y="198" text-anchor="middle" class="small">to the Pod's node</text>
+
+    <rect x="602" y="108" width="208" height="112" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="706" y="144" text-anchor="middle" class="label" fill="#92400e">Node kubelet</text>
+    <text x="706" y="174" text-anchor="middle" class="body">Reads container log</text>
+    <text x="706" y="198" text-anchor="middle" class="small">from its runtime</text>
+
+    <rect x="886" y="108" width="180" height="112" rx="14" fill="#2563eb"/>
+    <text x="976" y="144" text-anchor="middle" class="label" fill="#fff">Your terminal</text>
+    <text x="976" y="174" text-anchor="middle" class="body" fill="#eff6ff">Shows output</text>
+    <text x="976" y="198" text-anchor="middle" class="small" fill="#dbeafe">stdout and stderr</text>
+
+    <rect x="34" y="264" width="1032" height="92" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+
+  <path d="M246 164 H316" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M526 164 H596" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M810 164 H880" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+
+  <text x="60" y="299" class="label">Useful options</text>
+  <text x="60" y="328" class="body">Multiple containers: add <tspan font-weight="700">-c CONTAINER</tspan></text>
+  <text x="552" y="328" class="body">Previous crashed container: add <tspan font-weight="700">--previous</tspan></text>
+
   <text x="34" y="397" class="small">Logs show container output; they do not include Kubernetes events or reveal every application issue.</text>
 </svg>
