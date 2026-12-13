@@ -1,112 +1,134 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">kubectl, YAML, and desired state: online ordering analogy</title>
   <desc id="desc">Left panel shows ordering food online as an analogy for declarative state. Right panel shows YAML manifests, kubectl apply, and the reconciliation flow.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
 
-  <!-- Main title -->
-  <text x="28" y="34" class="title">02 | KUBECTL, YAML, AND DESIRED STATE</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Left panel: analogy -->
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <text x="42" y="82" class="label" font-weight="bold" fill="#166534">Think of it like online ordering</text>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">02</text>
+  <text x="74" y="38" class="title">KUBECTL, YAML, AND DESIRED STATE</text>
 
-  <!-- Row 1: You -> Order Form -> Kitchen -->
-  <rect x="42" y="100" width="100" height="50" rx="10" class="box-real"/>
-  <text x="92" y="130" text-anchor="middle" class="label">You</text>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like online ordering</text>
 
-  <path d="M147 125 H187" class="arrow"/>
-  <text x="167" y="115" text-anchor="middle" class="small">submit</text>
-  <text x="167" y="145" text-anchor="middle" class="small">order</text>
+  <g filter="url(#shadow)">
+    <rect x="36" y="122" width="102" height="58" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="87" y="156" text-anchor="middle" class="label">You</text>
 
-  <rect x="192" y="100" width="140" height="50" rx="10" class="box-data"/>
-  <text x="262" y="121" text-anchor="middle" class="label">Order Form</text>
-  <text x="262" y="139" text-anchor="middle" class="small">what you want</text>
+    <rect x="196" y="122" width="144" height="58" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="268" y="147" text-anchor="middle" class="label">Order Form</text>
+    <text x="268" y="165" text-anchor="middle" class="small">what you want</text>
 
-  <path d="M337 125 H377" class="arrow"/>
+    <rect x="380" y="122" width="144" height="58" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="452" y="147" text-anchor="middle" class="label">Kitchen</text>
+    <text x="452" y="165" text-anchor="middle" class="small">figures out HOW</text>
+  </g>
 
-  <rect x="382" y="100" width="140" height="50" rx="10" class="box-real"/>
-  <text x="452" y="121" text-anchor="middle" class="label">Kitchen</text>
-  <text x="452" y="139" text-anchor="middle" class="small">figures out HOW</text>
+  <path d="M138 151 H190" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <text x="164" y="142" text-anchor="middle" class="small" font-weight="600">submit</text>
+  <path d="M340 151 H374" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <!-- Subtitle -->
-  <text x="280" y="178" text-anchor="middle" class="small">You say WHAT. The system handles HOW.</text>
+  <rect x="130" y="194" width="300" height="24" rx="12" fill="#bbf7d0"/>
+  <text x="280" y="210" text-anchor="middle" class="small" font-weight="600" fill="#166534">You say WHAT. The system handles HOW.</text>
 
-  <!-- Row 2: Check Status -> Order Tracker -->
-  <rect x="82" y="198" width="140" height="50" rx="10" class="box-real"/>
-  <text x="152" y="228" text-anchor="middle" class="label">Check Status</text>
+  <!-- Row 2 -->
+  <g filter="url(#shadow)">
+    <rect x="76" y="236" width="150" height="56" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="151" y="269" text-anchor="middle" class="label">Check Status</text>
 
-  <path d="M227 223 H287" class="arrow"/>
+    <rect x="286" y="236" width="186" height="56" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="379" y="260" text-anchor="middle" class="label">Order Tracker</text>
+    <text x="379" y="278" text-anchor="middle" class="small">Preparing... Ready!</text>
+  </g>
+  <path d="M226 264 H280" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <rect x="292" y="198" width="180" height="50" rx="10" class="box-real"/>
-  <text x="382" y="219" text-anchor="middle" class="label">Order Tracker</text>
-  <text x="382" y="237" text-anchor="middle" class="small">Preparing... Ready!</text>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">Desired state = your order.</text>
+  <text x="54" y="388" class="small">Kubernetes = the kitchen that cooks it to match.</text>
 
-  <!-- Caption -->
-  <text x="42" y="295" class="analogy">Desired state = your order.</text>
-  <text x="42" y="313" class="analogy">Kubernetes = the kitchen.</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">Declarative Workflow</text>
 
-  <!-- Right panel: technical -->
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
-  <text x="582" y="82" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+  <g filter="url(#shadow)">
+    <rect x="576" y="118" width="132" height="56" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="642" y="143" text-anchor="middle" class="label">YAML Manifest</text>
+    <text x="642" y="161" text-anchor="middle" class="small">desired state</text>
 
-  <!-- YAML Manifest -> kubectl apply -> API Server -> Controllers reconcile -->
-  <rect x="578" y="100" width="130" height="50" rx="10" class="box-data"/>
-  <text x="643" y="121" text-anchor="middle" class="label">YAML Manifest</text>
-  <text x="643" y="138" text-anchor="middle" class="small">desired state</text>
+    <rect x="758" y="118" width="126" height="56" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="821" y="151" text-anchor="middle" class="label">API Server</text>
 
-  <path d="M713 125 H748" class="arrow"/>
-  <text x="731" y="115" text-anchor="middle" class="small">kubectl</text>
-  <text x="731" y="145" text-anchor="middle" class="small">apply</text>
+    <rect x="930" y="118" width="134" height="56" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="997" y="143" text-anchor="middle" class="label">Controllers</text>
+    <text x="997" y="161" text-anchor="middle" class="small">reconcile</text>
+  </g>
 
-  <rect x="753" y="100" width="130" height="50" rx="10" class="box-k8s"/>
-  <text x="818" y="130" text-anchor="middle" class="label">API Server</text>
-
-  <path d="M888 125 H923" class="arrow"/>
-
-  <rect x="928" y="100" width="130" height="50" rx="10" class="box-k8s"/>
-  <text x="993" y="121" text-anchor="middle" class="label">Controllers</text>
-  <text x="993" y="138" text-anchor="middle" class="small">reconcile</text>
+  <path d="M708 146 H752" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="730" y="137" text-anchor="middle" class="small" font-weight="600">apply</text>
+  <path d="M884 146 H924" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
   <!-- Arrow down to Live Resources -->
-  <path d="M993 155 V185 H860 V200" class="arrow"/>
+  <path d="M997 174 V196 H865 V210" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Live Resources (highlighted) -->
-  <rect x="770" y="205" width="180" height="50" rx="10" class="box-hl"/>
-  <text x="860" y="226" text-anchor="middle" class="label">Live Resources</text>
-  <text x="860" y="243" text-anchor="middle" class="small">Pods, Services, etc.</text>
+  <g filter="url(#shadow)">
+    <rect x="770" y="216" width="190" height="52" rx="12" fill="#2563eb"/>
+    <text x="865" y="239" text-anchor="middle" class="label" fill="#fff">Live Resources</text>
+    <text x="865" y="257" text-anchor="middle" class="small" fill="#dbeafe">Pods, Services, etc.</text>
 
-  <!-- kubectl get and kubectl describe -->
-  <rect x="578" y="195" width="140" height="42" rx="10" class="box-k8s"/>
-  <text x="648" y="213" text-anchor="middle" class="label">kubectl get</text>
-  <text x="648" y="229" text-anchor="middle" class="small">quick status</text>
+    <rect x="576" y="206" width="150" height="44" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="651" y="225" text-anchor="middle" class="label">kubectl get</text>
+    <text x="651" y="241" text-anchor="middle" class="small">quick status</text>
 
-  <rect x="578" y="252" width="140" height="42" rx="10" class="box-k8s"/>
-  <text x="648" y="270" text-anchor="middle" class="label">kubectl describe</text>
-  <text x="648" y="286" text-anchor="middle" class="small">full story + events</text>
+    <rect x="576" y="260" width="150" height="44" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="651" y="279" text-anchor="middle" class="label">kubectl describe</text>
+    <text x="651" y="295" text-anchor="middle" class="small">full story + events</text>
 
-  <!-- Labels box -->
-  <rect x="770" y="275" width="280" height="48" rx="10" class="box-data"/>
-  <text x="910" y="296" text-anchor="middle" class="label">Labels</text>
-  <text x="910" y="313" text-anchor="middle" class="small">sticky notes for organizing: app=web, env=prod</text>
+    <rect x="770" y="280" width="294" height="48" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="917" y="301" text-anchor="middle" class="label">Labels</text>
+    <text x="917" y="318" text-anchor="middle" class="small">sticky notes: app=web, env=prod</text>
+  </g>
 
-  <!-- Caption -->
-  <text x="582" y="365" class="analogy">Declare what you want. Kubernetes makes it real.</text>
+  <!-- Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="594" y="369" class="callout" fill="#1e40af">Declare what you want.</text>
+  <text x="594" y="388" class="small">Kubernetes continuously works to make it real.</text>
 </svg>

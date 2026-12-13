@@ -1,103 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">What is Kubernetes and kind: air traffic control analogy</title>
   <desc id="desc">Left panel shows Kubernetes as an air traffic controller coordinating planes (containers). Right panel shows how kind creates a local cluster on your laptop.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="hlBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:14px;font-weight:600}
       .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .pill-text{font-size:11px;font-weight:600;fill:#1e40af}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
 
-  <!-- Main title -->
-  <text x="28" y="34" class="title">00 | WHAT IS KUBERNETES? (AND KIND)</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Left panel: analogy -->
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <text x="42" y="82" class="label" font-weight="bold" fill="#166534">Think of it like...</text>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">00</text>
+  <text x="74" y="38" class="title">WHAT IS KUBERNETES? (AND KIND)</text>
 
-  <!-- Air Traffic Control tower -->
-  <rect x="180" y="100" width="200" height="60" rx="10" class="box-real"/>
-  <text x="280" y="125" text-anchor="middle" class="label">Air Traffic Control</text>
-  <text x="280" y="143" text-anchor="middle" class="small">Coordinates flights</text>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like Air Traffic Control</text>
 
-  <!-- Arrows from tower to planes -->
-  <path d="M200 165 L120 200" class="arrow"/>
-  <path d="M280 165 V200" class="arrow"/>
-  <path d="M360 165 L440 200" class="arrow"/>
+  <!-- Control Tower -->
+  <g filter="url(#shadow)">
+    <rect x="165" y="114" width="230" height="64" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <circle cx="195" cy="146" r="16" fill="#dcfce7"/>
+    <!-- Tower icon -->
+    <path d="M195 135 v-4 m-6 4 h12 l-2 8 h-8 z m-2 8 h12 l2 12 h-16 z" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="295" y="141" text-anchor="middle" class="label">Air Traffic Control</text>
+    <text x="295" y="159" text-anchor="middle" class="small">Coordinates all flights safely</text>
+  </g>
 
-  <!-- Plane A -->
-  <rect x="55" y="208" width="130" height="55" rx="10" class="box-real"/>
-  <text x="120" y="231" text-anchor="middle" class="label">App A</text>
-  <text x="120" y="249" text-anchor="middle" class="small">container</text>
+  <!-- Arrows -->
+  <path d="M210 178 L115 218" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M280 178 V218" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M350 178 L445 218" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <!-- Plane B -->
-  <rect x="215" y="208" width="130" height="55" rx="10" class="box-real"/>
-  <text x="280" y="231" text-anchor="middle" class="label">App B</text>
-  <text x="280" y="249" text-anchor="middle" class="small">container</text>
+  <!-- Planes / Containers -->
+  <g filter="url(#shadow)">
+    <rect x="45" y="224" width="135" height="66" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="112" y="250" text-anchor="middle" class="label">App A</text>
+    <text x="112" y="268" text-anchor="middle" class="small">container</text>
 
-  <!-- Plane C -->
-  <rect x="375" y="208" width="130" height="55" rx="10" class="box-real"/>
-  <text x="440" y="231" text-anchor="middle" class="label">App C</text>
-  <text x="440" y="249" text-anchor="middle" class="small">container</text>
+    <rect x="212" y="224" width="135" height="66" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="280" y="250" text-anchor="middle" class="label">App B</text>
+    <text x="280" y="268" text-anchor="middle" class="small">container</text>
 
-  <!-- Subtitle -->
-  <text x="280" y="290" text-anchor="middle" class="small">Containers = standardized cargo</text>
+    <rect x="380" y="224" width="135" height="66" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="447" y="250" text-anchor="middle" class="label">App C</text>
+    <text x="447" y="268" text-anchor="middle" class="small">container</text>
+  </g>
 
-  <!-- Caption -->
-  <text x="42" y="325" class="analogy">Kubernetes is the air traffic controller.</text>
-  <text x="42" y="343" class="analogy">It doesn't fly planes — it coordinates them.</text>
+  <rect x="155" y="302" width="250" height="24" rx="12" fill="#bbf7d0"/>
+  <text x="280" y="318" text-anchor="middle" class="small" font-weight="600" fill="#166534">Containers = standardized cargo</text>
 
-  <!-- Right panel: technical -->
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
-  <text x="582" y="82" class="label" font-weight="bold" fill="#1e40af">On your laptop with kind</text>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">Kubernetes is the air traffic controller.</text>
+  <text x="54" y="388" class="small">It doesn't fly planes — it coordinates where &amp; when they run.</text>
 
-  <!-- Chain: Your laptop -> Docker -> kind -> Kubernetes cluster -->
-  <rect x="580" y="105" width="120" height="50" rx="10" class="box-k8s"/>
-  <text x="640" y="135" text-anchor="middle" class="label">Your Laptop</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">On your laptop with kind</text>
 
-  <path d="M705 130 H735" class="arrow"/>
+  <!-- Step 1: Laptop -> Docker -> kind -->
+  <g filter="url(#shadow)">
+    <rect x="578" y="118" width="122" height="58" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="639" y="144" text-anchor="middle" class="label">Your Laptop</text>
+    <text x="639" y="162" text-anchor="middle" class="small">host OS</text>
 
-  <rect x="740" y="105" width="120" height="50" rx="10" class="box-k8s"/>
-  <text x="800" y="127" text-anchor="middle" class="label">Docker</text>
-  <text x="800" y="144" text-anchor="middle" class="small">runs containers</text>
+    <rect x="742" y="118" width="122" height="58" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="803" y="144" text-anchor="middle" class="label">Docker</text>
+    <text x="803" y="162" text-anchor="middle" class="small">runs containers</text>
 
-  <path d="M865 130 H895" class="arrow"/>
+    <rect x="906" y="118" width="146" height="58" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="979" y="144" text-anchor="middle" class="label">kind</text>
+    <text x="979" y="162" text-anchor="middle" class="small">creates a cluster</text>
+  </g>
 
-  <rect x="900" y="105" width="120" height="50" rx="10" class="box-k8s"/>
-  <text x="960" y="127" text-anchor="middle" class="label">kind</text>
-  <text x="960" y="144" text-anchor="middle" class="small">creates a cluster</text>
+  <path d="M700 147 H738" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M864 147 H902" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Arrow down to cluster -->
-  <path d="M960 160 V195" class="arrow"/>
+  <!-- Arrow down to Cluster -->
+  <path d="M979 176 V220" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Kubernetes cluster (highlighted) -->
-  <rect x="870" y="200" width="180" height="55" rx="10" class="box-hl"/>
-  <text x="960" y="224" text-anchor="middle" class="label">Kubernetes Cluster</text>
-  <text x="960" y="242" text-anchor="middle" class="small">running locally</text>
+  <!-- Cluster Box -->
+  <g filter="url(#shadow)">
+    <rect x="858" y="226" width="202" height="66" rx="12" fill="url(#hlBlue)"/>
+    <text x="959" y="254" text-anchor="middle" class="label" fill="#fff">Kubernetes Cluster</text>
+    <text x="959" y="274" text-anchor="middle" class="small" fill="#dbeafe">running locally</text>
+  </g>
 
-  <!-- kubectl box -->
-  <rect x="620" y="210" width="140" height="50" rx="10" class="box-k8s"/>
-  <text x="690" y="240" text-anchor="middle" class="label">kubectl</text>
+  <!-- kubectl Box -->
+  <g filter="url(#shadow)">
+    <rect x="578" y="228" width="146" height="62" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="651" y="255" text-anchor="middle" class="label">kubectl</text>
+    <text x="651" y="273" text-anchor="middle" class="small">CLI tool</text>
+  </g>
 
   <!-- Arrow from kubectl to cluster -->
-  <path d="M765 235 H862" class="arrow"/>
-  <text x="813" y="225" text-anchor="middle" class="small">your radio to</text>
-  <text x="813" y="240" text-anchor="middle" class="small">the control tower</text>
+  <path d="M724 259 H852" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="742" y="226" width="96" height="26" rx="8" fill="#dbeafe"/>
+  <text x="790" y="243" text-anchor="middle" class="pill-text">radio to tower</text>
 
-  <!-- Caption -->
-  <text x="582" y="325" class="analogy">kind = flight simulator.</text>
-  <text x="582" y="343" class="analogy">Real Kubernetes, safe on your laptop.</text>
+  <!-- Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="594" y="369" class="callout" fill="#1e40af">kind = flight simulator.</text>
+  <text x="594" y="388" class="small">Real Kubernetes running safely on your laptop.</text>
 </svg>

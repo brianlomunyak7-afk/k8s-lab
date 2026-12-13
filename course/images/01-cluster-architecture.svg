@@ -1,98 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">How a Kubernetes cluster works: company analogy</title>
   <desc id="desc">Left panel shows a company with management and floor teams. Right panel shows the Kubernetes control plane, nodes, and the reconciliation loop.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
 
-  <!-- Main title -->
-  <text x="28" y="34" class="title">01 | HOW A CLUSTER WORKS</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Left panel: analogy -->
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <text x="42" y="82" class="label" font-weight="bold" fill="#166534">Think of it like a company</text>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">01</text>
+  <text x="74" y="38" class="title">HOW A CLUSTER WORKS</text>
 
-  <!-- Management Team label -->
-  <text x="280" y="108" text-anchor="middle" class="label" font-weight="bold">Management Team</text>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like a company</text>
 
-  <!-- Reception Desk -->
-  <rect x="38" y="120" width="150" height="58" rx="10" class="box-real"/>
-  <text x="113" y="143" text-anchor="middle" class="label">Reception Desk</text>
-  <text x="113" y="161" text-anchor="middle" class="small">every request goes here</text>
+  <!-- Management Team Container -->
+  <rect x="34" y="108" width="492" height="106" rx="12" fill="#fff" fill-opacity="0.65" stroke="#86efac" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <text x="280" y="126" text-anchor="middle" class="small" font-weight="700" fill="#166534">MANAGEMENT TEAM</text>
 
-  <!-- Filing Cabinet -->
-  <rect x="205" y="120" width="150" height="58" rx="10" class="box-real"/>
-  <text x="280" y="143" text-anchor="middle" class="label">Filing Cabinet</text>
-  <text x="280" y="161" text-anchor="middle" class="small">source of truth</text>
+  <g filter="url(#shadow)">
+    <rect x="44" y="136" width="146" height="64" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="117" y="162" text-anchor="middle" class="label">Reception Desk</text>
+    <text x="117" y="180" text-anchor="middle" class="small">every request goes here</text>
 
-  <!-- Department Managers -->
-  <rect x="372" y="120" width="155" height="58" rx="10" class="box-real"/>
-  <text x="449" y="138" text-anchor="middle" class="label">Dept Managers</text>
-  <text x="449" y="156" text-anchor="middle" class="small">check plan vs reality</text>
+    <rect x="207" y="136" width="146" height="64" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="280" y="162" text-anchor="middle" class="label">Filing Cabinet</text>
+    <text x="280" y="180" text-anchor="middle" class="small">source of truth</text>
 
-  <!-- Arrow down to Floor Team Leads -->
-  <path d="M280 183 V215" class="arrow"/>
+    <rect x="370" y="136" width="146" height="64" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="443" y="162" text-anchor="middle" class="label">Dept Managers</text>
+    <text x="443" y="180" text-anchor="middle" class="small">check plan vs reality</text>
+  </g>
+
+  <path d="M280 214 V246" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
   <!-- Floor Team Leads -->
-  <rect x="140" y="222" width="280" height="58" rx="10" class="box-real"/>
-  <text x="280" y="247" text-anchor="middle" class="label">Floor Team Leads</text>
-  <text x="280" y="265" text-anchor="middle" class="small">do the actual work on each floor</text>
+  <g filter="url(#shadow)">
+    <rect x="115" y="252" width="330" height="64" rx="12" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="280" y="279" text-anchor="middle" class="label">Floor Team Leads</text>
+    <text x="280" y="298" text-anchor="middle" class="small">do the actual work on each floor</text>
+  </g>
 
-  <!-- Caption -->
-  <text x="42" y="325" class="analogy">Management decides WHAT to do.</text>
-  <text x="42" y="343" class="analogy">Team leads make it happen.</text>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">Management decides WHAT to do.</text>
+  <text x="54" y="388" class="small">Floor team leads make it happen.</text>
 
-  <!-- Right panel: technical -->
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
-  <text x="582" y="82" class="label" font-weight="bold" fill="#1e40af">In Kubernetes</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">Inside a Cluster</text>
 
-  <!-- Control Plane label -->
-  <text x="820" y="108" text-anchor="middle" class="label" font-weight="bold">Control Plane</text>
+  <!-- Control Plane Container -->
+  <rect x="574" y="108" width="492" height="106" rx="12" fill="#fff" fill-opacity="0.65" stroke="#93c5fd" stroke-dasharray="5,4" stroke-width="1.5"/>
+  <text x="820" y="126" text-anchor="middle" class="small" font-weight="700" fill="#1e40af">CONTROL PLANE</text>
 
-  <!-- API Server -->
-  <rect x="578" y="120" width="150" height="55" rx="10" class="box-k8s"/>
-  <text x="653" y="143" text-anchor="middle" class="label">API Server</text>
-  <text x="653" y="160" text-anchor="middle" class="small">front door</text>
+  <g filter="url(#shadow)">
+    <rect x="584" y="136" width="146" height="64" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="657" y="162" text-anchor="middle" class="label">API Server</text>
+    <text x="657" y="180" text-anchor="middle" class="small">front door</text>
 
-  <!-- etcd -->
-  <rect x="745" y="120" width="150" height="55" rx="10" class="box-k8s"/>
-  <text x="820" y="143" text-anchor="middle" class="label">etcd</text>
-  <text x="820" y="160" text-anchor="middle" class="small">stores all state</text>
+    <rect x="747" y="136" width="146" height="64" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="820" y="162" text-anchor="middle" class="label">etcd</text>
+    <text x="820" y="180" text-anchor="middle" class="small">stores all state</text>
 
-  <!-- Controllers + Scheduler -->
-  <rect x="912" y="120" width="155" height="55" rx="10" class="box-k8s"/>
-  <text x="989" y="138" text-anchor="middle" class="label">Controllers +</text>
-  <text x="989" y="153" text-anchor="middle" class="label">Scheduler</text>
-  <text x="989" y="168" text-anchor="middle" class="small">reconcile and place</text>
+    <rect x="910" y="136" width="146" height="64" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="983" y="156" text-anchor="middle" class="label">Controllers +</text>
+    <text x="983" y="172" text-anchor="middle" class="label">Scheduler</text>
+    <text x="983" y="188" text-anchor="middle" class="small">reconcile &amp; place</text>
+  </g>
 
-  <!-- Arrow down to Node -->
-  <path d="M820 180 V212" class="arrow"/>
+  <path d="M820 214 V246" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
   <!-- Node -->
-  <rect x="690" y="218" width="260" height="55" rx="10" class="box-k8s"/>
-  <text x="820" y="241" text-anchor="middle" class="label">Node</text>
-  <text x="820" y="259" text-anchor="middle" class="small">Kubelet starts Pods via container runtime</text>
+  <g filter="url(#shadow)">
+    <rect x="655" y="252" width="330" height="64" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="820" y="279" text-anchor="middle" class="label">Worker Node</text>
+    <text x="820" y="298" text-anchor="middle" class="small">Kubelet starts Pods via container runtime</text>
+  </g>
 
-  <!-- Highlighted reconciliation box -->
-  <rect x="600" y="295" width="450" height="40" rx="10" class="box-hl"/>
-  <text x="825" y="320" text-anchor="middle" class="small">The loop: desired state &#x2192; actual state &#x2192; fix the gap &#x2192; repeat</text>
-
-  <!-- Caption -->
-  <text x="582" y="370" class="analogy">This reconciliation loop is THE core idea of Kubernetes.</text>
+  <!-- Reconciliation Loop Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#2563eb"/>
+  <text x="820" y="369" text-anchor="middle" class="callout" fill="#fff">The Reconciliation Loop (THE core idea of Kubernetes)</text>
+  <text x="820" y="389" text-anchor="middle" class="small" fill="#dbeafe">desired state → actual state → fix the gap → repeat</text>
 </svg>
