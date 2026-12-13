@@ -1,126 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">Kubernetes troubleshooting: status, events, and logs</title>
   <desc id="desc">Left panel uses detective investigation as analogy; right panel maps to kubectl get, describe, and logs commands for diagnosing pod issues</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
 
-  <!-- Main title -->
-  <text x="28" y="34" class="title">09 | TROUBLESHOOTING LIKE A DETECTIVE</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Panels -->
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">09</text>
+  <text x="74" y="38" class="title">TROUBLESHOOTING LIKE A DETECTIVE</text>
 
-  <!-- ==================== LEFT PANEL ==================== -->
-  <text x="40" y="78" class="title" style="font-size:15px">Think of it like investigating a mystery</text>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like investigating a mystery</text>
 
-  <!-- Crime Scene box -->
-  <rect x="100" y="92" width="200" height="40" rx="9" class="box-real"/>
-  <text x="200" y="108" text-anchor="middle" class="label">Crime Scene</text>
-  <text x="200" y="123" text-anchor="middle" class="small">something's wrong!</text>
+  <g filter="url(#shadow)">
+    <rect x="130" y="106" width="240" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="250" y="125" text-anchor="middle" class="label" fill="#92400e">Crime Scene</text>
+    <text x="250" y="140" text-anchor="middle" class="small" fill="#92400e">something's wrong!</text>
 
-  <!-- Arrow down -->
-  <path d="M 200,132 L 200,146" class="arrow"/>
+    <rect x="110" y="158" width="280" height="42" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="250" y="177" text-anchor="middle" class="label">1. Scan the room</text>
+    <text x="250" y="193" text-anchor="middle" class="small">quick overview</text>
 
-  <!-- Step 1: Scan the room -->
-  <rect x="80" y="150" width="240" height="40" rx="9" class="box-real"/>
-  <text x="200" y="167" text-anchor="middle" class="label">1. Scan the room</text>
-  <text x="200" y="182" text-anchor="middle" class="small">quick overview</text>
+    <rect x="110" y="212" width="280" height="42" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="250" y="231" text-anchor="middle" class="label">2. Interview witnesses</text>
+    <text x="250" y="247" text-anchor="middle" class="small">detailed account</text>
 
-  <!-- Arrow down -->
-  <path d="M 200,190 L 200,204" class="arrow"/>
+    <rect x="110" y="266" width="280" height="42" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="250" y="285" text-anchor="middle" class="label">3. Read the diary</text>
+    <text x="250" y="301" text-anchor="middle" class="small">what they were doing</text>
+  </g>
+  <path d="M250 146 V154" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M250 200 V208" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M250 254 V262" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <!-- Step 2: Interview witnesses -->
-  <rect x="80" y="208" width="240" height="40" rx="9" class="box-real"/>
-  <text x="200" y="225" text-anchor="middle" class="label">2. Interview witnesses</text>
-  <text x="200" y="240" text-anchor="middle" class="small">detailed account</text>
+  <!-- Fix -> Verify -> Case closed -->
+  <rect x="110" y="316" width="76" height="22" rx="6" fill="#bbf7d0"/>
+  <text x="148" y="331" text-anchor="middle" class="small" font-weight="700" fill="#166534">Fix</text>
+  <path d="M186 327 H208" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="212" y="316" width="76" height="22" rx="6" fill="#bbf7d0"/>
+  <text x="250" y="331" text-anchor="middle" class="small" font-weight="700" fill="#166534">Verify</text>
+  <path d="M288 327 H310" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <rect x="314" y="316" width="90" height="22" rx="6" fill="#16a34a"/>
+  <text x="359" y="331" text-anchor="middle" class="small" font-weight="700" fill="#fff">Case closed</text>
 
-  <!-- Arrow down -->
-  <path d="M 200,248 L 200,262" class="arrow"/>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">Status → Events → Logs.</text>
+  <text x="54" y="388" class="small">Always investigate in that order.</text>
 
-  <!-- Step 3: Read the diary -->
-  <rect x="80" y="266" width="240" height="40" rx="9" class="box-real"/>
-  <text x="200" y="283" text-anchor="middle" class="label">3. Read the diary</text>
-  <text x="200" y="298" text-anchor="middle" class="small">what they were doing</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">Diagnostic Commands</text>
 
-  <!-- Fix → Verify → Case closed flow -->
-  <rect x="80" y="326" width="65" height="30" rx="8" class="box-real"/>
-  <text x="112" y="345" text-anchor="middle" class="small">Fix</text>
+  <g filter="url(#shadow)">
+    <rect x="582" y="106" width="230" height="38" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="697" y="130" text-anchor="middle" class="label" fill="#92400e">Something's wrong!</text>
 
-  <path d="M 145,341 L 175,341" class="arrow"/>
+    <rect x="582" y="158" width="230" height="46" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="697" y="178" text-anchor="middle" class="label">kubectl get pods</text>
+    <text x="697" y="194" text-anchor="middle" class="small">scan: who's here? status?</text>
 
-  <rect x="180" y="326" width="75" height="30" rx="8" class="box-real"/>
-  <text x="217" y="345" text-anchor="middle" class="small">Verify</text>
+    <rect x="582" y="216" width="230" height="46" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="697" y="236" text-anchor="middle" class="label">kubectl describe pod</text>
+    <text x="697" y="252" text-anchor="middle" class="small">interview: events &amp; conditions</text>
 
-  <path d="M 255,341 L 285,341" class="arrow"/>
+    <rect x="582" y="274" width="230" height="46" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="697" y="294" text-anchor="middle" class="label">kubectl logs</text>
+    <text x="697" y="310" text-anchor="middle" class="small">diary: what the app printed</text>
 
-  <rect x="290" y="326" width="110" height="30" rx="8" class="box-real"/>
-  <text x="345" y="345" text-anchor="middle" class="small">Case closed</text>
+    <!-- Common Statuses -->
+    <rect x="844" y="158" width="218" height="46" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="953" y="178" text-anchor="middle" class="label">Pending</text>
+    <text x="953" y="194" text-anchor="middle" class="small">waiting for a node</text>
 
-  <!-- Left caption -->
-  <text x="38" y="385" class="analogy">Status &#x2192; Events &#x2192; Logs. Always in that order.</text>
+    <rect x="844" y="216" width="218" height="46" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="953" y="236" text-anchor="middle" class="label" fill="#991b1b">CrashLoopBackOff</text>
+    <text x="953" y="252" text-anchor="middle" class="small" fill="#991b1b">keeps crashing</text>
 
-  <!-- ==================== RIGHT PANEL ==================== -->
-  <text x="580" y="78" class="title" style="font-size:15px">In Kubernetes</text>
+    <rect x="844" y="274" width="218" height="46" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="953" y="294" text-anchor="middle" class="label" fill="#991b1b">ImagePullBackOff</text>
+    <text x="953" y="310" text-anchor="middle" class="small" fill="#991b1b">can't find image</text>
+  </g>
+  <path d="M697 144 V154" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M697 204 V212" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M697 262 V270" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Something's wrong! box -->
-  <rect x="600" y="92" width="185" height="38" rx="9" class="box-k8s"/>
-  <text x="692" y="116" text-anchor="middle" class="label">Something's wrong!</text>
-
-  <!-- Arrow down -->
-  <path d="M 692,130 L 692,148" class="arrow"/>
-
-  <!-- kubectl get pods -->
-  <rect x="585" y="152" width="230" height="42" rx="9" class="box-k8s"/>
-  <text x="700" y="170" text-anchor="middle" class="label">kubectl get pods</text>
-  <text x="700" y="185" text-anchor="middle" class="small">scan: who's here? what status?</text>
-
-  <!-- Arrow down -->
-  <path d="M 700,194 L 700,210" class="arrow"/>
-
-  <!-- kubectl describe pod -->
-  <rect x="585" y="214" width="230" height="42" rx="9" class="box-k8s"/>
-  <text x="700" y="232" text-anchor="middle" class="label">kubectl describe pod</text>
-  <text x="700" y="247" text-anchor="middle" class="small">interview: events, conditions, state</text>
-
-  <!-- Arrow down -->
-  <path d="M 700,256 L 700,272" class="arrow"/>
-
-  <!-- kubectl logs -->
-  <rect x="585" y="276" width="230" height="42" rx="9" class="box-k8s"/>
-  <text x="700" y="294" text-anchor="middle" class="label">kubectl logs</text>
-  <text x="700" y="309" text-anchor="middle" class="small">diary: what the app printed</text>
-
-  <!-- Side panel: common statuses -->
-  <rect x="848" y="152" width="185" height="42" rx="9" class="box-data"/>
-  <text x="940" y="170" text-anchor="middle" class="label">Pending</text>
-  <text x="940" y="185" text-anchor="middle" class="small">waiting for a node</text>
-
-  <rect x="848" y="214" width="185" height="42" rx="9" class="box-warn"/>
-  <text x="940" y="232" text-anchor="middle" class="label">CrashLoopBackOff</text>
-  <text x="940" y="247" text-anchor="middle" class="small">keeps crashing</text>
-
-  <rect x="848" y="276" width="185" height="42" rx="9" class="box-warn"/>
-  <text x="940" y="294" text-anchor="middle" class="label">ImagePullBackOff</text>
-  <text x="940" y="309" text-anchor="middle" class="small">can't find image</text>
-
-  <!-- Right caption -->
-  <text x="575" y="370" class="analogy">A status is a symptom, not the diagnosis. Dig deeper.</text>
+  <!-- Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="594" y="369" class="callout" fill="#1e40af">A status is a symptom, not the diagnosis.</text>
+  <text x="594" y="388" class="small">Dig deeper with describe and logs.</text>
 </svg>

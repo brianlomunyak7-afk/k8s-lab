@@ -1,127 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title desc">
   <title id="title">Kubernetes rolling updates, rollbacks, and extensions</title>
   <desc id="desc">Left panel uses pit stop analogy for rolling updates and rollbacks; right panel maps to Deployments, ReplicaSets, Helm, Kustomize, and CRDs</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="panelReal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="panelTech" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
     <style>
-      text{font-family:'Segoe UI',Arial,sans-serif;fill:#1e293b}
-      .title{font-size:18px;font-weight:bold}
-      .label{font-size:14px}
-      .small{font-size:12px;fill:#475569}
-      .analogy{font-size:12px;fill:#166534;font-style:italic}
-      .panel-real{fill:#f0f7ee;stroke:#b8d4a8;stroke-width:1.5}
-      .panel-tech{fill:#eef2fc;stroke:#b8c8e1;stroke-width:1.5}
-      .box-real{fill:#fff;stroke:#22c55e;stroke-width:2}
-      .box-k8s{fill:#fff;stroke:#3b82f6;stroke-width:2}
-      .box-data{fill:#fff;stroke:#f59e0b;stroke-width:2}
-      .box-hl{fill:#dbeafe;stroke:#3b82f6;stroke-width:2}
-      .box-warn{fill:#fef3c7;stroke:#d97706;stroke-width:2}
-      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      text{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .title{font-size:19px;font-weight:700;letter-spacing:0.3px}
+      .badge-text{font-size:12px;font-weight:700;fill:#fff}
+      .panel-title{font-size:14px;font-weight:700}
+      .label{font-size:13.5px;font-weight:600}
+      .small{font-size:11.5px;fill:#475569}
+      .callout{font-size:12.5px;font-weight:600}
     </style>
   </defs>
-  <rect width="1100" height="420" rx="18" fill="#fafbfe"/>
 
-  <!-- Main title -->
-  <text x="28" y="34" class="title">10 | RELEASES, ROLLBACKS, AND EXTENSIONS</text>
+  <rect width="1100" height="440" rx="18" fill="url(#bg)"/>
 
-  <!-- Panels -->
-  <rect x="20" y="52" width="520" height="348" rx="14" class="panel-real"/>
-  <rect x="560" y="52" width="520" height="348" rx="14" class="panel-tech"/>
+  <!-- Header -->
+  <rect x="24" y="18" width="38" height="28" rx="8" fill="#0f172a"/>
+  <text x="43" y="37" text-anchor="middle" class="badge-text">10</text>
+  <text x="74" y="38" class="title">RELEASES, ROLLBACKS, AND EXTENSIONS</text>
 
-  <!-- ==================== LEFT PANEL ==================== -->
-  <text x="40" y="78" class="title" style="font-size:15px">Think of it like a pit stop</text>
+  <!-- Left Panel: Analogy -->
+  <rect x="20" y="60" width="520" height="360" rx="16" fill="url(#panelReal)" stroke="#86efac" stroke-width="1.5"/>
+  <rect x="36" y="74" width="128" height="24" rx="12" fill="#16a34a"/>
+  <text x="100" y="90" text-anchor="middle" class="badge-text">ANALOGY</text>
+  <text x="174" y="91" class="panel-title" fill="#166534">Think of it like a pit stop</text>
 
-  <!-- Race car v1 -->
-  <rect x="38" y="95" width="110" height="50" rx="9" class="box-real"/>
-  <text x="93" y="115" text-anchor="middle" class="label">Race car</text>
-  <text x="93" y="131" text-anchor="middle" class="small">v1 running</text>
+  <g filter="url(#shadow)">
+    <rect x="36" y="112" width="116" height="54" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="94" y="135" text-anchor="middle" class="label">Race Car</text>
+    <text x="94" y="153" text-anchor="middle" class="small">v1 running</text>
 
-  <!-- Arrow -->
-  <path d="M 148,120 L 190,120" class="arrow"/>
+    <rect x="196" y="112" width="144" height="54" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="268" y="135" text-anchor="middle" class="label">Pit Crew</text>
+    <text x="268" y="153" text-anchor="middle" class="small">swap tires 1 by 1</text>
 
-  <!-- Pit crew -->
-  <rect x="195" y="95" width="135" height="50" rx="9" class="box-real"/>
-  <text x="262" y="112" text-anchor="middle" class="label">Pit crew</text>
-  <text x="262" y="127" text-anchor="middle" class="small">swap tires</text>
-  <text x="262" y="140" text-anchor="middle" class="small">one at a time</text>
+    <rect x="384" y="112" width="140" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="454" y="135" text-anchor="middle" class="label" fill="#166534">Race Car v2</text>
+    <text x="454" y="153" text-anchor="middle" class="small" fill="#166534">never stopped!</text>
+  </g>
+  <path d="M152 139 H190" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M340 139 H378" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <!-- Arrow -->
-  <path d="M 330,120 L 370,120" class="arrow"/>
+  <!-- Rollback -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="186" width="170" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="121" y="214" text-anchor="middle" class="label" fill="#92400e">Oops, bad tires?</text>
 
-  <!-- Race car v2 -->
-  <rect x="375" y="95" width="135" height="50" rx="9" class="box-real"/>
-  <text x="442" y="112" text-anchor="middle" class="label">Race car</text>
-  <text x="442" y="127" text-anchor="middle" class="small">v2 running,</text>
-  <text x="442" y="140" text-anchor="middle" class="small">never stopped!</text>
+    <rect x="254" y="186" width="210" height="46" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="359" y="206" text-anchor="middle" class="label">Roll back</text>
+    <text x="359" y="223" text-anchor="middle" class="small">put the old ones back on</text>
+  </g>
+  <path d="M206 209 H248" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arrowGreen)"/>
 
-  <!-- Rollback row -->
-  <rect x="38" y="172" width="160" height="40" rx="9" class="box-warn"/>
-  <text x="118" y="197" text-anchor="middle" class="small" style="fill:#92400e">Oops, bad tires?</text>
+  <!-- App Store -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="256" width="250" height="54" rx="10" fill="#fff" stroke="#22c55e" stroke-width="2"/>
+    <text x="161" y="279" text-anchor="middle" class="label">App Store</text>
+    <text x="161" y="297" text-anchor="middle" class="small">pre-packaged installs = Helm</text>
+  </g>
 
-  <path d="M 198,192 L 240,192" class="arrow"/>
+  <!-- Callout -->
+  <rect x="36" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#86efac" stroke-width="1.5"/>
+  <text x="54" y="369" class="callout" fill="#166534">Rolling update: change parts while running.</text>
+  <text x="54" y="388" class="small">Rollback: undo instantly if broken.</text>
 
-  <rect x="245" y="168" width="175" height="48" rx="9" class="box-real"/>
-  <text x="332" y="188" text-anchor="middle" class="label">Roll back</text>
-  <text x="332" y="204" text-anchor="middle" class="small">put the old ones back on</text>
+  <!-- Right Panel: Kubernetes -->
+  <rect x="560" y="60" width="520" height="360" rx="16" fill="url(#panelTech)" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="576" y="74" width="128" height="24" rx="12" fill="#2563eb"/>
+  <text x="640" y="90" text-anchor="middle" class="badge-text">KUBERNETES</text>
+  <text x="714" y="91" class="panel-title" fill="#1e40af">Rollouts &amp; Extensions</text>
 
-  <!-- App Store / Helm section -->
-  <rect x="38" y="245" width="210" height="48" rx="9" class="box-real"/>
-  <text x="143" y="264" text-anchor="middle" class="label">App Store</text>
-  <text x="143" y="280" text-anchor="middle" class="small">pre-packaged installs = Helm</text>
+  <g filter="url(#shadow)">
+    <rect x="578" y="108" width="144" height="50" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="650" y="138" text-anchor="middle" class="label">Deployment v1</text>
 
-  <!-- Left caption -->
-  <text x="38" y="324" class="analogy">Rolling update: change parts while running.</text>
-  <text x="38" y="340" class="analogy">Rollback: undo if broken.</text>
+    <rect x="854" y="108" width="144" height="50" rx="10" fill="#2563eb"/>
+    <text x="926" y="138" text-anchor="middle" class="label" fill="#fff">Deployment v2</text>
+  </g>
+  <path d="M722 124 H848" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="785" y="116" text-anchor="middle" class="small" font-weight="600">kubectl set image</text>
+  <path d="M854 144 H728" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="791" y="160" text-anchor="middle" class="small" font-weight="600">rollout undo</text>
 
-  <!-- ==================== RIGHT PANEL ==================== -->
-  <text x="580" y="78" class="title" style="font-size:15px">In Kubernetes</text>
+  <!-- ReplicaSets -->
+  <g filter="url(#shadow)">
+    <rect x="578" y="180" width="176" height="48" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="666" y="200" text-anchor="middle" class="label">Old ReplicaSet</text>
+    <text x="666" y="217" text-anchor="middle" class="small">scaling down</text>
 
-  <!-- Deployment v1 -->
-  <rect x="575" y="95" width="140" height="48" rx="9" class="box-k8s"/>
-  <text x="645" y="124" text-anchor="middle" class="label">Deployment v1</text>
+    <rect x="822" y="180" width="176" height="48" rx="10" fill="#fff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="910" y="200" text-anchor="middle" class="label">New ReplicaSet</text>
+    <text x="910" y="217" text-anchor="middle" class="small">scaling up</text>
+  </g>
+  <path d="M754 204 H816" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrowBlue)"/>
 
-  <!-- Forward arrow: kubectl set image -->
-  <text x="762" y="108" text-anchor="middle" class="small">kubectl set image</text>
-  <path d="M 715,119 L 800,119" class="arrow"/>
+  <!-- Extensions -->
+  <g filter="url(#shadow)">
+    <rect x="576" y="246" width="154" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="653" y="268" text-anchor="middle" class="label">Helm</text>
+    <text x="653" y="285" text-anchor="middle" class="small">app packages</text>
 
-  <!-- Deployment v2 -->
-  <rect x="805" y="95" width="140" height="48" rx="9" class="box-k8s"/>
-  <text x="875" y="124" text-anchor="middle" class="label">Deployment v2</text>
+    <rect x="743" y="246" width="154" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="820" y="268" text-anchor="middle" class="label">Kustomize</text>
+    <text x="820" y="285" text-anchor="middle" class="small">overlay configs</text>
 
-  <!-- Backward arrow: rollout undo -->
-  <path d="M 800,133 L 715,133" class="arrow"/>
-  <text x="762" y="152" text-anchor="middle" class="small">rollout undo</text>
+    <rect x="910" y="246" width="154" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="987" y="268" text-anchor="middle" class="label">CRDs</text>
+    <text x="987" y="285" text-anchor="middle" class="small">teach K8s new types</text>
+  </g>
 
-  <!-- Old ReplicaSet -->
-  <rect x="575" y="178" width="165" height="48" rx="9" class="box-k8s"/>
-  <text x="657" y="197" text-anchor="middle" class="label">Old ReplicaSet</text>
-  <text x="657" y="213" text-anchor="middle" class="small">scaling down</text>
+  <!-- Warning -->
+  <rect x="576" y="308" width="488" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="820" y="326" text-anchor="middle" class="small" font-weight="600" fill="#92400e">rollout undo does NOT undo database changes!</text>
 
-  <!-- Arrow between ReplicaSets -->
-  <path d="M 740,202 L 800,202" class="arrow"/>
-
-  <!-- New ReplicaSet -->
-  <rect x="805" y="178" width="170" height="48" rx="9" class="box-k8s"/>
-  <text x="890" y="197" text-anchor="middle" class="label">New ReplicaSet</text>
-  <text x="890" y="213" text-anchor="middle" class="small">scaling up</text>
-
-  <!-- Extension boxes -->
-  <rect x="575" y="258" width="135" height="48" rx="9" class="box-data"/>
-  <text x="642" y="277" text-anchor="middle" class="label">Helm</text>
-  <text x="642" y="293" text-anchor="middle" class="small">app packages</text>
-
-  <rect x="725" y="258" width="145" height="48" rx="9" class="box-data"/>
-  <text x="797" y="277" text-anchor="middle" class="label">Kustomize</text>
-  <text x="797" y="293" text-anchor="middle" class="small">overlay configs</text>
-
-  <rect x="885" y="258" width="135" height="48" rx="9" class="box-data"/>
-  <text x="952" y="277" text-anchor="middle" class="label">CRDs</text>
-  <text x="952" y="293" text-anchor="middle" class="small">teach K8s new types</text>
-
-  <!-- Warning box -->
-  <rect x="575" y="325" width="460" height="30" rx="8" class="box-warn"/>
-  <text x="805" y="345" text-anchor="middle" class="small" style="fill:#92400e">rollout undo does NOT undo database changes!</text>
-
-  <!-- Right caption -->
-  <text x="575" y="385" class="analogy">Update gradually. Roll back instantly. Extend infinitely.</text>
+  <!-- Callout -->
+  <rect x="576" y="344" width="488" height="60" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="594" y="369" class="callout" fill="#1e40af">Update gradually. Roll back instantly.</text>
+  <text x="594" y="388" class="small">Extend Kubernetes infinitely with Helm, Kustomize &amp; CRDs.</text>
 </svg>
